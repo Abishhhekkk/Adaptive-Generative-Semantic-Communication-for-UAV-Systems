@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+data/
+checkpoints/
+artifacts/
+results/*.png
+results/*.pdf
+results/*.jsonl
+.venv/
