@@ -1,0 +1,21 @@
+# Single shared config. Do not fork. Changes go through PR.
+seed: 1234
+data:
+  root: ./data
+  val_size: 5000          # last 5000 of a seeded permutation of the 50k train set
+  split_seed: 1234
+latent:
+  max_dim: 64             # both encoders output exactly this
+  k_candidates: [16, 32, 48, 64]
+  bits_per_dim: 8         # bits/image = k * 8
+channel:
+  total_power: 64.0       # constant across k  (per-dim power = 64/k)
+  snr_grid_db: [-5, 0, 5, 10, 15, 20]   # SNR defined per-dim at k=64 (per-dim power 1)
+  type: awgn
+train:
+  batch_size: 128
+  epochs: 30
+  lr: 1.0e-3
+  snr_train_db: [-5, 20]  # sampled uniformly per batch
+receiver:
+  m_candidates: [1, 2, 4, 8]
