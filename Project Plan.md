@@ -66,21 +66,7 @@ The controller must adapt all three resources.
 
 Checkpoints should be shared through Drive or GitHub Releases, not committed to Git.
 
-## 5. Working Rules
-
-1. One repository and one configuration file. No private copies of model definitions.
-2. Both encoder architectures (small and full) are frozen on Day 1. Weights may change, but layers cannot.
-3. Both encoders must output the same maximum latent dimension.
-4. Pin the same PyTorch version on both laptops, compatible with the Raspberry Pi.
-5. Export encoders using ONNX or TorchScript early.
-6. Use identical data splits and random seeds from the shared configuration.
-7. Name checkpoints by version, encoder variant, and k (e.g., `encoder_full_k32_v1.pt`).
-8. Work on personal branches and merge into `main` through pull requests.
-9. Commit small result CSVs so both team members plot from identical data.
-10. **Fairness rule:** The cVAE and plain-decoder receivers must use the same encoder features, solve the same classification task, and be evaluated under identical channel conditions and bit budgets. Report receiver parameter counts and keep them roughly matched.
-11. **Baseline naming:** The jointly trained encoder and plain decoder is the task-oriented learned non-generative baseline. Do not call it DeepJSCC unless a proper DeepJSCC implementation is added.
-
-## 6. Timeline
+## 5. Timeline
 
 ### Day 1: Setup and Contracts
 
@@ -176,7 +162,7 @@ Checkpoints should be shared through Drive or GitHub Releases, not committed to 
   - No physical UAV dynamics.
   - Raspberry Pi measurements represent edge computation, not a complete UAV deployment.
 
-## 7. Metrics
+## 6. Metrics
 
 ### Primary Metrics
 
@@ -197,7 +183,7 @@ Checkpoints should be shared through Drive or GitHub Releases, not committed to 
 | Risk-coverage curve | Reliability under rejection |
 | Accuracy at fixed acceptance rates | Prediction reliability |
 
-## 8. Quality Checklist
+## 7. Quality Checklist
 
 Minimum requirements for a defensible project:
 
@@ -212,7 +198,7 @@ Minimum requirements for a defensible project:
 9. Validation used for tuning; test set evaluated once.
 10. Limitations paragraph included in the final report.
 
-## 9. Known Risks
+## 8. Known Risks
 
 - **Generative part may not beat a plain decoder:** Time-box to approximately six hours on Day 2. If there is no measurable improvement, report the ablation honestly and reframe the contribution around the controller, Pi measurements, and rejection mechanism.
 - **Local compute adaptation requires two real encoder variants:** Decide both architectures on Day 1. Late changes invalidate Pi profiling.
@@ -222,7 +208,7 @@ Minimum requirements for a defensible project:
 - **Architecture changes after Day 1:** Not allowed without repeating affected Pi profiling and experiments.
 - **Power normalization:** Keep total transmission power consistent across k values.
 
-## 10. If Behind, Cut in This Order
+## 9. If Behind, Cut in This Order
 
 1. True DeepJSCC (not required by the original proposal).
 2. Rayleigh fading (keep AWGN and packet loss).
