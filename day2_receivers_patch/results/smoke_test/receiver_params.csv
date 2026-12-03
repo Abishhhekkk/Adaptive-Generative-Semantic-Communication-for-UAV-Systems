@@ -1,0 +1,7 @@
+encoder,receiver,total_trainable_params,deployed_params
+small,plain_joint,9610,9610
+small,plain_si,32714,32714
+small,cvae,55882,32554
+full,plain_joint,9610,9610
+full,plain_si,32714,32714
+full,cvae,55882,32554
