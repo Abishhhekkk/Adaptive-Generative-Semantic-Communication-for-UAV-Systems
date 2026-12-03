@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "pi_deployment"))
 from run_pi import prepare_image, prepare_transmission
 from semantic_comm.channel import packet_loss
 from semantic_comm.controller import Decision, LookupController, validate_decision
+from semantic_comm.onnx_receiver import OnnxReceiver
 
 CLASSES = (
     "airplane", "automobile", "bird", "cat", "deer",
@@ -58,6 +59,28 @@ def classify(image_array, pair):
     prediction = int(probabilities.argmax())
     return prediction, float(probabilities.max())
 
+def load_calibrated_pair(model_dir, variant, receiver_kind):
+    encoder = ort.InferenceSession(
+        str(model_dir / f"encoder_{variant}.onnx"),
+        providers=["CPUExecutionProvider"],
+    )
+    receiver_path = (
+        model_dir.parent / "receiver_export"
+        / f"receiver_{receiver_kind}_{variant}.onnx"
+    )
+    return encoder, OnnxReceiver(receiver_path)
+
+
+def classify_calibrated(image_array, pair, snr_db, m=1, seed=0):
+    encoder, receiver = pair
+    latent = encoder.run(
+        ["latent"], {encoder.get_inputs()[0].name: image_array}
+    )[0]
+    probabilities, confidence = receiver.predict(
+        latent, m=m, seed=seed, snr_db=snr_db
+    )
+    return int(probabilities[0].argmax()), float(confidence[0])
+
 
 def main():
     parser = argparse.ArgumentParser()
@@ -66,15 +89,17 @@ def main():
     parser.add_argument("--priority", choices=("accuracy", "latency"), default="accuracy")
     parser.add_argument("--packet-loss", type=float, default=None)
     parser.add_argument("--tau", type=float, default=None)
+    parser.add_argument("--table", type=Path, default=ROOT / "results/controller_table.csv")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
 
     table = {}
-    with (ROOT / "results/controller_table.csv").open(newline="", encoding="utf-8") as f:
+    with args.table.open(newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             key = (float(row["snr_db"]), row["load"], row["priority"])
             table[key] = Decision(
-                row["encoder"], int(row["k"]), int(row["m"]), float(row["tau"])
+                row["encoder"], int(row["k"]), int(row["m"]), float(row["tau"]),
+                row.get("receiver", "plain"),
             )
 
     decision = LookupController(table).select(args.snr, args.load, args.priority)
@@ -91,7 +116,11 @@ def main():
     image_path = model_dir / "sample_cifar10.png"
     true_label = int((model_dir / "sample_label.txt").read_text().splitlines()[0])
     image = Image.open(image_path).convert("RGB")
-    pairs = {decision.encoder: load_pair(model_dir, decision.encoder)}
+    pairs = {
+        decision.encoder: load_calibrated_pair(
+            model_dir, decision.encoder, decision.receiver
+        )
+    }
 
     start = time.perf_counter()
     latent = pairs[decision.encoder][0].run(
@@ -108,13 +137,11 @@ def main():
         semantic_prediction, semantic_confidence, semantic_accepted = -1, 0.0, False
     else:
         receiver = pairs[decision.encoder][1]
-        logits = receiver.run(
-            ["logits"], {receiver.get_inputs()[0].name: received}
-        )[0][0]
-        probabilities = np.exp(logits - logits.max())
-        probabilities /= probabilities.sum()
-        semantic_confidence = float(probabilities.max())
-        semantic_prediction = int(probabilities.argmax())
+        probabilities, confidence = receiver.predict(
+            received, m=decision.m, seed=args.seed, snr_db=args.snr
+        )
+        semantic_confidence = float(confidence[0])
+        semantic_prediction = int(probabilities[0].argmax())
         semantic_accepted = semantic_confidence >= tau
         if not semantic_accepted:
             semantic_prediction = -1
@@ -139,15 +166,18 @@ def main():
             fallback_status = "threshold_erasure"
         else:
             if "full" not in pairs:
-                pairs["full"] = load_pair(model_dir, "full")
+                pairs["full"] = load_calibrated_pair(model_dir, "full", decision.receiver)
             decoded = Image.open(io.BytesIO(payload)).convert("RGB")
-            fallback_prediction, _ = classify(prepare_pil(decoded), pairs["full"])
+            fallback_prediction, _ = classify_calibrated(
+                prepare_pil(decoded), pairs["full"], args.snr, m=1, seed=args.seed
+            )
             fallback_status = "jpeg_threshold_approximation"
 
     final_prediction = fallback_prediction if fallback_attempted else semantic_prediction
     row = {
         "true_class": CLASSES[true_label],
         "encoder": decision.encoder,
+        "receiver": decision.receiver,
         "k": decision.k,
         "m": decision.m,
         "snr_db": args.snr,
