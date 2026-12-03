@@ -133,49 +133,72 @@ Checkpoints should be shared through Drive or GitHub Releases, not committed to 
 
 **End-of-day milestone:** cVAE versus plain-decoder ablation results are available. Decide whether the generative receiver helps everywhere, only at low SNR, or provides no measurable improvement.
 
-### Day 3: Experiments
+### Day 3: Joint Adaptive-System Experiments
 
-- Run validation sweeps over k at each SNR.
-- Determine when additional dimensions actually improve classification.
-- Construct the controller lookup table using validation results.
-- Run SNR sweeps and matched-bit comparisons:
-  - Adaptive system.
-  - JPEG+LDPC.
-  - Task-oriented learned non-generative baseline.
-  - Fixed transmission and computation strategies.
-- Compare the controller against:
-  - Fixed settings.
-  - Simple threshold-based policy.
-  - Oracle reference.
-- Tune k, m, and τ using validation data only.
-- Evaluate the test set once after finalizing configurations.
-- Run reliability experiments:
-  - Accuracy without rejection.
-  - Accuracy at 80% acceptance.
-  - Accuracy at 60% acceptance.
-  - Expected Calibration Error (ECE).
-  - Risk-coverage curve.
-- Run remaining ablations:
-  - No controller.
-  - No generative prior.
-  - No local-compute adaptation (fixed encoder).
+**Goal:** Evaluate the coupled decisions in the pitch: what the Raspberry Pi computes locally, how much task-relevant information it sends, and how much inference the ground receiver performs.
 
-**End-of-day milestone:** Primary experiment results, CSVs, and plots are complete.
+**Together — first, freeze the experiment contract**
 
-### Day 4: Buffer and Write-up
+- Confirm the current encoder/receiver artifacts and versions, data splits, seeds, channel settings, fixed-power rule, bit accounting, and comparison methods.
+- Keep the test set untouched. All model, controller, k, m, and τ choices are selected with validation data only.
+- Use the pitch's roles: Pi/UAV runs encoder **E** and selects semantic budget **k**; the ground station runs the selected receiver with compute budget **m** and produces class probabilities/confidence; the policy uses **τ** for acceptance or rejection/fallback.
+- Treat SNR, packet loss, and any Pi/receiver load modes as controlled scenarios unless they are actually measured live. The UAV-to-ground link is simulated; do not describe this as real-time wireless sensing.
 
-- Fix remaining issues and regenerate plots.
-- Verify all experiment configurations and results.
-- Write the report, divided by ownership:
-  - **Abishek:** System architecture, Raspberry Pi deployment, channel, controller, baselines, and system evaluation.
-  - **Sanjay:** Receiver architecture, training, generative model, calibration, and ablations.
-- Add a limitations section:
+**Abishek — Pi, channel, controller, and system evaluation**
+
+- Confirm small/full encoder latency and Pi load categories using the existing profiling results; repeat only if the new model artifacts or code change invalidate those measurements.
+- Run the system-level channel cases over the agreed SNR and packet-loss settings, preserving 8-bit quantization and fixed total transmit power.
+- Build the controller lookup table from the validated model results. Make the inputs explicit: channel condition, Pi load, mission priority, and receiver-capacity setting. Its outputs are **E, k, receiver choice/m, and τ**. Label receiver-capacity modes as configured scenarios if they are not directly measured.
+- Keep the endpoint decisions visible: Pi-side encoder and semantic payload choice versus ground-side receiver and inference effort.
+- Run the JPEG + LDPC baseline if available; otherwise run JPEG with the documented threshold block-error approximation and label it accurately.
+- Run the integrated adaptive, fixed-policy, and simple threshold-policy comparisons at matched bit budgets. Include end-to-end latency and Pi/receiver computation costs where measured; identify assumed-power energy values as estimates.
+
+**Sanjay — encoder/receiver validation and learned baselines**
+
+- Validate the current retrained small/full encoders over **k = 16, 32, 48, 64** and each configured SNR, using the agreed split, seeds, fixed total power, and 8-bit quantization. Report when extra dimensions improve accuracy enough to justify their extra bits.
+- Measure receiver accuracy versus **m = 1, 2, 4, 8** for the plain and generative receivers at representative SNRs. Include receiver parameter/inference cost and calibrated confidence.
+- Provide validation-only τ recommendations and calibration metrics (including ECE) for the available receiver/encoder conditions.
+- Provide the task-oriented learned non-generative baseline outputs and the cVAE-versus-plain ablation results. If cVAE or larger m does not help, report that plainly and recommend the lowest-cost validated choice; do not retrain models unless validation exposes a problem that requires it.
+- Deliver the model versions, validation CSVs, receiver cost/calibration tables, and instructions needed for Abishek's system-level integration.
+
+**Together — comparisons and final evaluation**
+
+- Compare adaptive semantic communication, conventional compression/transmission, the learned non-generative baseline, and fixed transmission/computation strategies under matched bits and identical data/channel conditions.
+- Compare the controller with fixed settings, a simple threshold policy, and an oracle reference. Mark the oracle as a validation-derived upper bound, not a deployable policy.
+- Freeze all settings after validation, then evaluate the test set once.
+- Report accuracy without rejection, accuracy at 80% and 60% acceptance, ECE, risk-coverage, bits per image, latency, and edge/receiver computation cost.
+- Complete ablations for no controller, no generative prior, fixed encoder (no local-compute adaptation), and fixed receiver compute budget.
+- Save configurations, model/version identifiers, CSVs, and plots so results can be reproduced.
+
+**End-of-day milestone:** The results explain how the joint policy changes Pi-side computation, transmitted semantic information, and ground-side inference effort across the tested scenarios. Primary CSVs and plots are complete, with simulated or configured inputs clearly identified.
+
+### Day 4: Buffer, Verification, and Write-up
+
+**Abishek — system report and artifacts**
+
+- Verify Pi profiling, channel assumptions, controller mappings, bit accounting, fixed-power settings, baseline setup, and system-level evaluation.
+- Finalize the system architecture, Raspberry Pi deployment, channel/controller, baselines, and system evaluation sections.
+- Regenerate system plots only from the frozen configurations and document the energy-estimation method.
+
+**Sanjay — model and receiver report and artifacts**
+
+- Verify encoder/receiver versions, validation and test split usage, receiver parameter/inference costs, calibration, τ choices, and all receiver/generative ablations.
+- Finalize encoder and receiver architecture/training, generative model, calibration, and ablation sections.
+- Provide the final validated model-side CSVs and plots.
+
+**Together — final check and report**
+
+- Reconcile the report with the pitch architecture: resource-constrained Pi, adaptive controller, simulated UAV-to-ground channel, powerful ground receiver, and reliable mission output.
+- Check that tuning used validation only and the test set was evaluated once. Ensure every result has a traceable configuration and model version.
+- State conclusions from evidence. Do not claim a generative-receiver or adaptive-m gain if the measured ablations do not show one.
+- Include limitations:
   - CIFAR-10 is the initial classification task.
-  - Wireless channel is simulated.
-  - No real RF communication.
-  - No physical UAV dynamics.
+  - The wireless channel is simulated; there is no real RF transmission.
+  - No physical UAV dynamics are modeled.
   - Raspberry Pi measurements represent edge computation, not a complete UAV deployment.
-
+  - JPEG with a hard-threshold block-error model is an approximation, not LDPC; identify it wherever used.
+  - CPU-time × assumed-power energy values are estimates, not direct power measurements.
+- Produce the final report, verified CSVs, plots, and the exact commands/configuration needed to reproduce them.
 ## 7. Metrics
 
 ### Primary Metrics
