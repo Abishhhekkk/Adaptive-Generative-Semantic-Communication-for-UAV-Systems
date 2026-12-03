@@ -103,6 +103,9 @@ def main():
     tau_grid = set(np.round(np.arange(0.0, 1.0 + args.tau_step / 2, args.tau_step), 8))
     rows = []
     printed = []
+    latent_cache = {}
+    jpeg_cache = {}
+    base_tau_grid = set(np.round(np.arange(0.0, 1.0 + args.tau_step / 2, args.tau_step), 8))
 
     for (snr_db, load, priority), decision in entries:
         predictions = []
@@ -110,11 +113,10 @@ def main():
         dropped_flags = []
         fallback_preds = []
         jpeg_sizes = []
-        latent_cache = {}
 
         for index, image, _ in images:
             image_seed = args.seed + index
-            latent_key = decision.encoder
+            latent_key = (index, decision.encoder)
             if latent_key not in latent_cache:
                 latent_cache[latent_key] = V.encode(image, decision.encoder)
             transmitted = V.prepare_transmission(
@@ -135,13 +137,17 @@ def main():
                 prediction = int(probabilities[0].argmax())
                 confidence = float(conf[0])
 
-            fallback, size = jpeg_prediction(image, args.jpeg_quality, snr_db)
+            jpeg_key = (index, snr_db)
+            if jpeg_key not in jpeg_cache:
+                jpeg_cache[jpeg_key] = jpeg_prediction(image, args.jpeg_quality, snr_db)
+            fallback, size = jpeg_cache[jpeg_key]
             predictions.append(prediction)
             confidences.append(confidence)
             dropped_flags.append(dropped)
             fallback_preds.append(fallback)
             jpeg_sizes.append(size)
 
+        tau_grid = set(base_tau_grid)
         tau_grid.add(round(float(decision.tau), 8))
         condition_rows = []
         for tau in sorted(tau_grid):
