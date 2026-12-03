@@ -7,14 +7,12 @@ JPEG is quality-75 plus the project's documented hard SNR threshold, not LDPC.
 import argparse
 import csv
 import io
-import math
 import sys
 from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
 import onnxruntime as ort
-import yaml
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,7 +22,8 @@ sys.path.insert(0, str(ROOT / "pi_deployment"))
 from run_pi import prepare_transmission
 from semantic_comm.channel import packet_loss
 from semantic_comm.controller import Decision, validate_decision
-from semantic_comm.data import load_cifar10_arrays, split_indices
+from torchvision.datasets import CIFAR10
+from semantic_comm.data import split_indices
 from semantic_comm.onnx_receiver import OnnxReceiver
 
 CLASSES = (
@@ -96,7 +95,10 @@ def read_controller_table(path):
 
 
 def validation_images(data_dir, per_class, split_seed, validation_size):
-    x_train, y_train, _, _ = load_cifar10_arrays(data_dir)
+    # Load only CIFAR-10 training data; the test partition is never opened here.
+    training = CIFAR10(root=str(data_dir), train=True, download=False)
+    x_train = training.data
+    y_train = np.asarray(training.targets, dtype=np.int64)
     _, val_indices = split_indices(
         seed=split_seed, n=len(y_train), n_val=validation_size
     )
@@ -139,7 +141,6 @@ def main():
     if not 1 <= args.jpeg_quality <= 100:
         parser.error("--jpeg-quality must be between 1 and 100")
 
-    config = yaml.safe_load((ROOT / "configs/config.yaml").read_text(encoding="utf-8"))
     images = validation_images(
         args.data_dir, args.per_class, args.split_seed, args.validation_size
     )
@@ -156,6 +157,8 @@ def main():
 
     summary_rows = []
     detail_rows = []
+    latent_cache = {}
+    jpeg_prediction_cache = {}
     for (snr_db, load, priority), decision in entries:
         adaptive_correct = adaptive_covered = fallback_count = 0
         adaptive_selective_correct = 0
@@ -165,13 +168,18 @@ def main():
         for index, image, true_label in images:
             payload, jpeg_bytes = jpeg_cache[index]
             jpeg_dropped = snr_db < 0.0
-            if jpeg_dropped:
-                jpeg_prediction = -1
-            else:
-                jpeg_prediction = predict_decoded_jpeg(image, payload, snr_db)
+            jpeg_key = (index, snr_db)
+            if jpeg_key not in jpeg_prediction_cache:
+                jpeg_prediction_cache[jpeg_key] = (
+                    -1 if jpeg_dropped else predict_decoded_jpeg(image, payload, snr_db)
+                )
+            jpeg_prediction = jpeg_prediction_cache[jpeg_key]
 
             image_seed = args.seed + index
-            latent = encode(image, decision.encoder)
+            latent_key = (index, decision.encoder)
+            if latent_key not in latent_cache:
+                latent_cache[latent_key] = encode(image, decision.encoder)
+            latent = latent_cache[latent_key]
             transmitted = prepare_transmission(
                 latent, decision.k, snr_db, image_seed
             )
@@ -278,7 +286,7 @@ def main():
             "packet_loss_probability": args.packet_loss,
             "jpeg_quality": args.jpeg_quality,
             "channel_note": "JPEG hard-threshold approximation; not LDPC; FEC overhead excluded",
-            "split": "fixed 5000-image CIFAR-10 training-partition validation split",
+            "split": f"fixed {args.validation_size}-image CIFAR-10 training-partition validation split",
         })
 
     results_dir = ROOT / "results"
