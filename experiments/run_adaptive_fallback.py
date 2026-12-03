@@ -166,7 +166,7 @@ def main():
             fallback_status = "threshold_erasure"
         else:
             if "full" not in pairs:
-                pairs["full"] = load_calibrated_pair(model_dir, "full", decision.receiver)
+                pairs["full"] = load_calibrated_pair(model_dir, "full", "plain")
             decoded = Image.open(io.BytesIO(payload)).convert("RGB")
             fallback_prediction, _ = classify_calibrated(
                 prepare_pil(decoded), pairs["full"], args.snr, m=1, seed=args.seed
