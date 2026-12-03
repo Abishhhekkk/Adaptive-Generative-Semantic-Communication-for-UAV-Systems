@@ -1,0 +1,6 @@
+encoder,image,true_class,prediction,correct_if_accepted,accepted,confidence,k,bits_per_image,snr_db,packet_loss_probability,packet_dropped,tau,seed,ubuntu_pipeline_latency_ms
+small,sample_cifar10.png,cat,REJECT,0,0,0.224079,64,512,10,0.0,0,0.9,42,101.966
+full,sample_cifar10.png,cat,REJECT,0,0,0.663826,64,512,10,0.0,0,0.9,42,37.576
+full,sample_cifar10.png,cat,REJECT,0,0,0.0,64,512,10,1.0,1,0.9,43,48.167
+full,sample_cifar10.png,cat,cat,1,1,0.663826,64,512,10,0.0,0,0.0,42,109.124
+full,sample_cifar10.png,cat,REJECT,0,0,0.0,64,512,10,1.0,1,0.0,43,44.496

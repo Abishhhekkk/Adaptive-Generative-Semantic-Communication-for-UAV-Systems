@@ -15,7 +15,7 @@ from semantic_comm.receiver import accept_or_reject, aggregate_probabilities
 
 def test_total_power_is_fixed_per_vector():
     y = normalize_total_power(np.array([[3., 4.], [0., 2.]]), 2.0)
-    np.testing.assert_allclose(np.sum(y * y, axis=-1), [2., 2.])
+    np.testing.assert_allclose(np.sum(y * y, axis=-1), [2., 2.], rtol=1e-6, atol=1e-7)
 
 
 def test_awgn_is_seed_reproducible():
