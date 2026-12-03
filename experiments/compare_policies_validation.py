@@ -29,6 +29,16 @@ def decision_key(decision):
     )
 
 
+def optional_float(value):
+    value = (value or "").strip()
+    if not value:
+        return float("nan")
+    try:
+        return float(value)
+    except ValueError:
+        return float("nan")
+
+
 def read_tau_recommendations(path):
     result = {}
     with Path(path).open(newline="", encoding="utf-8") as file:
@@ -40,8 +50,8 @@ def read_tau_recommendations(path):
                 float(row["snr_db"]),
             )
             result[key] = {
-                "accuracy": float(row["tau_acc90"]),
-                "latency": float(row["tau_cov80"]),
+                "accuracy": optional_float(row.get("tau_acc90")),
+                "latency": optional_float(row.get("tau_cov80")),
             }
     return result
 
