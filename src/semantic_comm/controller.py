@@ -8,6 +8,7 @@ class Decision:
     k: int
     m: int
     tau: float
+    receiver: str = "plain"
 
 
 class LookupController:
@@ -24,6 +25,8 @@ class LookupController:
 def validate_decision(decision, max_k=64):
     if decision.encoder not in {"small", "full"}:
         raise ValueError("encoder must be 'small' or 'full'")
+    if decision.receiver not in {"plain", "plain_wide", "cvae", "cvae_fb"}:
+        raise ValueError("receiver must be plain, plain_wide, cvae, or cvae_fb")
     if decision.k not in {16, 32, 48, 64} or decision.k > max_k:
         raise ValueError("k must be 16, 32, 48, or 64 and <= max_k")
     if decision.m not in {1, 2, 4, 8}:
