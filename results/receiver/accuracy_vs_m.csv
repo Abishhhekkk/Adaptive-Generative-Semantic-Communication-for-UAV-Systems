@@ -1,0 +1,1201 @@
+encoder,receiver,k,snr_db,m,mean,std,n,note
+full,cvae,16,-5,1,0.7342,0.0022,9.0,
+full,cvae,16,-5,2,0.7342,0.0021,9.0,
+full,cvae,16,-5,4,0.7341,0.002,9.0,
+full,cvae,16,-5,8,0.7342,0.0021,9.0,
+full,cvae,16,0,1,0.803,0.0018,9.0,
+full,cvae,16,0,2,0.8032,0.0017,9.0,
+full,cvae,16,0,4,0.8032,0.0017,9.0,
+full,cvae,16,0,8,0.8031,0.0017,9.0,
+full,cvae,16,5,1,0.8217,0.0011,9.0,
+full,cvae,16,5,2,0.8218,0.0012,9.0,
+full,cvae,16,5,4,0.8217,0.0011,9.0,
+full,cvae,16,5,8,0.8216,0.001,9.0,
+full,cvae,16,10,1,0.8277,0.0012,9.0,
+full,cvae,16,10,2,0.8278,0.0013,9.0,
+full,cvae,16,10,4,0.8278,0.0013,9.0,
+full,cvae,16,10,8,0.8278,0.0013,9.0,
+full,cvae,16,15,1,0.8303,0.0008,9.0,
+full,cvae,16,15,2,0.8304,0.0009,9.0,
+full,cvae,16,15,4,0.8304,0.0009,9.0,
+full,cvae,16,15,8,0.8303,0.0009,9.0,
+full,cvae,16,20,1,0.8309,0.001,9.0,
+full,cvae,16,20,2,0.8309,0.0011,9.0,
+full,cvae,16,20,4,0.831,0.0009,9.0,
+full,cvae,16,20,8,0.8311,0.0009,9.0,
+full,cvae,32,-5,1,0.7301,0.0019,9.0,
+full,cvae,32,-5,2,0.7302,0.0019,9.0,
+full,cvae,32,-5,4,0.7303,0.0019,9.0,
+full,cvae,32,-5,8,0.7303,0.0018,9.0,
+full,cvae,32,0,1,0.8038,0.0018,9.0,
+full,cvae,32,0,2,0.8038,0.0017,9.0,
+full,cvae,32,0,4,0.804,0.0018,9.0,
+full,cvae,32,0,8,0.8039,0.0017,9.0,
+full,cvae,32,5,1,0.8228,0.0022,9.0,
+full,cvae,32,5,2,0.8229,0.0023,9.0,
+full,cvae,32,5,4,0.8228,0.0024,9.0,
+full,cvae,32,5,8,0.8231,0.0022,9.0,
+full,cvae,32,10,1,0.8287,0.0011,9.0,
+full,cvae,32,10,2,0.8287,0.0009,9.0,
+full,cvae,32,10,4,0.8287,0.0011,9.0,
+full,cvae,32,10,8,0.8286,0.0009,9.0,
+full,cvae,32,15,1,0.8317,0.0007,9.0,
+full,cvae,32,15,2,0.8316,0.0005,9.0,
+full,cvae,32,15,4,0.8318,0.0007,9.0,
+full,cvae,32,15,8,0.8318,0.0006,9.0,
+full,cvae,32,20,1,0.8324,0.0008,9.0,
+full,cvae,32,20,2,0.8324,0.0009,9.0,
+full,cvae,32,20,4,0.8323,0.0009,9.0,
+full,cvae,32,20,8,0.8323,0.0009,9.0,
+full,cvae,48,-5,1,0.7291,0.0017,9.0,
+full,cvae,48,-5,2,0.729,0.0017,9.0,
+full,cvae,48,-5,4,0.7293,0.0018,9.0,
+full,cvae,48,-5,8,0.7292,0.0017,9.0,
+full,cvae,48,0,1,0.8025,0.0007,9.0,
+full,cvae,48,0,2,0.8022,0.0006,9.0,
+full,cvae,48,0,4,0.8023,0.0006,9.0,
+full,cvae,48,0,8,0.8022,0.0006,9.0,
+full,cvae,48,5,1,0.8237,0.0008,9.0,
+full,cvae,48,5,2,0.8235,0.0008,9.0,
+full,cvae,48,5,4,0.8235,0.0006,9.0,
+full,cvae,48,5,8,0.8234,0.0005,9.0,
+full,cvae,48,10,1,0.8296,0.0007,9.0,
+full,cvae,48,10,2,0.8296,0.0009,9.0,
+full,cvae,48,10,4,0.8297,0.0008,9.0,
+full,cvae,48,10,8,0.8297,0.0009,9.0,
+full,cvae,48,15,1,0.8319,0.0006,9.0,
+full,cvae,48,15,2,0.832,0.0006,9.0,
+full,cvae,48,15,4,0.832,0.0007,9.0,
+full,cvae,48,15,8,0.832,0.0009,9.0,
+full,cvae,48,20,1,0.8327,0.001,9.0,
+full,cvae,48,20,2,0.8326,0.0009,9.0,
+full,cvae,48,20,4,0.8325,0.0009,9.0,
+full,cvae,48,20,8,0.8324,0.0009,9.0,
+full,cvae,64,-5,1,0.7211,0.0027,9.0,
+full,cvae,64,-5,2,0.7209,0.0028,9.0,
+full,cvae,64,-5,4,0.7209,0.0029,9.0,
+full,cvae,64,-5,8,0.7208,0.0029,9.0,
+full,cvae,64,0,1,0.8017,0.0017,9.0,
+full,cvae,64,0,2,0.8016,0.0017,9.0,
+full,cvae,64,0,4,0.8015,0.0016,9.0,
+full,cvae,64,0,8,0.8016,0.0017,9.0,
+full,cvae,64,5,1,0.8231,0.0016,9.0,
+full,cvae,64,5,2,0.8232,0.0015,9.0,
+full,cvae,64,5,4,0.8233,0.0016,9.0,
+full,cvae,64,5,8,0.8233,0.0016,9.0,
+full,cvae,64,10,1,0.8308,0.0013,9.0,
+full,cvae,64,10,2,0.8306,0.0013,9.0,
+full,cvae,64,10,4,0.8307,0.0013,9.0,
+full,cvae,64,10,8,0.8306,0.0014,9.0,
+full,cvae,64,15,1,0.8315,0.0011,9.0,
+full,cvae,64,15,2,0.8315,0.0011,9.0,
+full,cvae,64,15,4,0.8315,0.0012,9.0,
+full,cvae,64,15,8,0.8316,0.0011,9.0,
+full,cvae,64,20,1,0.8329,0.0011,9.0,
+full,cvae,64,20,2,0.8328,0.0009,9.0,
+full,cvae,64,20,4,0.8329,0.0009,9.0,
+full,cvae,64,20,8,0.833,0.001,9.0,
+full,cvae,avg,-5,1,0.7286,0.001,9.0,
+full,cvae,avg,-5,2,0.7286,0.001,9.0,
+full,cvae,avg,-5,4,0.7287,0.001,9.0,
+full,cvae,avg,-5,8,0.7286,0.001,9.0,
+full,cvae,avg,0,1,0.8028,0.0006,9.0,
+full,cvae,avg,0,2,0.8027,0.0006,9.0,
+full,cvae,avg,0,4,0.8028,0.0006,9.0,
+full,cvae,avg,0,8,0.8027,0.0005,9.0,
+full,cvae,avg,5,1,0.8228,0.0007,9.0,
+full,cvae,avg,5,2,0.8228,0.0006,9.0,
+full,cvae,avg,5,4,0.8228,0.0006,9.0,
+full,cvae,avg,5,8,0.8228,0.0006,9.0,
+full,cvae,avg,10,1,0.8292,0.0005,9.0,
+full,cvae,avg,10,2,0.8292,0.0005,9.0,
+full,cvae,avg,10,4,0.8292,0.0005,9.0,
+full,cvae,avg,10,8,0.8292,0.0006,9.0,
+full,cvae,avg,15,1,0.8314,0.0004,9.0,
+full,cvae,avg,15,2,0.8314,0.0005,9.0,
+full,cvae,avg,15,4,0.8314,0.0004,9.0,
+full,cvae,avg,15,8,0.8314,0.0005,9.0,
+full,cvae,avg,20,1,0.8322,0.0004,9.0,
+full,cvae,avg,20,2,0.8322,0.0004,9.0,
+full,cvae,avg,20,4,0.8322,0.0005,9.0,
+full,cvae,avg,20,8,0.8322,0.0005,9.0,
+full,cvae_fb,16,-5,1,0.7284,0.0023,9.0,
+full,cvae_fb,16,-5,2,0.7316,0.0022,9.0,
+full,cvae_fb,16,-5,4,0.7333,0.0016,9.0,
+full,cvae_fb,16,-5,8,0.7342,0.0022,9.0,
+full,cvae_fb,16,0,1,0.7997,0.002,9.0,
+full,cvae_fb,16,0,2,0.8016,0.002,9.0,
+full,cvae_fb,16,0,4,0.8023,0.002,9.0,
+full,cvae_fb,16,0,8,0.8024,0.0015,9.0,
+full,cvae_fb,16,5,1,0.8196,0.0016,9.0,
+full,cvae_fb,16,5,2,0.8202,0.0016,9.0,
+full,cvae_fb,16,5,4,0.8211,0.0016,9.0,
+full,cvae_fb,16,5,8,0.8216,0.0015,9.0,
+full,cvae_fb,16,10,1,0.8261,0.0013,9.0,
+full,cvae_fb,16,10,2,0.8269,0.0012,9.0,
+full,cvae_fb,16,10,4,0.8273,0.0007,9.0,
+full,cvae_fb,16,10,8,0.8277,0.0008,9.0,
+full,cvae_fb,16,15,1,0.8289,0.0008,9.0,
+full,cvae_fb,16,15,2,0.8297,0.0007,9.0,
+full,cvae_fb,16,15,4,0.8304,0.0006,9.0,
+full,cvae_fb,16,15,8,0.8311,0.0011,9.0,
+full,cvae_fb,16,20,1,0.8297,0.0015,9.0,
+full,cvae_fb,16,20,2,0.8302,0.0011,9.0,
+full,cvae_fb,16,20,4,0.8309,0.0008,9.0,
+full,cvae_fb,16,20,8,0.8313,0.001,9.0,
+full,cvae_fb,32,-5,1,0.7206,0.0035,9.0,
+full,cvae_fb,32,-5,2,0.725,0.0037,9.0,
+full,cvae_fb,32,-5,4,0.7272,0.0028,9.0,
+full,cvae_fb,32,-5,8,0.7285,0.0029,9.0,
+full,cvae_fb,32,0,1,0.8002,0.0016,9.0,
+full,cvae_fb,32,0,2,0.8026,0.0016,9.0,
+full,cvae_fb,32,0,4,0.8037,0.0018,9.0,
+full,cvae_fb,32,0,8,0.804,0.0021,9.0,
+full,cvae_fb,32,5,1,0.8221,0.0018,9.0,
+full,cvae_fb,32,5,2,0.8227,0.0017,9.0,
+full,cvae_fb,32,5,4,0.8234,0.002,9.0,
+full,cvae_fb,32,5,8,0.8233,0.0021,9.0,
+full,cvae_fb,32,10,1,0.828,0.0013,9.0,
+full,cvae_fb,32,10,2,0.8289,0.0008,9.0,
+full,cvae_fb,32,10,4,0.8298,0.0012,9.0,
+full,cvae_fb,32,10,8,0.83,0.0008,9.0,
+full,cvae_fb,32,15,1,0.8312,0.001,9.0,
+full,cvae_fb,32,15,2,0.8314,0.0011,9.0,
+full,cvae_fb,32,15,4,0.8322,0.0011,9.0,
+full,cvae_fb,32,15,8,0.8322,0.0005,9.0,
+full,cvae_fb,32,20,1,0.8312,0.0009,9.0,
+full,cvae_fb,32,20,2,0.8327,0.0013,9.0,
+full,cvae_fb,32,20,4,0.8332,0.0008,9.0,
+full,cvae_fb,32,20,8,0.833,0.0013,9.0,
+full,cvae_fb,48,-5,1,0.7186,0.0027,9.0,
+full,cvae_fb,48,-5,2,0.7238,0.0011,9.0,
+full,cvae_fb,48,-5,4,0.7265,0.0014,9.0,
+full,cvae_fb,48,-5,8,0.7285,0.002,9.0,
+full,cvae_fb,48,0,1,0.7995,0.0021,9.0,
+full,cvae_fb,48,0,2,0.8013,0.0021,9.0,
+full,cvae_fb,48,0,4,0.8014,0.0018,9.0,
+full,cvae_fb,48,0,8,0.8017,0.0013,9.0,
+full,cvae_fb,48,5,1,0.8222,0.001,9.0,
+full,cvae_fb,48,5,2,0.8232,0.0015,9.0,
+full,cvae_fb,48,5,4,0.824,0.0008,9.0,
+full,cvae_fb,48,5,8,0.8243,0.001,9.0,
+full,cvae_fb,48,10,1,0.8287,0.0011,9.0,
+full,cvae_fb,48,10,2,0.8297,0.0007,9.0,
+full,cvae_fb,48,10,4,0.8305,0.0012,9.0,
+full,cvae_fb,48,10,8,0.8308,0.0008,9.0,
+full,cvae_fb,48,15,1,0.8308,0.0007,9.0,
+full,cvae_fb,48,15,2,0.8316,0.0008,9.0,
+full,cvae_fb,48,15,4,0.832,0.0009,9.0,
+full,cvae_fb,48,15,8,0.8323,0.0006,9.0,
+full,cvae_fb,48,20,1,0.8312,0.0008,9.0,
+full,cvae_fb,48,20,2,0.832,0.0009,9.0,
+full,cvae_fb,48,20,4,0.8323,0.0008,9.0,
+full,cvae_fb,48,20,8,0.8325,0.0008,9.0,
+full,cvae_fb,64,-5,1,0.7071,0.0019,9.0,
+full,cvae_fb,64,-5,2,0.7146,0.0029,9.0,
+full,cvae_fb,64,-5,4,0.7182,0.0023,9.0,
+full,cvae_fb,64,-5,8,0.7201,0.0029,9.0,
+full,cvae_fb,64,0,1,0.7985,0.0017,9.0,
+full,cvae_fb,64,0,2,0.8005,0.0021,9.0,
+full,cvae_fb,64,0,4,0.8013,0.0019,9.0,
+full,cvae_fb,64,0,8,0.8014,0.0018,9.0,
+full,cvae_fb,64,5,1,0.8213,0.001,9.0,
+full,cvae_fb,64,5,2,0.8225,0.0012,9.0,
+full,cvae_fb,64,5,4,0.8229,0.0017,9.0,
+full,cvae_fb,64,5,8,0.8231,0.0011,9.0,
+full,cvae_fb,64,10,1,0.8297,0.0016,9.0,
+full,cvae_fb,64,10,2,0.8303,0.0008,9.0,
+full,cvae_fb,64,10,4,0.831,0.0009,9.0,
+full,cvae_fb,64,10,8,0.8309,0.001,9.0,
+full,cvae_fb,64,15,1,0.8309,0.001,9.0,
+full,cvae_fb,64,15,2,0.8315,0.0009,9.0,
+full,cvae_fb,64,15,4,0.8316,0.0007,9.0,
+full,cvae_fb,64,15,8,0.8318,0.0008,9.0,
+full,cvae_fb,64,20,1,0.832,0.0008,9.0,
+full,cvae_fb,64,20,2,0.8326,0.0006,9.0,
+full,cvae_fb,64,20,4,0.8334,0.0006,9.0,
+full,cvae_fb,64,20,8,0.8331,0.0005,9.0,
+full,cvae_fb,avg,-5,1,0.7187,0.0013,9.0,
+full,cvae_fb,avg,-5,2,0.7238,0.0007,9.0,
+full,cvae_fb,avg,-5,4,0.7263,0.0006,9.0,
+full,cvae_fb,avg,-5,8,0.7278,0.001,9.0,
+full,cvae_fb,avg,0,1,0.7995,0.0004,9.0,
+full,cvae_fb,avg,0,2,0.8015,0.001,9.0,
+full,cvae_fb,avg,0,4,0.8022,0.0006,9.0,
+full,cvae_fb,avg,0,8,0.8024,0.0005,9.0,
+full,cvae_fb,avg,5,1,0.8213,0.0004,9.0,
+full,cvae_fb,avg,5,2,0.8222,0.0008,9.0,
+full,cvae_fb,avg,5,4,0.8228,0.0006,9.0,
+full,cvae_fb,avg,5,8,0.8231,0.0006,9.0,
+full,cvae_fb,avg,10,1,0.8281,0.0011,9.0,
+full,cvae_fb,avg,10,2,0.829,0.0005,9.0,
+full,cvae_fb,avg,10,4,0.8296,0.0004,9.0,
+full,cvae_fb,avg,10,8,0.8299,0.0005,9.0,
+full,cvae_fb,avg,15,1,0.8305,0.0006,9.0,
+full,cvae_fb,avg,15,2,0.8311,0.0006,9.0,
+full,cvae_fb,avg,15,4,0.8315,0.0005,9.0,
+full,cvae_fb,avg,15,8,0.8319,0.0003,9.0,
+full,cvae_fb,avg,20,1,0.831,0.0006,9.0,
+full,cvae_fb,avg,20,2,0.8319,0.0005,9.0,
+full,cvae_fb,avg,20,4,0.8324,0.0005,9.0,
+full,cvae_fb,avg,20,8,0.8325,0.0005,9.0,
+full,plain,16,-5,1,0.7359,0.0015,9.0,deterministic: same as m=1
+full,plain,16,-5,2,0.7359,0.0015,9.0,deterministic: same as m=1
+full,plain,16,-5,4,0.7359,0.0015,9.0,deterministic: same as m=1
+full,plain,16,-5,8,0.7359,0.0015,9.0,deterministic: same as m=1
+full,plain,16,0,1,0.8026,0.0014,9.0,deterministic: same as m=1
+full,plain,16,0,2,0.8026,0.0014,9.0,deterministic: same as m=1
+full,plain,16,0,4,0.8026,0.0014,9.0,deterministic: same as m=1
+full,plain,16,0,8,0.8026,0.0014,9.0,deterministic: same as m=1
+full,plain,16,5,1,0.8216,0.0012,9.0,deterministic: same as m=1
+full,plain,16,5,2,0.8216,0.0012,9.0,deterministic: same as m=1
+full,plain,16,5,4,0.8216,0.0012,9.0,deterministic: same as m=1
+full,plain,16,5,8,0.8216,0.0012,9.0,deterministic: same as m=1
+full,plain,16,10,1,0.8268,0.0007,9.0,deterministic: same as m=1
+full,plain,16,10,2,0.8268,0.0007,9.0,deterministic: same as m=1
+full,plain,16,10,4,0.8268,0.0007,9.0,deterministic: same as m=1
+full,plain,16,10,8,0.8268,0.0007,9.0,deterministic: same as m=1
+full,plain,16,15,1,0.8299,0.0009,9.0,deterministic: same as m=1
+full,plain,16,15,2,0.8299,0.0009,9.0,deterministic: same as m=1
+full,plain,16,15,4,0.8299,0.0009,9.0,deterministic: same as m=1
+full,plain,16,15,8,0.8299,0.0009,9.0,deterministic: same as m=1
+full,plain,16,20,1,0.8309,0.0008,9.0,deterministic: same as m=1
+full,plain,16,20,2,0.8309,0.0008,9.0,deterministic: same as m=1
+full,plain,16,20,4,0.8309,0.0008,9.0,deterministic: same as m=1
+full,plain,16,20,8,0.8309,0.0008,9.0,deterministic: same as m=1
+full,plain,32,-5,1,0.7282,0.0022,9.0,deterministic: same as m=1
+full,plain,32,-5,2,0.7282,0.0022,9.0,deterministic: same as m=1
+full,plain,32,-5,4,0.7282,0.0022,9.0,deterministic: same as m=1
+full,plain,32,-5,8,0.7282,0.0022,9.0,deterministic: same as m=1
+full,plain,32,0,1,0.8036,0.0023,9.0,deterministic: same as m=1
+full,plain,32,0,2,0.8036,0.0023,9.0,deterministic: same as m=1
+full,plain,32,0,4,0.8036,0.0023,9.0,deterministic: same as m=1
+full,plain,32,0,8,0.8036,0.0023,9.0,deterministic: same as m=1
+full,plain,32,5,1,0.8232,0.0021,9.0,deterministic: same as m=1
+full,plain,32,5,2,0.8232,0.0021,9.0,deterministic: same as m=1
+full,plain,32,5,4,0.8232,0.0021,9.0,deterministic: same as m=1
+full,plain,32,5,8,0.8232,0.0021,9.0,deterministic: same as m=1
+full,plain,32,10,1,0.8284,0.0008,9.0,deterministic: same as m=1
+full,plain,32,10,2,0.8284,0.0008,9.0,deterministic: same as m=1
+full,plain,32,10,4,0.8284,0.0008,9.0,deterministic: same as m=1
+full,plain,32,10,8,0.8284,0.0008,9.0,deterministic: same as m=1
+full,plain,32,15,1,0.8314,0.001,9.0,deterministic: same as m=1
+full,plain,32,15,2,0.8314,0.001,9.0,deterministic: same as m=1
+full,plain,32,15,4,0.8314,0.001,9.0,deterministic: same as m=1
+full,plain,32,15,8,0.8314,0.001,9.0,deterministic: same as m=1
+full,plain,32,20,1,0.8315,0.0011,9.0,deterministic: same as m=1
+full,plain,32,20,2,0.8315,0.0011,9.0,deterministic: same as m=1
+full,plain,32,20,4,0.8315,0.0011,9.0,deterministic: same as m=1
+full,plain,32,20,8,0.8315,0.0011,9.0,deterministic: same as m=1
+full,plain,48,-5,1,0.7295,0.001,9.0,deterministic: same as m=1
+full,plain,48,-5,2,0.7295,0.001,9.0,deterministic: same as m=1
+full,plain,48,-5,4,0.7295,0.001,9.0,deterministic: same as m=1
+full,plain,48,-5,8,0.7295,0.001,9.0,deterministic: same as m=1
+full,plain,48,0,1,0.802,0.0016,9.0,deterministic: same as m=1
+full,plain,48,0,2,0.802,0.0016,9.0,deterministic: same as m=1
+full,plain,48,0,4,0.802,0.0016,9.0,deterministic: same as m=1
+full,plain,48,0,8,0.802,0.0016,9.0,deterministic: same as m=1
+full,plain,48,5,1,0.8231,0.0012,9.0,deterministic: same as m=1
+full,plain,48,5,2,0.8231,0.0012,9.0,deterministic: same as m=1
+full,plain,48,5,4,0.8231,0.0012,9.0,deterministic: same as m=1
+full,plain,48,5,8,0.8231,0.0012,9.0,deterministic: same as m=1
+full,plain,48,10,1,0.8291,0.0013,9.0,deterministic: same as m=1
+full,plain,48,10,2,0.8291,0.0013,9.0,deterministic: same as m=1
+full,plain,48,10,4,0.8291,0.0013,9.0,deterministic: same as m=1
+full,plain,48,10,8,0.8291,0.0013,9.0,deterministic: same as m=1
+full,plain,48,15,1,0.8314,0.001,9.0,deterministic: same as m=1
+full,plain,48,15,2,0.8314,0.001,9.0,deterministic: same as m=1
+full,plain,48,15,4,0.8314,0.001,9.0,deterministic: same as m=1
+full,plain,48,15,8,0.8314,0.001,9.0,deterministic: same as m=1
+full,plain,48,20,1,0.8313,0.0011,9.0,deterministic: same as m=1
+full,plain,48,20,2,0.8313,0.0011,9.0,deterministic: same as m=1
+full,plain,48,20,4,0.8313,0.0011,9.0,deterministic: same as m=1
+full,plain,48,20,8,0.8313,0.0011,9.0,deterministic: same as m=1
+full,plain,64,-5,1,0.72,0.003,9.0,deterministic: same as m=1
+full,plain,64,-5,2,0.72,0.003,9.0,deterministic: same as m=1
+full,plain,64,-5,4,0.72,0.003,9.0,deterministic: same as m=1
+full,plain,64,-5,8,0.72,0.003,9.0,deterministic: same as m=1
+full,plain,64,0,1,0.8007,0.0025,9.0,deterministic: same as m=1
+full,plain,64,0,2,0.8007,0.0025,9.0,deterministic: same as m=1
+full,plain,64,0,4,0.8007,0.0025,9.0,deterministic: same as m=1
+full,plain,64,0,8,0.8007,0.0025,9.0,deterministic: same as m=1
+full,plain,64,5,1,0.8225,0.0013,9.0,deterministic: same as m=1
+full,plain,64,5,2,0.8225,0.0013,9.0,deterministic: same as m=1
+full,plain,64,5,4,0.8225,0.0013,9.0,deterministic: same as m=1
+full,plain,64,5,8,0.8225,0.0013,9.0,deterministic: same as m=1
+full,plain,64,10,1,0.8294,0.0011,9.0,deterministic: same as m=1
+full,plain,64,10,2,0.8294,0.0011,9.0,deterministic: same as m=1
+full,plain,64,10,4,0.8294,0.0011,9.0,deterministic: same as m=1
+full,plain,64,10,8,0.8294,0.0011,9.0,deterministic: same as m=1
+full,plain,64,15,1,0.831,0.0011,9.0,deterministic: same as m=1
+full,plain,64,15,2,0.831,0.0011,9.0,deterministic: same as m=1
+full,plain,64,15,4,0.831,0.0011,9.0,deterministic: same as m=1
+full,plain,64,15,8,0.831,0.0011,9.0,deterministic: same as m=1
+full,plain,64,20,1,0.8318,0.0004,9.0,deterministic: same as m=1
+full,plain,64,20,2,0.8318,0.0004,9.0,deterministic: same as m=1
+full,plain,64,20,4,0.8318,0.0004,9.0,deterministic: same as m=1
+full,plain,64,20,8,0.8318,0.0004,9.0,deterministic: same as m=1
+full,plain,avg,-5,1,0.7284,0.0009,9.0,deterministic: same as m=1
+full,plain,avg,-5,2,0.7284,0.0009,9.0,deterministic: same as m=1
+full,plain,avg,-5,4,0.7284,0.0009,9.0,deterministic: same as m=1
+full,plain,avg,-5,8,0.7284,0.0009,9.0,deterministic: same as m=1
+full,plain,avg,0,1,0.8022,0.0011,9.0,deterministic: same as m=1
+full,plain,avg,0,2,0.8022,0.0011,9.0,deterministic: same as m=1
+full,plain,avg,0,4,0.8022,0.0011,9.0,deterministic: same as m=1
+full,plain,avg,0,8,0.8022,0.0011,9.0,deterministic: same as m=1
+full,plain,avg,5,1,0.8226,0.0006,9.0,deterministic: same as m=1
+full,plain,avg,5,2,0.8226,0.0006,9.0,deterministic: same as m=1
+full,plain,avg,5,4,0.8226,0.0006,9.0,deterministic: same as m=1
+full,plain,avg,5,8,0.8226,0.0006,9.0,deterministic: same as m=1
+full,plain,avg,10,1,0.8284,0.0007,9.0,deterministic: same as m=1
+full,plain,avg,10,2,0.8284,0.0007,9.0,deterministic: same as m=1
+full,plain,avg,10,4,0.8284,0.0007,9.0,deterministic: same as m=1
+full,plain,avg,10,8,0.8284,0.0007,9.0,deterministic: same as m=1
+full,plain,avg,15,1,0.8309,0.0006,9.0,deterministic: same as m=1
+full,plain,avg,15,2,0.8309,0.0006,9.0,deterministic: same as m=1
+full,plain,avg,15,4,0.8309,0.0006,9.0,deterministic: same as m=1
+full,plain,avg,15,8,0.8309,0.0006,9.0,deterministic: same as m=1
+full,plain,avg,20,1,0.8314,0.0005,9.0,deterministic: same as m=1
+full,plain,avg,20,2,0.8314,0.0005,9.0,deterministic: same as m=1
+full,plain,avg,20,4,0.8314,0.0005,9.0,deterministic: same as m=1
+full,plain,avg,20,8,0.8314,0.0005,9.0,deterministic: same as m=1
+full,plain_mcdropout,16,-5,1,0.7311,0.0021,3.0,
+full,plain_mcdropout,16,-5,2,0.734,0.0012,3.0,
+full,plain_mcdropout,16,-5,4,0.7351,0.0015,3.0,
+full,plain_mcdropout,16,-5,8,0.7349,0.0019,3.0,
+full,plain_mcdropout,16,0,1,0.799,0.0017,3.0,
+full,plain_mcdropout,16,0,2,0.8002,0.0007,3.0,
+full,plain_mcdropout,16,0,4,0.8016,0.0006,3.0,
+full,plain_mcdropout,16,0,8,0.8024,0.0005,3.0,
+full,plain_mcdropout,16,5,1,0.8185,0.0028,3.0,
+full,plain_mcdropout,16,5,2,0.8196,0.0025,3.0,
+full,plain_mcdropout,16,5,4,0.8215,0.0022,3.0,
+full,plain_mcdropout,16,5,8,0.8219,0.0008,3.0,
+full,plain_mcdropout,16,10,1,0.8253,0.0014,3.0,
+full,plain_mcdropout,16,10,2,0.8261,0.0019,3.0,
+full,plain_mcdropout,16,10,4,0.8278,0.0014,3.0,
+full,plain_mcdropout,16,10,8,0.8272,0.0009,3.0,
+full,plain_mcdropout,16,15,1,0.8275,0.0013,3.0,
+full,plain_mcdropout,16,15,2,0.8289,0.0014,3.0,
+full,plain_mcdropout,16,15,4,0.8294,0.001,3.0,
+full,plain_mcdropout,16,15,8,0.8298,0.001,3.0,
+full,plain_mcdropout,16,20,1,0.828,0.0012,3.0,
+full,plain_mcdropout,16,20,2,0.8298,0.0004,3.0,
+full,plain_mcdropout,16,20,4,0.83,0.0003,3.0,
+full,plain_mcdropout,16,20,8,0.8309,0.0004,3.0,
+full,plain_mcdropout,32,-5,1,0.7227,0.0039,3.0,
+full,plain_mcdropout,32,-5,2,0.7263,0.0035,3.0,
+full,plain_mcdropout,32,-5,4,0.7288,0.0026,3.0,
+full,plain_mcdropout,32,-5,8,0.7292,0.0025,3.0,
+full,plain_mcdropout,32,0,1,0.8006,0.0016,3.0,
+full,plain_mcdropout,32,0,2,0.802,0.0024,3.0,
+full,plain_mcdropout,32,0,4,0.8027,0.0019,3.0,
+full,plain_mcdropout,32,0,8,0.8035,0.0021,3.0,
+full,plain_mcdropout,32,5,1,0.8198,0.0018,3.0,
+full,plain_mcdropout,32,5,2,0.8209,0.0017,3.0,
+full,plain_mcdropout,32,5,4,0.8223,0.0022,3.0,
+full,plain_mcdropout,32,5,8,0.8228,0.0022,3.0,
+full,plain_mcdropout,32,10,1,0.8262,0.001,3.0,
+full,plain_mcdropout,32,10,2,0.8275,0.0003,3.0,
+full,plain_mcdropout,32,10,4,0.8278,0.0013,3.0,
+full,plain_mcdropout,32,10,8,0.8282,0.0006,3.0,
+full,plain_mcdropout,32,15,1,0.8284,0.0009,3.0,
+full,plain_mcdropout,32,15,2,0.8295,0.001,3.0,
+full,plain_mcdropout,32,15,4,0.8306,0.0008,3.0,
+full,plain_mcdropout,32,15,8,0.8316,0.0008,3.0,
+full,plain_mcdropout,32,20,1,0.8297,0.0004,3.0,
+full,plain_mcdropout,32,20,2,0.8298,0.0009,3.0,
+full,plain_mcdropout,32,20,4,0.8313,0.001,3.0,
+full,plain_mcdropout,32,20,8,0.8311,0.0009,3.0,
+full,plain_mcdropout,48,-5,1,0.7217,0.002,3.0,
+full,plain_mcdropout,48,-5,2,0.7259,0.0038,3.0,
+full,plain_mcdropout,48,-5,4,0.7273,0.0031,3.0,
+full,plain_mcdropout,48,-5,8,0.7285,0.002,3.0,
+full,plain_mcdropout,48,0,1,0.7999,0.0021,3.0,
+full,plain_mcdropout,48,0,2,0.8016,0.0012,3.0,
+full,plain_mcdropout,48,0,4,0.8016,0.0004,3.0,
+full,plain_mcdropout,48,0,8,0.8024,0.0008,3.0,
+full,plain_mcdropout,48,5,1,0.8218,0.0009,3.0,
+full,plain_mcdropout,48,5,2,0.8225,0.0018,3.0,
+full,plain_mcdropout,48,5,4,0.8227,0.0011,3.0,
+full,plain_mcdropout,48,5,8,0.8233,0.0005,3.0,
+full,plain_mcdropout,48,10,1,0.8289,0.0003,3.0,
+full,plain_mcdropout,48,10,2,0.8291,0.0005,3.0,
+full,plain_mcdropout,48,10,4,0.8298,0.0009,3.0,
+full,plain_mcdropout,48,10,8,0.8305,0.0005,3.0,
+full,plain_mcdropout,48,15,1,0.8298,0.0014,3.0,
+full,plain_mcdropout,48,15,2,0.8314,0.0007,3.0,
+full,plain_mcdropout,48,15,4,0.8324,0.0011,3.0,
+full,plain_mcdropout,48,15,8,0.8313,0.0009,3.0,
+full,plain_mcdropout,48,20,1,0.828,0.0025,3.0,
+full,plain_mcdropout,48,20,2,0.831,0.0019,3.0,
+full,plain_mcdropout,48,20,4,0.8319,0.001,3.0,
+full,plain_mcdropout,48,20,8,0.8321,0.0005,3.0,
+full,plain_mcdropout,64,-5,1,0.7125,0.0016,3.0,
+full,plain_mcdropout,64,-5,2,0.7169,0.0017,3.0,
+full,plain_mcdropout,64,-5,4,0.7195,0.0026,3.0,
+full,plain_mcdropout,64,-5,8,0.7195,0.0022,3.0,
+full,plain_mcdropout,64,0,1,0.7977,0.0017,3.0,
+full,plain_mcdropout,64,0,2,0.7991,0.0026,3.0,
+full,plain_mcdropout,64,0,4,0.8005,0.0024,3.0,
+full,plain_mcdropout,64,0,8,0.8011,0.0023,3.0,
+full,plain_mcdropout,64,5,1,0.8186,0.0019,3.0,
+full,plain_mcdropout,64,5,2,0.8207,0.0017,3.0,
+full,plain_mcdropout,64,5,4,0.8216,0.0014,3.0,
+full,plain_mcdropout,64,5,8,0.8222,0.0012,3.0,
+full,plain_mcdropout,64,10,1,0.8278,0.0018,3.0,
+full,plain_mcdropout,64,10,2,0.8286,0.0008,3.0,
+full,plain_mcdropout,64,10,4,0.8303,0.0005,3.0,
+full,plain_mcdropout,64,10,8,0.8303,0.0011,3.0,
+full,plain_mcdropout,64,15,1,0.8286,0.0012,3.0,
+full,plain_mcdropout,64,15,2,0.83,0.0008,3.0,
+full,plain_mcdropout,64,15,4,0.8313,0.0014,3.0,
+full,plain_mcdropout,64,15,8,0.8317,0.0009,3.0,
+full,plain_mcdropout,64,20,1,0.8305,0.0014,3.0,
+full,plain_mcdropout,64,20,2,0.8311,0.0002,3.0,
+full,plain_mcdropout,64,20,4,0.8315,0.001,3.0,
+full,plain_mcdropout,64,20,8,0.8324,0.0013,3.0,
+full,plain_mcdropout,avg,-5,1,0.722,0.0005,3.0,
+full,plain_mcdropout,avg,-5,2,0.7258,0.0011,3.0,
+full,plain_mcdropout,avg,-5,4,0.7277,0.0003,3.0,
+full,plain_mcdropout,avg,-5,8,0.728,0.0002,3.0,
+full,plain_mcdropout,avg,0,1,0.7993,0.0011,3.0,
+full,plain_mcdropout,avg,0,2,0.8007,0.0012,3.0,
+full,plain_mcdropout,avg,0,4,0.8016,0.0005,3.0,
+full,plain_mcdropout,avg,0,8,0.8024,0.0009,3.0,
+full,plain_mcdropout,avg,5,1,0.8197,0.0011,3.0,
+full,plain_mcdropout,avg,5,2,0.8209,0.0006,3.0,
+full,plain_mcdropout,avg,5,4,0.822,0.0003,3.0,
+full,plain_mcdropout,avg,5,8,0.8226,0.0007,3.0,
+full,plain_mcdropout,avg,10,1,0.8271,0.0008,3.0,
+full,plain_mcdropout,avg,10,2,0.8278,0.0006,3.0,
+full,plain_mcdropout,avg,10,4,0.8289,0.0004,3.0,
+full,plain_mcdropout,avg,10,8,0.8291,0.0004,3.0,
+full,plain_mcdropout,avg,15,1,0.8286,0.0003,3.0,
+full,plain_mcdropout,avg,15,2,0.8299,0.0002,3.0,
+full,plain_mcdropout,avg,15,4,0.8309,0.0002,3.0,
+full,plain_mcdropout,avg,15,8,0.8311,0.0,3.0,
+full,plain_mcdropout,avg,20,1,0.829,0.0009,3.0,
+full,plain_mcdropout,avg,20,2,0.8304,0.0005,3.0,
+full,plain_mcdropout,avg,20,4,0.8312,0.0005,3.0,
+full,plain_mcdropout,avg,20,8,0.8316,0.0003,3.0,
+full,plain_wide,16,-5,1,0.7339,0.0022,9.0,deterministic: same as m=1
+full,plain_wide,16,-5,2,0.7339,0.0022,9.0,deterministic: same as m=1
+full,plain_wide,16,-5,4,0.7339,0.0022,9.0,deterministic: same as m=1
+full,plain_wide,16,-5,8,0.7339,0.0022,9.0,deterministic: same as m=1
+full,plain_wide,16,0,1,0.8022,0.0019,9.0,deterministic: same as m=1
+full,plain_wide,16,0,2,0.8022,0.0019,9.0,deterministic: same as m=1
+full,plain_wide,16,0,4,0.8022,0.0019,9.0,deterministic: same as m=1
+full,plain_wide,16,0,8,0.8022,0.0019,9.0,deterministic: same as m=1
+full,plain_wide,16,5,1,0.8214,0.0012,9.0,deterministic: same as m=1
+full,plain_wide,16,5,2,0.8214,0.0012,9.0,deterministic: same as m=1
+full,plain_wide,16,5,4,0.8214,0.0012,9.0,deterministic: same as m=1
+full,plain_wide,16,5,8,0.8214,0.0012,9.0,deterministic: same as m=1
+full,plain_wide,16,10,1,0.8268,0.0013,9.0,deterministic: same as m=1
+full,plain_wide,16,10,2,0.8268,0.0013,9.0,deterministic: same as m=1
+full,plain_wide,16,10,4,0.8268,0.0013,9.0,deterministic: same as m=1
+full,plain_wide,16,10,8,0.8268,0.0013,9.0,deterministic: same as m=1
+full,plain_wide,16,15,1,0.8292,0.0007,9.0,deterministic: same as m=1
+full,plain_wide,16,15,2,0.8292,0.0007,9.0,deterministic: same as m=1
+full,plain_wide,16,15,4,0.8292,0.0007,9.0,deterministic: same as m=1
+full,plain_wide,16,15,8,0.8292,0.0007,9.0,deterministic: same as m=1
+full,plain_wide,16,20,1,0.8302,0.001,9.0,deterministic: same as m=1
+full,plain_wide,16,20,2,0.8302,0.001,9.0,deterministic: same as m=1
+full,plain_wide,16,20,4,0.8302,0.001,9.0,deterministic: same as m=1
+full,plain_wide,16,20,8,0.8302,0.001,9.0,deterministic: same as m=1
+full,plain_wide,32,-5,1,0.7279,0.0033,9.0,deterministic: same as m=1
+full,plain_wide,32,-5,2,0.7279,0.0033,9.0,deterministic: same as m=1
+full,plain_wide,32,-5,4,0.7279,0.0033,9.0,deterministic: same as m=1
+full,plain_wide,32,-5,8,0.7279,0.0033,9.0,deterministic: same as m=1
+full,plain_wide,32,0,1,0.8033,0.0018,9.0,deterministic: same as m=1
+full,plain_wide,32,0,2,0.8033,0.0018,9.0,deterministic: same as m=1
+full,plain_wide,32,0,4,0.8033,0.0018,9.0,deterministic: same as m=1
+full,plain_wide,32,0,8,0.8033,0.0018,9.0,deterministic: same as m=1
+full,plain_wide,32,5,1,0.823,0.0028,9.0,deterministic: same as m=1
+full,plain_wide,32,5,2,0.823,0.0028,9.0,deterministic: same as m=1
+full,plain_wide,32,5,4,0.823,0.0028,9.0,deterministic: same as m=1
+full,plain_wide,32,5,8,0.823,0.0028,9.0,deterministic: same as m=1
+full,plain_wide,32,10,1,0.8281,0.0014,9.0,deterministic: same as m=1
+full,plain_wide,32,10,2,0.8281,0.0014,9.0,deterministic: same as m=1
+full,plain_wide,32,10,4,0.8281,0.0014,9.0,deterministic: same as m=1
+full,plain_wide,32,10,8,0.8281,0.0014,9.0,deterministic: same as m=1
+full,plain_wide,32,15,1,0.8299,0.0015,9.0,deterministic: same as m=1
+full,plain_wide,32,15,2,0.8299,0.0015,9.0,deterministic: same as m=1
+full,plain_wide,32,15,4,0.8299,0.0015,9.0,deterministic: same as m=1
+full,plain_wide,32,15,8,0.8299,0.0015,9.0,deterministic: same as m=1
+full,plain_wide,32,20,1,0.8304,0.0019,9.0,deterministic: same as m=1
+full,plain_wide,32,20,2,0.8304,0.0019,9.0,deterministic: same as m=1
+full,plain_wide,32,20,4,0.8304,0.0019,9.0,deterministic: same as m=1
+full,plain_wide,32,20,8,0.8304,0.0019,9.0,deterministic: same as m=1
+full,plain_wide,48,-5,1,0.728,0.0022,9.0,deterministic: same as m=1
+full,plain_wide,48,-5,2,0.728,0.0022,9.0,deterministic: same as m=1
+full,plain_wide,48,-5,4,0.728,0.0022,9.0,deterministic: same as m=1
+full,plain_wide,48,-5,8,0.728,0.0022,9.0,deterministic: same as m=1
+full,plain_wide,48,0,1,0.8015,0.0016,9.0,deterministic: same as m=1
+full,plain_wide,48,0,2,0.8015,0.0016,9.0,deterministic: same as m=1
+full,plain_wide,48,0,4,0.8015,0.0016,9.0,deterministic: same as m=1
+full,plain_wide,48,0,8,0.8015,0.0016,9.0,deterministic: same as m=1
+full,plain_wide,48,5,1,0.8236,0.0016,9.0,deterministic: same as m=1
+full,plain_wide,48,5,2,0.8236,0.0016,9.0,deterministic: same as m=1
+full,plain_wide,48,5,4,0.8236,0.0016,9.0,deterministic: same as m=1
+full,plain_wide,48,5,8,0.8236,0.0016,9.0,deterministic: same as m=1
+full,plain_wide,48,10,1,0.829,0.0016,9.0,deterministic: same as m=1
+full,plain_wide,48,10,2,0.829,0.0016,9.0,deterministic: same as m=1
+full,plain_wide,48,10,4,0.829,0.0016,9.0,deterministic: same as m=1
+full,plain_wide,48,10,8,0.829,0.0016,9.0,deterministic: same as m=1
+full,plain_wide,48,15,1,0.8302,0.0014,9.0,deterministic: same as m=1
+full,plain_wide,48,15,2,0.8302,0.0014,9.0,deterministic: same as m=1
+full,plain_wide,48,15,4,0.8302,0.0014,9.0,deterministic: same as m=1
+full,plain_wide,48,15,8,0.8302,0.0014,9.0,deterministic: same as m=1
+full,plain_wide,48,20,1,0.831,0.0011,9.0,deterministic: same as m=1
+full,plain_wide,48,20,2,0.831,0.0011,9.0,deterministic: same as m=1
+full,plain_wide,48,20,4,0.831,0.0011,9.0,deterministic: same as m=1
+full,plain_wide,48,20,8,0.831,0.0011,9.0,deterministic: same as m=1
+full,plain_wide,64,-5,1,0.7178,0.0036,9.0,deterministic: same as m=1
+full,plain_wide,64,-5,2,0.7178,0.0036,9.0,deterministic: same as m=1
+full,plain_wide,64,-5,4,0.7178,0.0036,9.0,deterministic: same as m=1
+full,plain_wide,64,-5,8,0.7178,0.0036,9.0,deterministic: same as m=1
+full,plain_wide,64,0,1,0.8011,0.0028,9.0,deterministic: same as m=1
+full,plain_wide,64,0,2,0.8011,0.0028,9.0,deterministic: same as m=1
+full,plain_wide,64,0,4,0.8011,0.0028,9.0,deterministic: same as m=1
+full,plain_wide,64,0,8,0.8011,0.0028,9.0,deterministic: same as m=1
+full,plain_wide,64,5,1,0.8223,0.0016,9.0,deterministic: same as m=1
+full,plain_wide,64,5,2,0.8223,0.0016,9.0,deterministic: same as m=1
+full,plain_wide,64,5,4,0.8223,0.0016,9.0,deterministic: same as m=1
+full,plain_wide,64,5,8,0.8223,0.0016,9.0,deterministic: same as m=1
+full,plain_wide,64,10,1,0.8298,0.0013,9.0,deterministic: same as m=1
+full,plain_wide,64,10,2,0.8298,0.0013,9.0,deterministic: same as m=1
+full,plain_wide,64,10,4,0.8298,0.0013,9.0,deterministic: same as m=1
+full,plain_wide,64,10,8,0.8298,0.0013,9.0,deterministic: same as m=1
+full,plain_wide,64,15,1,0.8306,0.0016,9.0,deterministic: same as m=1
+full,plain_wide,64,15,2,0.8306,0.0016,9.0,deterministic: same as m=1
+full,plain_wide,64,15,4,0.8306,0.0016,9.0,deterministic: same as m=1
+full,plain_wide,64,15,8,0.8306,0.0016,9.0,deterministic: same as m=1
+full,plain_wide,64,20,1,0.8319,0.0015,9.0,deterministic: same as m=1
+full,plain_wide,64,20,2,0.8319,0.0015,9.0,deterministic: same as m=1
+full,plain_wide,64,20,4,0.8319,0.0015,9.0,deterministic: same as m=1
+full,plain_wide,64,20,8,0.8319,0.0015,9.0,deterministic: same as m=1
+full,plain_wide,avg,-5,1,0.7269,0.0013,9.0,deterministic: same as m=1
+full,plain_wide,avg,-5,2,0.7269,0.0013,9.0,deterministic: same as m=1
+full,plain_wide,avg,-5,4,0.7269,0.0013,9.0,deterministic: same as m=1
+full,plain_wide,avg,-5,8,0.7269,0.0013,9.0,deterministic: same as m=1
+full,plain_wide,avg,0,1,0.802,0.0013,9.0,deterministic: same as m=1
+full,plain_wide,avg,0,2,0.802,0.0013,9.0,deterministic: same as m=1
+full,plain_wide,avg,0,4,0.802,0.0013,9.0,deterministic: same as m=1
+full,plain_wide,avg,0,8,0.802,0.0013,9.0,deterministic: same as m=1
+full,plain_wide,avg,5,1,0.8226,0.0011,9.0,deterministic: same as m=1
+full,plain_wide,avg,5,2,0.8226,0.0011,9.0,deterministic: same as m=1
+full,plain_wide,avg,5,4,0.8226,0.0011,9.0,deterministic: same as m=1
+full,plain_wide,avg,5,8,0.8226,0.0011,9.0,deterministic: same as m=1
+full,plain_wide,avg,10,1,0.8284,0.0011,9.0,deterministic: same as m=1
+full,plain_wide,avg,10,2,0.8284,0.0011,9.0,deterministic: same as m=1
+full,plain_wide,avg,10,4,0.8284,0.0011,9.0,deterministic: same as m=1
+full,plain_wide,avg,10,8,0.8284,0.0011,9.0,deterministic: same as m=1
+full,plain_wide,avg,15,1,0.83,0.0011,9.0,deterministic: same as m=1
+full,plain_wide,avg,15,2,0.83,0.0011,9.0,deterministic: same as m=1
+full,plain_wide,avg,15,4,0.83,0.0011,9.0,deterministic: same as m=1
+full,plain_wide,avg,15,8,0.83,0.0011,9.0,deterministic: same as m=1
+full,plain_wide,avg,20,1,0.8309,0.0012,9.0,deterministic: same as m=1
+full,plain_wide,avg,20,2,0.8309,0.0012,9.0,deterministic: same as m=1
+full,plain_wide,avg,20,4,0.8309,0.0012,9.0,deterministic: same as m=1
+full,plain_wide,avg,20,8,0.8309,0.0012,9.0,deterministic: same as m=1
+small,cvae,16,-5,1,0.5242,0.0022,9.0,
+small,cvae,16,-5,2,0.524,0.0022,9.0,
+small,cvae,16,-5,4,0.5239,0.0023,9.0,
+small,cvae,16,-5,8,0.5239,0.0023,9.0,
+small,cvae,16,0,1,0.596,0.0019,9.0,
+small,cvae,16,0,2,0.5958,0.002,9.0,
+small,cvae,16,0,4,0.5957,0.0023,9.0,
+small,cvae,16,0,8,0.5955,0.0022,9.0,
+small,cvae,16,5,1,0.6275,0.0018,9.0,
+small,cvae,16,5,2,0.6274,0.0018,9.0,
+small,cvae,16,5,4,0.6273,0.0019,9.0,
+small,cvae,16,5,8,0.6274,0.0017,9.0,
+small,cvae,16,10,1,0.6373,0.0013,9.0,
+small,cvae,16,10,2,0.6375,0.0013,9.0,
+small,cvae,16,10,4,0.6375,0.0014,9.0,
+small,cvae,16,10,8,0.6376,0.0012,9.0,
+small,cvae,16,15,1,0.6408,0.0016,9.0,
+small,cvae,16,15,2,0.6408,0.0015,9.0,
+small,cvae,16,15,4,0.6408,0.0015,9.0,
+small,cvae,16,15,8,0.6408,0.0015,9.0,
+small,cvae,16,20,1,0.6423,0.0011,9.0,
+small,cvae,16,20,2,0.6424,0.001,9.0,
+small,cvae,16,20,4,0.6425,0.001,9.0,
+small,cvae,16,20,8,0.6423,0.0011,9.0,
+small,cvae,32,-5,1,0.5153,0.0029,9.0,
+small,cvae,32,-5,2,0.5153,0.0029,9.0,
+small,cvae,32,-5,4,0.5152,0.0028,9.0,
+small,cvae,32,-5,8,0.5152,0.0027,9.0,
+small,cvae,32,0,1,0.5957,0.0017,9.0,
+small,cvae,32,0,2,0.5956,0.0019,9.0,
+small,cvae,32,0,4,0.5956,0.002,9.0,
+small,cvae,32,0,8,0.5957,0.0022,9.0,
+small,cvae,32,5,1,0.6302,0.0018,9.0,
+small,cvae,32,5,2,0.6301,0.0019,9.0,
+small,cvae,32,5,4,0.6301,0.0019,9.0,
+small,cvae,32,5,8,0.6301,0.0019,9.0,
+small,cvae,32,10,1,0.6426,0.0014,9.0,
+small,cvae,32,10,2,0.6426,0.0013,9.0,
+small,cvae,32,10,4,0.6426,0.0012,9.0,
+small,cvae,32,10,8,0.6425,0.0014,9.0,
+small,cvae,32,15,1,0.6463,0.0017,9.0,
+small,cvae,32,15,2,0.6463,0.0017,9.0,
+small,cvae,32,15,4,0.6463,0.0018,9.0,
+small,cvae,32,15,8,0.6461,0.0018,9.0,
+small,cvae,32,20,1,0.6475,0.001,9.0,
+small,cvae,32,20,2,0.6475,0.0011,9.0,
+small,cvae,32,20,4,0.6476,0.0009,9.0,
+small,cvae,32,20,8,0.6475,0.0011,9.0,
+small,cvae,48,-5,1,0.5142,0.0041,9.0,
+small,cvae,48,-5,2,0.5141,0.0039,9.0,
+small,cvae,48,-5,4,0.5139,0.0038,9.0,
+small,cvae,48,-5,8,0.5139,0.0038,9.0,
+small,cvae,48,0,1,0.6,0.0025,9.0,
+small,cvae,48,0,2,0.6002,0.0026,9.0,
+small,cvae,48,0,4,0.6003,0.0024,9.0,
+small,cvae,48,0,8,0.6003,0.0024,9.0,
+small,cvae,48,5,1,0.6347,0.001,9.0,
+small,cvae,48,5,2,0.6346,0.001,9.0,
+small,cvae,48,5,4,0.6345,0.0011,9.0,
+small,cvae,48,5,8,0.6346,0.0011,9.0,
+small,cvae,48,10,1,0.6447,0.0014,9.0,
+small,cvae,48,10,2,0.6446,0.0012,9.0,
+small,cvae,48,10,4,0.6445,0.0013,9.0,
+small,cvae,48,10,8,0.6445,0.0014,9.0,
+small,cvae,48,15,1,0.6506,0.0018,9.0,
+small,cvae,48,15,2,0.6506,0.0019,9.0,
+small,cvae,48,15,4,0.6505,0.002,9.0,
+small,cvae,48,15,8,0.6506,0.002,9.0,
+small,cvae,48,20,1,0.6522,0.0022,9.0,
+small,cvae,48,20,2,0.6524,0.0021,9.0,
+small,cvae,48,20,4,0.6524,0.0021,9.0,
+small,cvae,48,20,8,0.6524,0.0022,9.0,
+small,cvae,64,-5,1,0.5107,0.0036,9.0,
+small,cvae,64,-5,2,0.5107,0.0035,9.0,
+small,cvae,64,-5,4,0.5107,0.0036,9.0,
+small,cvae,64,-5,8,0.5106,0.0035,9.0,
+small,cvae,64,0,1,0.5983,0.0021,9.0,
+small,cvae,64,0,2,0.5983,0.0021,9.0,
+small,cvae,64,0,4,0.5983,0.0021,9.0,
+small,cvae,64,0,8,0.5983,0.0021,9.0,
+small,cvae,64,5,1,0.6313,0.002,9.0,
+small,cvae,64,5,2,0.6313,0.0019,9.0,
+small,cvae,64,5,4,0.6314,0.0021,9.0,
+small,cvae,64,5,8,0.6314,0.002,9.0,
+small,cvae,64,10,1,0.6457,0.0015,9.0,
+small,cvae,64,10,2,0.6456,0.0016,9.0,
+small,cvae,64,10,4,0.6457,0.0016,9.0,
+small,cvae,64,10,8,0.6456,0.0016,9.0,
+small,cvae,64,15,1,0.6492,0.0016,9.0,
+small,cvae,64,15,2,0.6492,0.0018,9.0,
+small,cvae,64,15,4,0.6491,0.0017,9.0,
+small,cvae,64,15,8,0.6492,0.0017,9.0,
+small,cvae,64,20,1,0.6503,0.0014,9.0,
+small,cvae,64,20,2,0.6503,0.0013,9.0,
+small,cvae,64,20,4,0.6504,0.0012,9.0,
+small,cvae,64,20,8,0.6503,0.0014,9.0,
+small,cvae,avg,-5,1,0.5161,0.0023,9.0,
+small,cvae,avg,-5,2,0.516,0.0022,9.0,
+small,cvae,avg,-5,4,0.5159,0.0021,9.0,
+small,cvae,avg,-5,8,0.5159,0.0021,9.0,
+small,cvae,avg,0,1,0.5975,0.0009,9.0,
+small,cvae,avg,0,2,0.5975,0.0009,9.0,
+small,cvae,avg,0,4,0.5975,0.0009,9.0,
+small,cvae,avg,0,8,0.5975,0.0009,9.0,
+small,cvae,avg,5,1,0.6309,0.0008,9.0,
+small,cvae,avg,5,2,0.6309,0.0008,9.0,
+small,cvae,avg,5,4,0.6309,0.0009,9.0,
+small,cvae,avg,5,8,0.6309,0.0008,9.0,
+small,cvae,avg,10,1,0.6426,0.001,9.0,
+small,cvae,avg,10,2,0.6426,0.0009,9.0,
+small,cvae,avg,10,4,0.6426,0.001,9.0,
+small,cvae,avg,10,8,0.6425,0.001,9.0,
+small,cvae,avg,15,1,0.6467,0.001,9.0,
+small,cvae,avg,15,2,0.6467,0.001,9.0,
+small,cvae,avg,15,4,0.6467,0.001,9.0,
+small,cvae,avg,15,8,0.6467,0.001,9.0,
+small,cvae,avg,20,1,0.6481,0.0011,9.0,
+small,cvae,avg,20,2,0.6481,0.001,9.0,
+small,cvae,avg,20,4,0.6482,0.001,9.0,
+small,cvae,avg,20,8,0.6481,0.001,9.0,
+small,cvae_fb,16,-5,1,0.5188,0.0052,9.0,
+small,cvae_fb,16,-5,2,0.5209,0.004,9.0,
+small,cvae_fb,16,-5,4,0.5225,0.0045,9.0,
+small,cvae_fb,16,-5,8,0.5233,0.0044,9.0,
+small,cvae_fb,16,0,1,0.5926,0.0011,9.0,
+small,cvae_fb,16,0,2,0.5948,0.0017,9.0,
+small,cvae_fb,16,0,4,0.5945,0.0014,9.0,
+small,cvae_fb,16,0,8,0.5948,0.0018,9.0,
+small,cvae_fb,16,5,1,0.6259,0.002,9.0,
+small,cvae_fb,16,5,2,0.6263,0.0026,9.0,
+small,cvae_fb,16,5,4,0.6275,0.0028,9.0,
+small,cvae_fb,16,5,8,0.6278,0.0022,9.0,
+small,cvae_fb,16,10,1,0.6342,0.0026,9.0,
+small,cvae_fb,16,10,2,0.6364,0.0012,9.0,
+small,cvae_fb,16,10,4,0.6369,0.0015,9.0,
+small,cvae_fb,16,10,8,0.6372,0.0008,9.0,
+small,cvae_fb,16,15,1,0.6369,0.0018,9.0,
+small,cvae_fb,16,15,2,0.6385,0.0016,9.0,
+small,cvae_fb,16,15,4,0.6393,0.0018,9.0,
+small,cvae_fb,16,15,8,0.6406,0.0019,9.0,
+small,cvae_fb,16,20,1,0.639,0.0014,9.0,
+small,cvae_fb,16,20,2,0.6406,0.0013,9.0,
+small,cvae_fb,16,20,4,0.6412,0.0011,9.0,
+small,cvae_fb,16,20,8,0.6417,0.0012,9.0,
+small,cvae_fb,32,-5,1,0.5114,0.0031,9.0,
+small,cvae_fb,32,-5,2,0.5138,0.0036,9.0,
+small,cvae_fb,32,-5,4,0.5147,0.0027,9.0,
+small,cvae_fb,32,-5,8,0.5153,0.0034,9.0,
+small,cvae_fb,32,0,1,0.592,0.0028,9.0,
+small,cvae_fb,32,0,2,0.595,0.0031,9.0,
+small,cvae_fb,32,0,4,0.5945,0.0027,9.0,
+small,cvae_fb,32,0,8,0.595,0.0025,9.0,
+small,cvae_fb,32,5,1,0.6283,0.0029,9.0,
+small,cvae_fb,32,5,2,0.6295,0.0022,9.0,
+small,cvae_fb,32,5,4,0.6291,0.0026,9.0,
+small,cvae_fb,32,5,8,0.6299,0.003,9.0,
+small,cvae_fb,32,10,1,0.6398,0.0018,9.0,
+small,cvae_fb,32,10,2,0.641,0.0014,9.0,
+small,cvae_fb,32,10,4,0.6422,0.0015,9.0,
+small,cvae_fb,32,10,8,0.6421,0.0013,9.0,
+small,cvae_fb,32,15,1,0.6436,0.0018,9.0,
+small,cvae_fb,32,15,2,0.6449,0.0015,9.0,
+small,cvae_fb,32,15,4,0.6453,0.0015,9.0,
+small,cvae_fb,32,15,8,0.6449,0.0014,9.0,
+small,cvae_fb,32,20,1,0.6457,0.0015,9.0,
+small,cvae_fb,32,20,2,0.6468,0.001,9.0,
+small,cvae_fb,32,20,4,0.6476,0.0013,9.0,
+small,cvae_fb,32,20,8,0.6479,0.0013,9.0,
+small,cvae_fb,48,-5,1,0.509,0.0042,9.0,
+small,cvae_fb,48,-5,2,0.5113,0.0045,9.0,
+small,cvae_fb,48,-5,4,0.5125,0.0044,9.0,
+small,cvae_fb,48,-5,8,0.5132,0.0042,9.0,
+small,cvae_fb,48,0,1,0.5974,0.0031,9.0,
+small,cvae_fb,48,0,2,0.5984,0.003,9.0,
+small,cvae_fb,48,0,4,0.6003,0.0029,9.0,
+small,cvae_fb,48,0,8,0.6005,0.0026,9.0,
+small,cvae_fb,48,5,1,0.631,0.0013,9.0,
+small,cvae_fb,48,5,2,0.6329,0.0016,9.0,
+small,cvae_fb,48,5,4,0.633,0.0028,9.0,
+small,cvae_fb,48,5,8,0.6336,0.0024,9.0,
+small,cvae_fb,48,10,1,0.6429,0.0012,9.0,
+small,cvae_fb,48,10,2,0.6438,0.0019,9.0,
+small,cvae_fb,48,10,4,0.6445,0.0017,9.0,
+small,cvae_fb,48,10,8,0.6448,0.0018,9.0,
+small,cvae_fb,48,15,1,0.6475,0.0017,9.0,
+small,cvae_fb,48,15,2,0.6489,0.0018,9.0,
+small,cvae_fb,48,15,4,0.6491,0.0015,9.0,
+small,cvae_fb,48,15,8,0.6494,0.0017,9.0,
+small,cvae_fb,48,20,1,0.6494,0.0022,9.0,
+small,cvae_fb,48,20,2,0.6508,0.0018,9.0,
+small,cvae_fb,48,20,4,0.651,0.0011,9.0,
+small,cvae_fb,48,20,8,0.6513,0.0009,9.0,
+small,cvae_fb,64,-5,1,0.5048,0.0029,9.0,
+small,cvae_fb,64,-5,2,0.5085,0.0027,9.0,
+small,cvae_fb,64,-5,4,0.5098,0.0027,9.0,
+small,cvae_fb,64,-5,8,0.5109,0.0022,9.0,
+small,cvae_fb,64,0,1,0.5945,0.0025,9.0,
+small,cvae_fb,64,0,2,0.5959,0.0026,9.0,
+small,cvae_fb,64,0,4,0.5972,0.0027,9.0,
+small,cvae_fb,64,0,8,0.5976,0.003,9.0,
+small,cvae_fb,64,5,1,0.6293,0.0022,9.0,
+small,cvae_fb,64,5,2,0.6304,0.0025,9.0,
+small,cvae_fb,64,5,4,0.6311,0.0022,9.0,
+small,cvae_fb,64,5,8,0.6315,0.0019,9.0,
+small,cvae_fb,64,10,1,0.6434,0.0021,9.0,
+small,cvae_fb,64,10,2,0.6448,0.0015,9.0,
+small,cvae_fb,64,10,4,0.645,0.0018,9.0,
+small,cvae_fb,64,10,8,0.6455,0.0012,9.0,
+small,cvae_fb,64,15,1,0.6486,0.0017,9.0,
+small,cvae_fb,64,15,2,0.6498,0.0014,9.0,
+small,cvae_fb,64,15,4,0.6503,0.0013,9.0,
+small,cvae_fb,64,15,8,0.6501,0.0013,9.0,
+small,cvae_fb,64,20,1,0.6485,0.0015,9.0,
+small,cvae_fb,64,20,2,0.65,0.0011,9.0,
+small,cvae_fb,64,20,4,0.6503,0.001,9.0,
+small,cvae_fb,64,20,8,0.6506,0.0012,9.0,
+small,cvae_fb,avg,-5,1,0.511,0.0023,9.0,
+small,cvae_fb,avg,-5,2,0.5136,0.0019,9.0,
+small,cvae_fb,avg,-5,4,0.5149,0.0018,9.0,
+small,cvae_fb,avg,-5,8,0.5157,0.002,9.0,
+small,cvae_fb,avg,0,1,0.5941,0.0011,9.0,
+small,cvae_fb,avg,0,2,0.596,0.0012,9.0,
+small,cvae_fb,avg,0,4,0.5966,0.0012,9.0,
+small,cvae_fb,avg,0,8,0.597,0.0013,9.0,
+small,cvae_fb,avg,5,1,0.6286,0.001,9.0,
+small,cvae_fb,avg,5,2,0.6298,0.0013,9.0,
+small,cvae_fb,avg,5,4,0.6302,0.0013,9.0,
+small,cvae_fb,avg,5,8,0.6307,0.0013,9.0,
+small,cvae_fb,avg,10,1,0.6401,0.0012,9.0,
+small,cvae_fb,avg,10,2,0.6415,0.0009,9.0,
+small,cvae_fb,avg,10,4,0.6421,0.0011,9.0,
+small,cvae_fb,avg,10,8,0.6424,0.0009,9.0,
+small,cvae_fb,avg,15,1,0.6441,0.0007,9.0,
+small,cvae_fb,avg,15,2,0.6455,0.0009,9.0,
+small,cvae_fb,avg,15,4,0.646,0.0009,9.0,
+small,cvae_fb,avg,15,8,0.6462,0.0008,9.0,
+small,cvae_fb,avg,20,1,0.6457,0.0009,9.0,
+small,cvae_fb,avg,20,2,0.6471,0.0006,9.0,
+small,cvae_fb,avg,20,4,0.6475,0.0005,9.0,
+small,cvae_fb,avg,20,8,0.6479,0.0005,9.0,
+small,plain,16,-5,1,0.5256,0.0038,9.0,deterministic: same as m=1
+small,plain,16,-5,2,0.5256,0.0038,9.0,deterministic: same as m=1
+small,plain,16,-5,4,0.5256,0.0038,9.0,deterministic: same as m=1
+small,plain,16,-5,8,0.5256,0.0038,9.0,deterministic: same as m=1
+small,plain,16,0,1,0.5939,0.0017,9.0,deterministic: same as m=1
+small,plain,16,0,2,0.5939,0.0017,9.0,deterministic: same as m=1
+small,plain,16,0,4,0.5939,0.0017,9.0,deterministic: same as m=1
+small,plain,16,0,8,0.5939,0.0017,9.0,deterministic: same as m=1
+small,plain,16,5,1,0.6228,0.002,9.0,deterministic: same as m=1
+small,plain,16,5,2,0.6228,0.002,9.0,deterministic: same as m=1
+small,plain,16,5,4,0.6228,0.002,9.0,deterministic: same as m=1
+small,plain,16,5,8,0.6228,0.002,9.0,deterministic: same as m=1
+small,plain,16,10,1,0.6313,0.0022,9.0,deterministic: same as m=1
+small,plain,16,10,2,0.6313,0.0022,9.0,deterministic: same as m=1
+small,plain,16,10,4,0.6313,0.0022,9.0,deterministic: same as m=1
+small,plain,16,10,8,0.6313,0.0022,9.0,deterministic: same as m=1
+small,plain,16,15,1,0.6318,0.0021,9.0,deterministic: same as m=1
+small,plain,16,15,2,0.6318,0.0021,9.0,deterministic: same as m=1
+small,plain,16,15,4,0.6318,0.0021,9.0,deterministic: same as m=1
+small,plain,16,15,8,0.6318,0.0021,9.0,deterministic: same as m=1
+small,plain,16,20,1,0.6339,0.0017,9.0,deterministic: same as m=1
+small,plain,16,20,2,0.6339,0.0017,9.0,deterministic: same as m=1
+small,plain,16,20,4,0.6339,0.0017,9.0,deterministic: same as m=1
+small,plain,16,20,8,0.6339,0.0017,9.0,deterministic: same as m=1
+small,plain,32,-5,1,0.5199,0.0038,9.0,deterministic: same as m=1
+small,plain,32,-5,2,0.5199,0.0038,9.0,deterministic: same as m=1
+small,plain,32,-5,4,0.5199,0.0038,9.0,deterministic: same as m=1
+small,plain,32,-5,8,0.5199,0.0038,9.0,deterministic: same as m=1
+small,plain,32,0,1,0.595,0.0024,9.0,deterministic: same as m=1
+small,plain,32,0,2,0.595,0.0024,9.0,deterministic: same as m=1
+small,plain,32,0,4,0.595,0.0024,9.0,deterministic: same as m=1
+small,plain,32,0,8,0.595,0.0024,9.0,deterministic: same as m=1
+small,plain,32,5,1,0.6257,0.0027,9.0,deterministic: same as m=1
+small,plain,32,5,2,0.6257,0.0027,9.0,deterministic: same as m=1
+small,plain,32,5,4,0.6257,0.0027,9.0,deterministic: same as m=1
+small,plain,32,5,8,0.6257,0.0027,9.0,deterministic: same as m=1
+small,plain,32,10,1,0.6348,0.0015,9.0,deterministic: same as m=1
+small,plain,32,10,2,0.6348,0.0015,9.0,deterministic: same as m=1
+small,plain,32,10,4,0.6348,0.0015,9.0,deterministic: same as m=1
+small,plain,32,10,8,0.6348,0.0015,9.0,deterministic: same as m=1
+small,plain,32,15,1,0.6392,0.0018,9.0,deterministic: same as m=1
+small,plain,32,15,2,0.6392,0.0018,9.0,deterministic: same as m=1
+small,plain,32,15,4,0.6392,0.0018,9.0,deterministic: same as m=1
+small,plain,32,15,8,0.6392,0.0018,9.0,deterministic: same as m=1
+small,plain,32,20,1,0.6395,0.0016,9.0,deterministic: same as m=1
+small,plain,32,20,2,0.6395,0.0016,9.0,deterministic: same as m=1
+small,plain,32,20,4,0.6395,0.0016,9.0,deterministic: same as m=1
+small,plain,32,20,8,0.6395,0.0016,9.0,deterministic: same as m=1
+small,plain,48,-5,1,0.517,0.0033,9.0,deterministic: same as m=1
+small,plain,48,-5,2,0.517,0.0033,9.0,deterministic: same as m=1
+small,plain,48,-5,4,0.517,0.0033,9.0,deterministic: same as m=1
+small,plain,48,-5,8,0.517,0.0033,9.0,deterministic: same as m=1
+small,plain,48,0,1,0.5987,0.0031,9.0,deterministic: same as m=1
+small,plain,48,0,2,0.5987,0.0031,9.0,deterministic: same as m=1
+small,plain,48,0,4,0.5987,0.0031,9.0,deterministic: same as m=1
+small,plain,48,0,8,0.5987,0.0031,9.0,deterministic: same as m=1
+small,plain,48,5,1,0.6295,0.0016,9.0,deterministic: same as m=1
+small,plain,48,5,2,0.6295,0.0016,9.0,deterministic: same as m=1
+small,plain,48,5,4,0.6295,0.0016,9.0,deterministic: same as m=1
+small,plain,48,5,8,0.6295,0.0016,9.0,deterministic: same as m=1
+small,plain,48,10,1,0.6367,0.0014,9.0,deterministic: same as m=1
+small,plain,48,10,2,0.6367,0.0014,9.0,deterministic: same as m=1
+small,plain,48,10,4,0.6367,0.0014,9.0,deterministic: same as m=1
+small,plain,48,10,8,0.6367,0.0014,9.0,deterministic: same as m=1
+small,plain,48,15,1,0.6425,0.0018,9.0,deterministic: same as m=1
+small,plain,48,15,2,0.6425,0.0018,9.0,deterministic: same as m=1
+small,plain,48,15,4,0.6425,0.0018,9.0,deterministic: same as m=1
+small,plain,48,15,8,0.6425,0.0018,9.0,deterministic: same as m=1
+small,plain,48,20,1,0.6431,0.0016,9.0,deterministic: same as m=1
+small,plain,48,20,2,0.6431,0.0016,9.0,deterministic: same as m=1
+small,plain,48,20,4,0.6431,0.0016,9.0,deterministic: same as m=1
+small,plain,48,20,8,0.6431,0.0016,9.0,deterministic: same as m=1
+small,plain,64,-5,1,0.5145,0.0049,9.0,deterministic: same as m=1
+small,plain,64,-5,2,0.5145,0.0049,9.0,deterministic: same as m=1
+small,plain,64,-5,4,0.5145,0.0049,9.0,deterministic: same as m=1
+small,plain,64,-5,8,0.5145,0.0049,9.0,deterministic: same as m=1
+small,plain,64,0,1,0.5988,0.0037,9.0,deterministic: same as m=1
+small,plain,64,0,2,0.5988,0.0037,9.0,deterministic: same as m=1
+small,plain,64,0,4,0.5988,0.0037,9.0,deterministic: same as m=1
+small,plain,64,0,8,0.5988,0.0037,9.0,deterministic: same as m=1
+small,plain,64,5,1,0.6265,0.0021,9.0,deterministic: same as m=1
+small,plain,64,5,2,0.6265,0.0021,9.0,deterministic: same as m=1
+small,plain,64,5,4,0.6265,0.0021,9.0,deterministic: same as m=1
+small,plain,64,5,8,0.6265,0.0021,9.0,deterministic: same as m=1
+small,plain,64,10,1,0.6394,0.0016,9.0,deterministic: same as m=1
+small,plain,64,10,2,0.6394,0.0016,9.0,deterministic: same as m=1
+small,plain,64,10,4,0.6394,0.0016,9.0,deterministic: same as m=1
+small,plain,64,10,8,0.6394,0.0016,9.0,deterministic: same as m=1
+small,plain,64,15,1,0.6429,0.001,9.0,deterministic: same as m=1
+small,plain,64,15,2,0.6429,0.001,9.0,deterministic: same as m=1
+small,plain,64,15,4,0.6429,0.001,9.0,deterministic: same as m=1
+small,plain,64,15,8,0.6429,0.001,9.0,deterministic: same as m=1
+small,plain,64,20,1,0.6445,0.0014,9.0,deterministic: same as m=1
+small,plain,64,20,2,0.6445,0.0014,9.0,deterministic: same as m=1
+small,plain,64,20,4,0.6445,0.0014,9.0,deterministic: same as m=1
+small,plain,64,20,8,0.6445,0.0014,9.0,deterministic: same as m=1
+small,plain,avg,-5,1,0.5193,0.0033,9.0,deterministic: same as m=1
+small,plain,avg,-5,2,0.5193,0.0033,9.0,deterministic: same as m=1
+small,plain,avg,-5,4,0.5193,0.0033,9.0,deterministic: same as m=1
+small,plain,avg,-5,8,0.5193,0.0033,9.0,deterministic: same as m=1
+small,plain,avg,0,1,0.5966,0.0015,9.0,deterministic: same as m=1
+small,plain,avg,0,2,0.5966,0.0015,9.0,deterministic: same as m=1
+small,plain,avg,0,4,0.5966,0.0015,9.0,deterministic: same as m=1
+small,plain,avg,0,8,0.5966,0.0015,9.0,deterministic: same as m=1
+small,plain,avg,5,1,0.6261,0.0015,9.0,deterministic: same as m=1
+small,plain,avg,5,2,0.6261,0.0015,9.0,deterministic: same as m=1
+small,plain,avg,5,4,0.6261,0.0015,9.0,deterministic: same as m=1
+small,plain,avg,5,8,0.6261,0.0015,9.0,deterministic: same as m=1
+small,plain,avg,10,1,0.6356,0.0013,9.0,deterministic: same as m=1
+small,plain,avg,10,2,0.6356,0.0013,9.0,deterministic: same as m=1
+small,plain,avg,10,4,0.6356,0.0013,9.0,deterministic: same as m=1
+small,plain,avg,10,8,0.6356,0.0013,9.0,deterministic: same as m=1
+small,plain,avg,15,1,0.6391,0.0011,9.0,deterministic: same as m=1
+small,plain,avg,15,2,0.6391,0.0011,9.0,deterministic: same as m=1
+small,plain,avg,15,4,0.6391,0.0011,9.0,deterministic: same as m=1
+small,plain,avg,15,8,0.6391,0.0011,9.0,deterministic: same as m=1
+small,plain,avg,20,1,0.6403,0.0014,9.0,deterministic: same as m=1
+small,plain,avg,20,2,0.6403,0.0014,9.0,deterministic: same as m=1
+small,plain,avg,20,4,0.6403,0.0014,9.0,deterministic: same as m=1
+small,plain,avg,20,8,0.6403,0.0014,9.0,deterministic: same as m=1
+small,plain_mcdropout,16,-5,1,0.5181,0.0011,3.0,
+small,plain_mcdropout,16,-5,2,0.5225,0.0025,3.0,
+small,plain_mcdropout,16,-5,4,0.5238,0.0039,3.0,
+small,plain_mcdropout,16,-5,8,0.5242,0.0033,3.0,
+small,plain_mcdropout,16,0,1,0.5914,0.0028,3.0,
+small,plain_mcdropout,16,0,2,0.5913,0.0031,3.0,
+small,plain_mcdropout,16,0,4,0.5926,0.0023,3.0,
+small,plain_mcdropout,16,0,8,0.593,0.0026,3.0,
+small,plain_mcdropout,16,5,1,0.6189,0.0003,3.0,
+small,plain_mcdropout,16,5,2,0.6213,0.0008,3.0,
+small,plain_mcdropout,16,5,4,0.6227,0.0011,3.0,
+small,plain_mcdropout,16,5,8,0.6236,0.0008,3.0,
+small,plain_mcdropout,16,10,1,0.6265,0.0017,3.0,
+small,plain_mcdropout,16,10,2,0.6279,0.0016,3.0,
+small,plain_mcdropout,16,10,4,0.6302,0.0014,3.0,
+small,plain_mcdropout,16,10,8,0.6314,0.0007,3.0,
+small,plain_mcdropout,16,15,1,0.6289,0.0003,3.0,
+small,plain_mcdropout,16,15,2,0.6312,0.0031,3.0,
+small,plain_mcdropout,16,15,4,0.6331,0.0017,3.0,
+small,plain_mcdropout,16,15,8,0.6334,0.0008,3.0,
+small,plain_mcdropout,16,20,1,0.6304,0.0014,3.0,
+small,plain_mcdropout,16,20,2,0.6345,0.0015,3.0,
+small,plain_mcdropout,16,20,4,0.6343,0.0006,3.0,
+small,plain_mcdropout,16,20,8,0.635,0.0009,3.0,
+small,plain_mcdropout,32,-5,1,0.5124,0.0019,3.0,
+small,plain_mcdropout,32,-5,2,0.5143,0.0018,3.0,
+small,plain_mcdropout,32,-5,4,0.5162,0.0027,3.0,
+small,plain_mcdropout,32,-5,8,0.5172,0.0025,3.0,
+small,plain_mcdropout,32,0,1,0.5913,0.0022,3.0,
+small,plain_mcdropout,32,0,2,0.5935,0.0038,3.0,
+small,plain_mcdropout,32,0,4,0.594,0.0043,3.0,
+small,plain_mcdropout,32,0,8,0.5951,0.0046,3.0,
+small,plain_mcdropout,32,5,1,0.6194,0.0029,3.0,
+small,plain_mcdropout,32,5,2,0.6233,0.0018,3.0,
+small,plain_mcdropout,32,5,4,0.6238,0.0016,3.0,
+small,plain_mcdropout,32,5,8,0.6241,0.0026,3.0,
+small,plain_mcdropout,32,10,1,0.6315,0.0021,3.0,
+small,plain_mcdropout,32,10,2,0.6335,0.0011,3.0,
+small,plain_mcdropout,32,10,4,0.6362,0.0012,3.0,
+small,plain_mcdropout,32,10,8,0.6355,0.0007,3.0,
+small,plain_mcdropout,32,15,1,0.6338,0.0023,3.0,
+small,plain_mcdropout,32,15,2,0.6364,0.002,3.0,
+small,plain_mcdropout,32,15,4,0.6379,0.0026,3.0,
+small,plain_mcdropout,32,15,8,0.6376,0.0013,3.0,
+small,plain_mcdropout,32,20,1,0.6345,0.0037,3.0,
+small,plain_mcdropout,32,20,2,0.6382,0.0015,3.0,
+small,plain_mcdropout,32,20,4,0.6384,0.0003,3.0,
+small,plain_mcdropout,32,20,8,0.6398,0.0003,3.0,
+small,plain_mcdropout,48,-5,1,0.5101,0.0023,3.0,
+small,plain_mcdropout,48,-5,2,0.5152,0.005,3.0,
+small,plain_mcdropout,48,-5,4,0.5153,0.0022,3.0,
+small,plain_mcdropout,48,-5,8,0.5159,0.003,3.0,
+small,plain_mcdropout,48,0,1,0.5912,0.0015,3.0,
+small,plain_mcdropout,48,0,2,0.5959,0.0028,3.0,
+small,plain_mcdropout,48,0,4,0.5964,0.0035,3.0,
+small,plain_mcdropout,48,0,8,0.5971,0.0048,3.0,
+small,plain_mcdropout,48,5,1,0.6248,0.0005,3.0,
+small,plain_mcdropout,48,5,2,0.628,0.003,3.0,
+small,plain_mcdropout,48,5,4,0.6278,0.0019,3.0,
+small,plain_mcdropout,48,5,8,0.6288,0.0029,3.0,
+small,plain_mcdropout,48,10,1,0.6324,0.0021,3.0,
+small,plain_mcdropout,48,10,2,0.6357,0.0002,3.0,
+small,plain_mcdropout,48,10,4,0.637,0.0012,3.0,
+small,plain_mcdropout,48,10,8,0.6367,0.0024,3.0,
+small,plain_mcdropout,48,15,1,0.6375,0.0014,3.0,
+small,plain_mcdropout,48,15,2,0.6395,0.0023,3.0,
+small,plain_mcdropout,48,15,4,0.6415,0.0018,3.0,
+small,plain_mcdropout,48,15,8,0.6422,0.0012,3.0,
+small,plain_mcdropout,48,20,1,0.6393,0.0011,3.0,
+small,plain_mcdropout,48,20,2,0.6413,0.0011,3.0,
+small,plain_mcdropout,48,20,4,0.6417,0.0024,3.0,
+small,plain_mcdropout,48,20,8,0.6439,0.0005,3.0,
+small,plain_mcdropout,64,-5,1,0.5054,0.0015,3.0,
+small,plain_mcdropout,64,-5,2,0.51,0.0034,3.0,
+small,plain_mcdropout,64,-5,4,0.5111,0.0038,3.0,
+small,plain_mcdropout,64,-5,8,0.5144,0.0042,3.0,
+small,plain_mcdropout,64,0,1,0.592,0.0006,3.0,
+small,plain_mcdropout,64,0,2,0.5937,0.002,3.0,
+small,plain_mcdropout,64,0,4,0.5962,0.0024,3.0,
+small,plain_mcdropout,64,0,8,0.5981,0.0024,3.0,
+small,plain_mcdropout,64,5,1,0.6215,0.0025,3.0,
+small,plain_mcdropout,64,5,2,0.6238,0.0029,3.0,
+small,plain_mcdropout,64,5,4,0.6252,0.0005,3.0,
+small,plain_mcdropout,64,5,8,0.6257,0.0007,3.0,
+small,plain_mcdropout,64,10,1,0.6347,0.0019,3.0,
+small,plain_mcdropout,64,10,2,0.639,0.0022,3.0,
+small,plain_mcdropout,64,10,4,0.6376,0.0026,3.0,
+small,plain_mcdropout,64,10,8,0.6399,0.002,3.0,
+small,plain_mcdropout,64,15,1,0.6388,0.0015,3.0,
+small,plain_mcdropout,64,15,2,0.64,0.0002,3.0,
+small,plain_mcdropout,64,15,4,0.6428,0.0004,3.0,
+small,plain_mcdropout,64,15,8,0.6434,0.0015,3.0,
+small,plain_mcdropout,64,20,1,0.64,0.001,3.0,
+small,plain_mcdropout,64,20,2,0.6431,0.001,3.0,
+small,plain_mcdropout,64,20,4,0.6442,0.0003,3.0,
+small,plain_mcdropout,64,20,8,0.6455,0.0006,3.0,
+small,plain_mcdropout,avg,-5,1,0.5115,0.0013,3.0,
+small,plain_mcdropout,avg,-5,2,0.5155,0.0025,3.0,
+small,plain_mcdropout,avg,-5,4,0.5166,0.0028,3.0,
+small,plain_mcdropout,avg,-5,8,0.5179,0.003,3.0,
+small,plain_mcdropout,avg,0,1,0.5915,0.0013,3.0,
+small,plain_mcdropout,avg,0,2,0.5936,0.0019,3.0,
+small,plain_mcdropout,avg,0,4,0.5948,0.0014,3.0,
+small,plain_mcdropout,avg,0,8,0.5958,0.0017,3.0,
+small,plain_mcdropout,avg,5,1,0.6211,0.0011,3.0,
+small,plain_mcdropout,avg,5,2,0.6241,0.0015,3.0,
+small,plain_mcdropout,avg,5,4,0.6249,0.0009,3.0,
+small,plain_mcdropout,avg,5,8,0.6256,0.001,3.0,
+small,plain_mcdropout,avg,10,1,0.6313,0.0005,3.0,
+small,plain_mcdropout,avg,10,2,0.634,0.001,3.0,
+small,plain_mcdropout,avg,10,4,0.6352,0.0013,3.0,
+small,plain_mcdropout,avg,10,8,0.6359,0.0011,3.0,
+small,plain_mcdropout,avg,15,1,0.6348,0.0009,3.0,
+small,plain_mcdropout,avg,15,2,0.6368,0.0015,3.0,
+small,plain_mcdropout,avg,15,4,0.6388,0.0014,3.0,
+small,plain_mcdropout,avg,15,8,0.6391,0.0005,3.0,
+small,plain_mcdropout,avg,20,1,0.6361,0.0012,3.0,
+small,plain_mcdropout,avg,20,2,0.6393,0.0009,3.0,
+small,plain_mcdropout,avg,20,4,0.6397,0.0007,3.0,
+small,plain_mcdropout,avg,20,8,0.641,0.0002,3.0,
+small,plain_wide,16,-5,1,0.524,0.004,9.0,deterministic: same as m=1
+small,plain_wide,16,-5,2,0.524,0.004,9.0,deterministic: same as m=1
+small,plain_wide,16,-5,4,0.524,0.004,9.0,deterministic: same as m=1
+small,plain_wide,16,-5,8,0.524,0.004,9.0,deterministic: same as m=1
+small,plain_wide,16,0,1,0.5943,0.0019,9.0,deterministic: same as m=1
+small,plain_wide,16,0,2,0.5943,0.0019,9.0,deterministic: same as m=1
+small,plain_wide,16,0,4,0.5943,0.0019,9.0,deterministic: same as m=1
+small,plain_wide,16,0,8,0.5943,0.0019,9.0,deterministic: same as m=1
+small,plain_wide,16,5,1,0.6283,0.0011,9.0,deterministic: same as m=1
+small,plain_wide,16,5,2,0.6283,0.0011,9.0,deterministic: same as m=1
+small,plain_wide,16,5,4,0.6283,0.0011,9.0,deterministic: same as m=1
+small,plain_wide,16,5,8,0.6283,0.0011,9.0,deterministic: same as m=1
+small,plain_wide,16,10,1,0.6379,0.0015,9.0,deterministic: same as m=1
+small,plain_wide,16,10,2,0.6379,0.0015,9.0,deterministic: same as m=1
+small,plain_wide,16,10,4,0.6379,0.0015,9.0,deterministic: same as m=1
+small,plain_wide,16,10,8,0.6379,0.0015,9.0,deterministic: same as m=1
+small,plain_wide,16,15,1,0.6401,0.0013,9.0,deterministic: same as m=1
+small,plain_wide,16,15,2,0.6401,0.0013,9.0,deterministic: same as m=1
+small,plain_wide,16,15,4,0.6401,0.0013,9.0,deterministic: same as m=1
+small,plain_wide,16,15,8,0.6401,0.0013,9.0,deterministic: same as m=1
+small,plain_wide,16,20,1,0.6415,0.0012,9.0,deterministic: same as m=1
+small,plain_wide,16,20,2,0.6415,0.0012,9.0,deterministic: same as m=1
+small,plain_wide,16,20,4,0.6415,0.0012,9.0,deterministic: same as m=1
+small,plain_wide,16,20,8,0.6415,0.0012,9.0,deterministic: same as m=1
+small,plain_wide,32,-5,1,0.5175,0.0029,9.0,deterministic: same as m=1
+small,plain_wide,32,-5,2,0.5175,0.0029,9.0,deterministic: same as m=1
+small,plain_wide,32,-5,4,0.5175,0.0029,9.0,deterministic: same as m=1
+small,plain_wide,32,-5,8,0.5175,0.0029,9.0,deterministic: same as m=1
+small,plain_wide,32,0,1,0.5961,0.0031,9.0,deterministic: same as m=1
+small,plain_wide,32,0,2,0.5961,0.0031,9.0,deterministic: same as m=1
+small,plain_wide,32,0,4,0.5961,0.0031,9.0,deterministic: same as m=1
+small,plain_wide,32,0,8,0.5961,0.0031,9.0,deterministic: same as m=1
+small,plain_wide,32,5,1,0.6298,0.0024,9.0,deterministic: same as m=1
+small,plain_wide,32,5,2,0.6298,0.0024,9.0,deterministic: same as m=1
+small,plain_wide,32,5,4,0.6298,0.0024,9.0,deterministic: same as m=1
+small,plain_wide,32,5,8,0.6298,0.0024,9.0,deterministic: same as m=1
+small,plain_wide,32,10,1,0.6416,0.0019,9.0,deterministic: same as m=1
+small,plain_wide,32,10,2,0.6416,0.0019,9.0,deterministic: same as m=1
+small,plain_wide,32,10,4,0.6416,0.0019,9.0,deterministic: same as m=1
+small,plain_wide,32,10,8,0.6416,0.0019,9.0,deterministic: same as m=1
+small,plain_wide,32,15,1,0.6445,0.0013,9.0,deterministic: same as m=1
+small,plain_wide,32,15,2,0.6445,0.0013,9.0,deterministic: same as m=1
+small,plain_wide,32,15,4,0.6445,0.0013,9.0,deterministic: same as m=1
+small,plain_wide,32,15,8,0.6445,0.0013,9.0,deterministic: same as m=1
+small,plain_wide,32,20,1,0.6456,0.0015,9.0,deterministic: same as m=1
+small,plain_wide,32,20,2,0.6456,0.0015,9.0,deterministic: same as m=1
+small,plain_wide,32,20,4,0.6456,0.0015,9.0,deterministic: same as m=1
+small,plain_wide,32,20,8,0.6456,0.0015,9.0,deterministic: same as m=1
+small,plain_wide,48,-5,1,0.516,0.0052,9.0,deterministic: same as m=1
+small,plain_wide,48,-5,2,0.516,0.0052,9.0,deterministic: same as m=1
+small,plain_wide,48,-5,4,0.516,0.0052,9.0,deterministic: same as m=1
+small,plain_wide,48,-5,8,0.516,0.0052,9.0,deterministic: same as m=1
+small,plain_wide,48,0,1,0.5998,0.0028,9.0,deterministic: same as m=1
+small,plain_wide,48,0,2,0.5998,0.0028,9.0,deterministic: same as m=1
+small,plain_wide,48,0,4,0.5998,0.0028,9.0,deterministic: same as m=1
+small,plain_wide,48,0,8,0.5998,0.0028,9.0,deterministic: same as m=1
+small,plain_wide,48,5,1,0.6337,0.0012,9.0,deterministic: same as m=1
+small,plain_wide,48,5,2,0.6337,0.0012,9.0,deterministic: same as m=1
+small,plain_wide,48,5,4,0.6337,0.0012,9.0,deterministic: same as m=1
+small,plain_wide,48,5,8,0.6337,0.0012,9.0,deterministic: same as m=1
+small,plain_wide,48,10,1,0.6438,0.0021,9.0,deterministic: same as m=1
+small,plain_wide,48,10,2,0.6438,0.0021,9.0,deterministic: same as m=1
+small,plain_wide,48,10,4,0.6438,0.0021,9.0,deterministic: same as m=1
+small,plain_wide,48,10,8,0.6438,0.0021,9.0,deterministic: same as m=1
+small,plain_wide,48,15,1,0.6483,0.0023,9.0,deterministic: same as m=1
+small,plain_wide,48,15,2,0.6483,0.0023,9.0,deterministic: same as m=1
+small,plain_wide,48,15,4,0.6483,0.0023,9.0,deterministic: same as m=1
+small,plain_wide,48,15,8,0.6483,0.0023,9.0,deterministic: same as m=1
+small,plain_wide,48,20,1,0.6502,0.0008,9.0,deterministic: same as m=1
+small,plain_wide,48,20,2,0.6502,0.0008,9.0,deterministic: same as m=1
+small,plain_wide,48,20,4,0.6502,0.0008,9.0,deterministic: same as m=1
+small,plain_wide,48,20,8,0.6502,0.0008,9.0,deterministic: same as m=1
+small,plain_wide,64,-5,1,0.5134,0.0036,9.0,deterministic: same as m=1
+small,plain_wide,64,-5,2,0.5134,0.0036,9.0,deterministic: same as m=1
+small,plain_wide,64,-5,4,0.5134,0.0036,9.0,deterministic: same as m=1
+small,plain_wide,64,-5,8,0.5134,0.0036,9.0,deterministic: same as m=1
+small,plain_wide,64,0,1,0.5998,0.0032,9.0,deterministic: same as m=1
+small,plain_wide,64,0,2,0.5998,0.0032,9.0,deterministic: same as m=1
+small,plain_wide,64,0,4,0.5998,0.0032,9.0,deterministic: same as m=1
+small,plain_wide,64,0,8,0.5998,0.0032,9.0,deterministic: same as m=1
+small,plain_wide,64,5,1,0.6301,0.0023,9.0,deterministic: same as m=1
+small,plain_wide,64,5,2,0.6301,0.0023,9.0,deterministic: same as m=1
+small,plain_wide,64,5,4,0.6301,0.0023,9.0,deterministic: same as m=1
+small,plain_wide,64,5,8,0.6301,0.0023,9.0,deterministic: same as m=1
+small,plain_wide,64,10,1,0.6454,0.002,9.0,deterministic: same as m=1
+small,plain_wide,64,10,2,0.6454,0.002,9.0,deterministic: same as m=1
+small,plain_wide,64,10,4,0.6454,0.002,9.0,deterministic: same as m=1
+small,plain_wide,64,10,8,0.6454,0.002,9.0,deterministic: same as m=1
+small,plain_wide,64,15,1,0.6487,0.0015,9.0,deterministic: same as m=1
+small,plain_wide,64,15,2,0.6487,0.0015,9.0,deterministic: same as m=1
+small,plain_wide,64,15,4,0.6487,0.0015,9.0,deterministic: same as m=1
+small,plain_wide,64,15,8,0.6487,0.0015,9.0,deterministic: same as m=1
+small,plain_wide,64,20,1,0.6506,0.0013,9.0,deterministic: same as m=1
+small,plain_wide,64,20,2,0.6506,0.0013,9.0,deterministic: same as m=1
+small,plain_wide,64,20,4,0.6506,0.0013,9.0,deterministic: same as m=1
+small,plain_wide,64,20,8,0.6506,0.0013,9.0,deterministic: same as m=1
+small,plain_wide,avg,-5,1,0.5177,0.0025,9.0,deterministic: same as m=1
+small,plain_wide,avg,-5,2,0.5177,0.0025,9.0,deterministic: same as m=1
+small,plain_wide,avg,-5,4,0.5177,0.0025,9.0,deterministic: same as m=1
+small,plain_wide,avg,-5,8,0.5177,0.0025,9.0,deterministic: same as m=1
+small,plain_wide,avg,0,1,0.5975,0.0016,9.0,deterministic: same as m=1
+small,plain_wide,avg,0,2,0.5975,0.0016,9.0,deterministic: same as m=1
+small,plain_wide,avg,0,4,0.5975,0.0016,9.0,deterministic: same as m=1
+small,plain_wide,avg,0,8,0.5975,0.0016,9.0,deterministic: same as m=1
+small,plain_wide,avg,5,1,0.6305,0.0012,9.0,deterministic: same as m=1
+small,plain_wide,avg,5,2,0.6305,0.0012,9.0,deterministic: same as m=1
+small,plain_wide,avg,5,4,0.6305,0.0012,9.0,deterministic: same as m=1
+small,plain_wide,avg,5,8,0.6305,0.0012,9.0,deterministic: same as m=1
+small,plain_wide,avg,10,1,0.6422,0.0011,9.0,deterministic: same as m=1
+small,plain_wide,avg,10,2,0.6422,0.0011,9.0,deterministic: same as m=1
+small,plain_wide,avg,10,4,0.6422,0.0011,9.0,deterministic: same as m=1
+small,plain_wide,avg,10,8,0.6422,0.0011,9.0,deterministic: same as m=1
+small,plain_wide,avg,15,1,0.6454,0.0009,9.0,deterministic: same as m=1
+small,plain_wide,avg,15,2,0.6454,0.0009,9.0,deterministic: same as m=1
+small,plain_wide,avg,15,4,0.6454,0.0009,9.0,deterministic: same as m=1
+small,plain_wide,avg,15,8,0.6454,0.0009,9.0,deterministic: same as m=1
+small,plain_wide,avg,20,1,0.647,0.0009,9.0,deterministic: same as m=1
+small,plain_wide,avg,20,2,0.647,0.0009,9.0,deterministic: same as m=1
+small,plain_wide,avg,20,4,0.647,0.0009,9.0,deterministic: same as m=1
+small,plain_wide,avg,20,8,0.647,0.0009,9.0,deterministic: same as m=1
