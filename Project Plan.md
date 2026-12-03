@@ -119,49 +119,54 @@ Checkpoints should be shared through Drive or GitHub Releases, not committed to 
 
 **End-of-day milestone:** cVAE versus plain-decoder ablation results are available. Decide whether the generative receiver helps everywhere, only at low SNR, or provides no measurable improvement.
 
-### Day 3: Experiments
+### Day 3: Joint Adaptive-System Experiments
 
-- Run validation sweeps over k at each SNR.
-- Determine when additional dimensions actually improve classification.
-- Construct the controller lookup table using validation results.
-- Run SNR sweeps and matched-bit comparisons:
-  - Adaptive system.
-  - JPEG+LDPC.
-  - Task-oriented learned non-generative baseline.
-  - Fixed transmission and computation strategies.
-- Compare the controller against:
-  - Fixed settings.
-  - Simple threshold-based policy.
-  - Oracle reference.
-- Tune k, m, and τ using validation data only.
-- Evaluate the test set once after finalizing configurations.
-- Run reliability experiments:
-  - Accuracy without rejection.
-  - Accuracy at 80% acceptance.
-  - Accuracy at 60% acceptance.
-  - Expected Calibration Error (ECE).
-  - Risk-coverage curve.
-- Run remaining ablations:
-  - No controller.
-  - No generative prior.
-  - No local-compute adaptation (fixed encoder).
+**Goal:** Evaluate the coupled decisions in the pitch: what the Raspberry Pi computes locally, how much task-relevant information it sends, and how much inference the ground receiver performs.
 
-**End-of-day milestone:** Primary experiment results, CSVs, and plots are complete.
+**System roles and experiment inputs**
 
-### Day 4: Buffer and Write-up
+- The Pi/UAV side runs the selected encoder **E** and chooses the transmitted semantic dimension budget **k**. It sends task-relevant latent information, not a reconstructed image.
+- The ground station runs the selected receiver and uses compute budget **m** to produce class probabilities and confidence. The controller applies the priority-dependent confidence threshold **τ** to accept, request more information when supported, or use the safe reject/fallback path.
+- Build scenario rows from channel quality (SNR and packet loss; Rayleigh only if implemented), measured Pi load, mission priority (accuracy or latency), and ground-receiver capacity. Use measured receiver costs where available. If receiver capacity is only represented by configured normal/constrained modes, label it as a simulation setting rather than a live measurement.
+- The current controller is a validation-derived lookup table. Unless live sensing is actually added and tested, provide scenario conditions as inputs and describe the result as scenario-based adaptation, not real-time wireless sensing. The UAV-to-ground channel remains simulated.
 
-- Fix remaining issues and regenerate plots.
-- Verify all experiment configurations and results.
-- Write the report, divided by ownership:
-  - **Abishek:** System architecture, Raspberry Pi deployment, channel, controller, baselines, and system evaluation.
-  - **Sanjay:** Receiver architecture, training, generative model, calibration, and ablations.
-- Add a limitations section:
+**Experiments**
+
+1. Revalidate Sanjay's updated encoder and receiver artifacts. Record model versions, configuration, split, and seeds before generating results.
+2. Run validation sweeps for both encoder variants over **k = 16, 32, 48, 64** and every configured SNR. Preserve 8-bit quantization and fixed total transmit power. Report accuracy and bits per image; determine whether each increase in k earns its extra bits, including at low SNR.
+3. Measure receiver accuracy versus **m = 1, 2, 4, 8** for the plain and generative receivers at representative SNRs. Include receiver parameter/inference cost and calibrated confidence. Use Sanjay's calibration/tau recommendations as candidates, then select τ on validation only. If the generative receiver or larger m has no measured benefit, report that honestly and choose the lower-cost validated option.
+4. Build the controller table from validation data. Map channel quality, Pi load, mission priority, and receiver capacity to **(E, k, receiver choice, m, τ)**. The Pi-side E/k choices and ground-side receiver/m choices must be visible separately in the output.
+5. Compare at matched transmitted-bit budgets and identical data/channel conditions:
+   - The adaptive joint policy.
+   - Conventional compression and transmission (JPEG + LDPC if working; otherwise JPEG with the documented threshold block-error approximation).
+   - The task-oriented learned non-generative semantic baseline.
+   - Fixed transmission and computation budgets.
+6. Compare the adaptive controller with fixed settings, a simple threshold policy, and an oracle reference. Label the oracle as a validation-derived upper bound, not a deployable policy.
+7. Tune **k, m, τ**, and all policy settings on validation data only. Freeze the configuration and evaluate the test set once.
+8. Report reliability: accuracy without rejection, accuracy at 80% and 60% acceptance, ECE, and risk-coverage curves. Also report accuracy, transmitted bits, end-to-end latency, Pi computation, and receiver computation.
+9. Complete ablations: no controller; no generative prior; fixed encoder (no local-compute adaptation); and fixed receiver compute budget. Preserve the existing rejection/fallback behavior and clearly identify the JPEG channel approximation wherever used.
+10. Save run configuration, model/version identifiers, per-image or aggregate CSVs, and plots so every comparison can be traced.
+
+**End-of-day milestone:** Results show how the joint policy changes Pi-side computation and transmitted semantic information, and ground-side inference effort, across the tested scenarios. Primary CSVs and plots are complete, with assumptions and unsupported live behavior clearly labeled.
+
+### Day 4: Buffer, Verification, and Write-up
+
+- Fix remaining issues and regenerate affected plots from the frozen configurations. Do not retune using test-set results.
+- Verify data splits, seeds, model versions, fixed-power and matched-bit accounting, calibration, controller selections, and all reported metrics. Check that the test set was evaluated only once.
+- Reconcile the report and figures with the pitch architecture: resource-constrained Pi, adaptive controller, simulated UAV-to-ground wireless channel, powerful ground receiver, and reliable mission output.
+- Write the report by ownership:
+  - **Abishek:** system architecture and controller, Raspberry Pi deployment/profiling, channel and stated channel assumptions, compression/non-generative/fixed-policy baselines, and system evaluation.
+  - **Sanjay:** encoder and receiver training, receiver architecture, generative model, confidence calibration, receiver cost, and receiver/generative ablations.
+  - **Together:** interface/integration, fair comparisons, conclusions, and final review.
+- State conclusions from measured evidence. In particular, do not claim a generative-receiver or adaptive-m benefit if the ablations do not show one; explain what simpler validated choice is used.
+- Include limitations:
   - CIFAR-10 is the initial classification task.
-  - Wireless channel is simulated.
-  - No real RF communication.
-  - No physical UAV dynamics.
+  - The UAV-to-ground wireless channel is evaluated in simulation; there is no real RF transmission.
+  - No physical UAV dynamics are modeled.
   - Raspberry Pi measurements represent edge computation, not a complete UAV deployment.
-
+  - JPEG with a hard-threshold block-error model is an approximation, not LDPC; identify it wherever used.
+  - Any CPU-time × assumed-power energy value is an estimate, not a direct power measurement.
+- Produce the final report, verified CSVs, and plots, and record exact commands/configuration needed to reproduce them.
 ## 6. Metrics
 
 ### Primary Metrics
