@@ -2,8 +2,10 @@
 
 Accuracy-priority rows select the tau with highest validation accuracy,
 breaking ties by fewer bits and then lower tau. Latency-priority rows retain
-their current calibrated threshold because the tau sweep optimizes accuracy,
-not measured latency. The original candidate file is never overwritten.
+their calibrated threshold at nonnegative SNR because this sweep does not
+measure latency. Below 0 dB, all rows use the best validation tau because the
+documented JPEG threshold channel erases every fallback packet. The original
+candidate file is never overwritten.
 """
 import argparse
 import csv
