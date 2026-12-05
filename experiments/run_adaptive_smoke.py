@@ -27,6 +27,10 @@ def main():
     parser.add_argument("--snr", type=float, default=10)
     parser.add_argument("--load", choices=("normal", "high"), default="normal")
     parser.add_argument("--priority", choices=("accuracy", "latency"), default="accuracy")
+    parser.add_argument(
+        "--receiver-capacity", choices=("constrained", "roomy"), default="roomy",
+        help="configured ground-receiver budget scenario",
+    )
     parser.add_argument("--packet-loss", type=float, default=None)
     parser.add_argument("--tau", type=float, default=None)
     parser.add_argument("--seed", type=int, default=42)
@@ -36,15 +40,21 @@ def main():
     table_path = ROOT / "results" / "controller_table.csv"
     with table_path.open(newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
-            key = (float(row["snr_db"]), row["load"], row["priority"])
+            base_key = (float(row["snr_db"]), row["load"], row["priority"])
+            capacity = (row.get("receiver_capacity") or "").strip()
+            key = (*base_key, capacity) if capacity else base_key
             table[key] = Decision(
                 encoder=row["encoder"],
                 k=int(row["k"]),
                 m=int(row["m"]),
                 tau=float(row["tau"]),
+                receiver=row.get("receiver", "plain") or "plain",
             )
 
-    decision = LookupController(table).select(args.snr, args.load, args.priority)
+    decision = LookupController(table).select(
+        args.snr, args.load, args.priority,
+        receiver_capacity=args.receiver_capacity,
+    )
     validate_decision(decision)
 
     config = yaml.safe_load((ROOT / "configs/config.yaml").read_text())
@@ -98,6 +108,7 @@ def main():
         "snr_db": args.snr,
         "load": args.load,
         "priority": args.priority,
+        "receiver_capacity": args.receiver_capacity,
         "tau": tau,
         "true_class": CLASSES[true_label],
         "prediction": CLASSES[prediction] if prediction >= 0 else "REJECT",
