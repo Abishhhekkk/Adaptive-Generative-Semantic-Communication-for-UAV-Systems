@@ -40,10 +40,6 @@ def main():
     parser.add_argument("--snr", type=float, default=10)
     parser.add_argument("--load", choices=("normal", "high"), default="high")
     parser.add_argument("--priority", choices=("accuracy", "latency"), default="latency")
-    parser.add_argument(
-        "--receiver-capacity", choices=("constrained", "roomy"), default="roomy",
-        help="configured ground-receiver budget scenario; not live capacity sensing",
-    )
     parser.add_argument("--tau", type=float, default=0.9,
                         help="confidence threshold override; controller table tau is provisional")
     parser.add_argument("--packet-loss", type=float, default=0.0)
@@ -73,17 +69,12 @@ def main():
     selected = None
     with table_path.open(newline="", encoding="utf-8") as file:
         for row in csv.DictReader(file):
-            capacity = (row.get("receiver_capacity") or "").strip()
             if (float(row["snr_db"]) == args.snr and row["load"] == args.load
-                    and row["priority"] == args.priority
-                    and (not capacity or capacity == args.receiver_capacity)):
+                    and row["priority"] == args.priority):
                 selected = row
                 break
     if selected is None:
-        parser.error(
-            f"no controller-table row for snr={args.snr}, load={args.load}, "
-            f"priority={args.priority}, receiver_capacity={args.receiver_capacity}"
-        )
+        parser.error(f"no controller-table row for snr={args.snr}, load={args.load}, priority={args.priority}")
 
     encoder_name = selected["encoder"]
     k = int(selected["k"])
@@ -200,7 +191,7 @@ def main():
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fields = [
         "image", "true_class", "encoder", "k", "m", "snr_db", "load", "priority",
-        "receiver_capacity", "tau", "runs", "warmup", "semantic_prediction", "confidence",
+        "tau", "runs", "warmup", "semantic_prediction", "confidence",
         "semantic_packet_dropped", "fallback_attempted", "fallback_status",
         "jpeg_bytes", "jpeg_blocks", "jpeg_packet_dropped", "prediction",
         "correct", "bits", "median_latency_ms", "p95_latency_ms", "peak_rss_mb",
@@ -214,7 +205,6 @@ def main():
         "snr_db": args.snr,
         "load": args.load,
         "priority": args.priority,
-        "receiver_capacity": args.receiver_capacity,
         "tau": tau,
         "runs": args.runs,
         "warmup": args.warmup,
@@ -240,10 +230,7 @@ def main():
             writer.writeheader()
         writer.writerow(row)
 
-    print(
-        f"Controller: capacity={args.receiver_capacity}, encoder={encoder_name}, "
-        f"k={k}, m={m}, tau={tau}"
-    )
+    print(f"Controller: encoder={encoder_name}, k={k}, m={m}, tau={tau} (tau override)")
     print(f"Semantic: {CLASSES[last['semantic_prediction']] if last['semantic_prediction'] >= 0 else 'REJECT'}; "
           f"confidence={last['confidence']:.4f}; packet_dropped={last['semantic_packet_dropped']}")
     print(f"Fallback: {last['fallback_status']}; final prediction="
