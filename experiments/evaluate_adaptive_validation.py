@@ -76,7 +76,9 @@ def read_controller_table(path):
     seen = set()
     with Path(path).open(newline="", encoding="utf-8") as file:
         for row in csv.DictReader(file):
-            key = (float(row["snr_db"]), row["load"], row["priority"])
+            base_key = (float(row["snr_db"]), row["load"], row["priority"])
+            capacity = (row.get("receiver_capacity") or "").strip()
+            key = (*base_key, capacity) if capacity else base_key
             if key in seen:
                 raise ValueError(f"Duplicate controller table condition: {key}")
             seen.add(key)
@@ -160,7 +162,9 @@ def main():
     detail_rows = []
     latent_cache = {}
     jpeg_prediction_cache = {}
-    for (snr_db, load, priority), decision in entries:
+    for condition, decision in entries:
+        snr_db, load, priority = condition[:3]
+        receiver_capacity = condition[3] if len(condition) == 4 else "unspecified"
         adaptive_correct = adaptive_covered = fallback_count = 0
         adaptive_selective_correct = 0
         jpeg_correct = jpeg_covered = 0
@@ -235,6 +239,8 @@ def main():
                 "snr_db": snr_db,
                 "load": load,
                 "priority": priority,
+            "receiver_capacity": receiver_capacity,
+                "receiver_capacity": receiver_capacity,
                 "encoder": decision.encoder,
                 "receiver": decision.receiver,
                 "k": decision.k,
@@ -310,14 +316,14 @@ def main():
         f"({args.per_class} per class), from CIFAR-10's training partition."
     )
     print(f"Controller conditions evaluated: {len(summary_rows)}")
-    print("SNR/load/priority | choice | adaptive acc / coverage | fallback | bits/image | JPEG acc")
+    print("SNR/capacity/load/priority | choice | adaptive acc / coverage | fallback | bits/image | JPEG acc")
     for row in summary_rows:
         choice = (
             f"{row['encoder']}/{row['receiver']} k={row['k']} m={row['m']} "
             f"tau={row['tau']:.3f}"
         )
         print(
-            f"{row['snr_db']:>3g} dB/{row['load']}/{row['priority']} | {choice} | "
+            f"{row['snr_db']:>3g} dB/{row['receiver_capacity']}/{row['load']}/{row['priority']} | {choice} | "
             f"{row['adaptive_accuracy']:.1%}/{row['adaptive_coverage']:.1%} | "
             f"{row['fallback_rate']:.1%} | {row['adaptive_mean_bits']:.0f} | "
             f"{row['jpeg_accuracy']:.1%}"
