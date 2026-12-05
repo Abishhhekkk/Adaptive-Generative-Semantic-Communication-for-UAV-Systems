@@ -142,7 +142,8 @@ def main():
             final_prediction = semantic_prediction
             fallback_status = "not_needed"
 
-        adaptive_bits = decision.k * 8 * decision.m
+        # m controls receiver computation; only k 8-bit symbols are transmitted.
+        adaptive_bits = decision.k * 8
         if fallback_attempted:
             adaptive_bits += jpeg_bytes * 8
         rows.append({
