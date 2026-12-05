@@ -1,28 +1,58 @@
-"""Measure receiver-side ONNX inference cost on CIFAR-10 validation samples only.
+"""Profile receiver ONNX inference on validation data, isolating each model process.
 
-This is a ground-compute CPU profile, not a wireless or end-to-end measurement.
-It never opens the CIFAR-10 test partition. Model loading and image/encoder work
-are excluded from the timed receiver calls.
+The parent prepares validation-only 64-value inputs. Each (encoder, receiver, m)
+measurement then runs in a fresh child process, so its peak RSS is not polluted
+by the dataset loader or earlier receiver models. Timing excludes process startup,
+model loading, image encoding, channel transport, and fallback.
 """
 import argparse
 import csv
+import json
 import platform
-import resource
-import socket
+import subprocess
 import sys
-import time
+import tempfile
 from pathlib import Path
 
-import numpy as np
-import onnxruntime as ort
-
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "experiments"))
-import evaluate_adaptive_validation as V  # noqa: E402
+sys.path.insert(0, str(ROOT / "src"))
 
-from semantic_comm.onnx_receiver import OnnxReceiver  # noqa: E402
 
-RECEIVERS = ("plain", "plain_wide", "cvae", "cvae_fb")
+def worker(args):
+    import resource
+    import time
+
+    import numpy as np
+    import onnxruntime as ort
+
+    from semantic_comm.onnx_receiver import OnnxReceiver
+
+    model_path = args.models.expanduser().resolve() / f"receiver_{args.receiver}_{args.encoder}.onnx"
+    if not model_path.is_file():
+        raise FileNotFoundError(f"Receiver ONNX model not found: {model_path}")
+    samples = np.load(args.input_file, allow_pickle=False).astype(np.float32)
+    receiver = OnnxReceiver(model_path)
+
+    for i in range(args.warmup):
+        receiver.predict(samples[i % len(samples)], m=args.m, seed=args.seed + i, snr_db=args.snr)
+
+    elapsed_ms = []
+    for i in range(args.runs):
+        start = time.perf_counter()
+        receiver.predict(
+            samples[i % len(samples)], m=args.m,
+            seed=args.seed + i, snr_db=args.snr,
+        )
+        elapsed_ms.append((time.perf_counter() - start) * 1000.0)
+
+    print(json.dumps({
+        "onnxruntime_version": ort.__version__,
+        "median_latency_ms": float(np.median(elapsed_ms)),
+        "p95_latency_ms": float(np.percentile(elapsed_ms, 95)),
+        # Linux reports ru_maxrss in KiB. This is the isolated Python/ORT
+        # process high-water mark, not just the model weights.
+        "isolated_process_peak_rss_mb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0,
+    }))
 
 
 def main():
@@ -32,7 +62,8 @@ def main():
     parser.add_argument("--models", type=Path, default=ROOT / "checkpoints/receiver_export")
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
     parser.add_argument("--output", type=Path, default=ROOT / "results/receiver/receiver_runtime_profile.csv")
-    parser.add_argument("--receivers", nargs="+", choices=RECEIVERS, default=list(RECEIVERS))
+    parser.add_argument("--receivers", nargs="+", choices=("plain", "plain_wide", "cvae", "cvae_fb"),
+                        default=["plain", "plain_wide", "cvae", "cvae_fb"])
     parser.add_argument("--encoders", nargs="+", choices=("small", "full"), default=["small", "full"])
     parser.add_argument("--m-values", nargs="+", type=int, default=[1, 2, 4, 8])
     parser.add_argument("--runs", type=int, default=200)
@@ -42,7 +73,23 @@ def main():
     parser.add_argument("--validation-size", type=int, default=5000)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--snr", type=float, default=10.0)
+    parser.add_argument("--worker-mode", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--input-file", type=Path, help=argparse.SUPPRESS)
+    parser.add_argument("--encoder", choices=("small", "full"), help=argparse.SUPPRESS)
+    parser.add_argument("--receiver", choices=("plain", "plain_wide", "cvae", "cvae_fb"),
+                        help=argparse.SUPPRESS)
+    parser.add_argument("--m", type=int, help=argparse.SUPPRESS)
     args = parser.parse_args()
+
+    if args.worker_mode:
+        if args.input_file is None or args.encoder is None or args.receiver is None or args.m is None:
+            parser.error("internal worker arguments are incomplete")
+        worker(args)
+        return
+
+    import numpy as np
+    sys.path.insert(0, str(ROOT / "experiments"))
+    import evaluate_adaptive_validation as V  # noqa: E402
 
     if args.runs < 1 or args.warmup < 0 or args.per_class < 1:
         parser.error("--runs and --per-class must be positive; --warmup must be nonnegative")
@@ -63,50 +110,59 @@ def main():
             vectors.append(V.prepare_transmission(
                 latent, k=64, snr_db=args.snr, seed=args.seed + dataset_index
             ))
-        received_by_encoder[encoder] = vectors
+        received_by_encoder[encoder] = np.concatenate(vectors, axis=0)
 
     rows = []
-    for encoder in args.encoders:
-        for receiver_kind in args.receivers:
-            model_path = models_dir / f"receiver_{receiver_kind}_{encoder}.onnx"
-            if not model_path.is_file():
-                raise FileNotFoundError(f"Receiver ONNX model not found: {model_path}")
-            receiver = OnnxReceiver(model_path)
-            for m in args.m_values:
-                samples = received_by_encoder[encoder]
-                for i in range(args.warmup):
-                    receiver.predict(
-                        samples[i % len(samples)], m=m,
-                        seed=args.seed + i, snr_db=args.snr,
+    with tempfile.TemporaryDirectory(prefix="receiver-validation-profile-") as temp_dir:
+        for encoder in args.encoders:
+            input_file = Path(temp_dir) / f"received_{encoder}.npy"
+            np.save(input_file, received_by_encoder[encoder], allow_pickle=False)
+            for receiver_kind in args.receivers:
+                for m in args.m_values:
+                    command = [
+                        sys.executable, str(Path(__file__).resolve()),
+                        "--worker-mode",
+                        "--models", str(models_dir),
+                        "--input-file", str(input_file),
+                        "--encoder", encoder,
+                        "--receiver", receiver_kind,
+                        "--m", str(m),
+                        "--runs", str(args.runs),
+                        "--warmup", str(args.warmup),
+                        "--seed", str(args.seed),
+                        "--snr", str(args.snr),
+                    ]
+                    result = subprocess.run(command, capture_output=True, text=True)
+                    if result.returncode != 0:
+                        raise RuntimeError(
+                            f"Receiver profile failed for {encoder}/{receiver_kind} m={m}: "
+                            f"{result.stderr.strip() or result.stdout.strip()}"
+                        )
+                    measurement = json.loads(result.stdout.strip().splitlines()[-1])
+                    row = {
+                        "host": platform.node(),
+                        "platform": platform.platform(),
+                        "provider": "CPUExecutionProvider",
+                        "onnx_intra_op_threads": 1,
+                        "cpu_model": platform.processor(),
+                        "encoder": encoder,
+                        "receiver": receiver_kind,
+                        "m": m,
+                        "snr_db": args.snr,
+                        "k_profiled": 64,
+                        "validation_images": len(data),
+                        "warmup_runs": args.warmup,
+                        "measured_runs": args.runs,
+                        "measurement_scope": "isolated receiver process; excludes model load, encoder, channel transport, and fallback",
+                        **measurement,
+                    }
+                    rows.append(row)
+                    print(
+                        f"{encoder}/{receiver_kind} m={m}: "
+                        f"median={row['median_latency_ms']:.3f} ms, "
+                        f"p95={row['p95_latency_ms']:.3f} ms, "
+                        f"isolated process peak RSS={row['isolated_process_peak_rss_mb']:.1f} MB"
                     )
-                elapsed_ms = []
-                for i in range(args.runs):
-                    start = time.perf_counter()
-                    receiver.predict(
-                        samples[i % len(samples)], m=m,
-                        seed=args.seed + i, snr_db=args.snr,
-                    )
-                    elapsed_ms.append((time.perf_counter() - start) * 1000.0)
-                rows.append({
-                    "host": socket.gethostname(),
-                    "platform": platform.platform(),
-                    "onnxruntime_version": ort.__version__,
-                    "provider": "CPUExecutionProvider",
-                    "onnx_intra_op_threads": 1,
-                    "cpu_model": platform.processor(),
-                    "encoder": encoder,
-                    "receiver": receiver_kind,
-                    "m": m,
-                    "snr_db": args.snr,
-                    "k_profiled": 64,
-                    "validation_images": len(data),
-                    "warmup_runs": args.warmup,
-                    "measured_runs": args.runs,
-                    "median_latency_ms": float(np.median(elapsed_ms)),
-                    "p95_latency_ms": float(np.percentile(elapsed_ms, 95)),
-                    "process_peak_rss_mb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0,
-                    "measurement_scope": "receiver call only; excludes model load, encoder, channel transport, and fallback",
-                })
 
     output = args.output.expanduser().resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -115,14 +171,7 @@ def main():
         writer.writeheader()
         writer.writerows(rows)
     print(f"Validation-only receiver profile: {len(data)} balanced CIFAR-10 training-partition images.")
-    print("These CPU timings describe this Ubuntu host as a ground-compute reference, not a separate deployed station.")
-    for row in rows:
-        print(
-            f"{row['encoder']}/{row['receiver']} m={row['m']}: "
-            f"median={row['median_latency_ms']:.3f} ms, "
-            f"p95={row['p95_latency_ms']:.3f} ms, "
-            f"peak RSS={row['process_peak_rss_mb']:.1f} MB"
-        )
+    print("Ubuntu CPU results are a ground-compute reference, not a separate deployed station.")
     print(f"Saved receiver profile to {output}")
 
 
