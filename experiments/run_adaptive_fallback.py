@@ -194,7 +194,8 @@ def main():
         "jpeg_packet_dropped": int(jpeg_dropped),
         "final_prediction": CLASSES[final_prediction] if final_prediction >= 0 else "REJECT",
         "final_correct": int(final_prediction == true_label),
-        "total_bits_sent": decision.k * 8 * decision.m + jpeg_bytes * 8,
+        # m is receiver-side computation, not additional radio transmissions.
+        "total_bits_sent": decision.k * 8 + jpeg_bytes * 8,
         "latency_ms": round((time.perf_counter() - start) * 1000, 3),
     }
 
