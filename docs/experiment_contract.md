@@ -27,31 +27,33 @@ This document records what the current implementation measures and what remains 
 
 ## Existing evidence
 
-- Validation sweeps and a validation-selected controller table cover the 24 SNR/load/priority conditions. The capacity-aware candidate expands those to 48 entries across constrained and roomy configured receiver budgets. The selected actions are identical across modes (m=1 in every row): all fit the constrained profile budget, while receiver ablations found no clear cVAE gain that would justify spending the larger budget.
+- Validation sweeps and a validation-selected controller table cover the 24 SNR/load/priority conditions. The capacity-aware candidate expands them to 48 entries. The revised constrained budget is p95 ≤0.20 ms, incremental receiver RSS ≤10 MB, m≤1; roomy is p95 ≤0.30 ms, incremental RSS ≤18 MB, m≤8. The builder selects plain or parameter-matched plain-wide receiver from validation results subject to each budget, and selects a receiver-specific validation-calibrated tau. The current receiver profile puts plain-wide above the constrained memory cap, so the two modes can produce different receiver choices. The cVAE remains outside these controller choices because the ablation found no clear gain over the plain receivers; plain receivers are deterministic, so m stays 1.
 - The validation comparison tooling covers the adaptive policy, fixed strategies, a simple threshold policy, and an oracle reference. The reliability script emits no-reject accuracy, 80% and 60% target coverage/risk, accepted-prediction ECE, and risk-coverage points; retain the generated CSVs with the run manifest.
 - JPEG budget matching, calibration, and tau selection were performed using validation data.
-- Raspberry Pi 3B+ encoder profiling includes normal and CPU-stress measurements. Energy was estimated as assumed whole-board power times wall-clock latency; it was not measured by a power meter. Ground-receiver latency and capacity were not yet profiled as part of the committed experiment outputs.
+- Raspberry Pi 3B+ encoder profiling includes normal and CPU-stress measurements. Energy was estimated as assumed whole-board power times wall-clock latency; it was not measured by a power meter. Ground-receiver inference was profiled on the Ubuntu/WSL CPU reference using 20 balanced validation images, warm-ups, 200 measured runs, and isolated-process incremental RSS. It is not a separately deployed ground-station measurement.
 
 ## Remaining work and limits
 
-1. The revised receiver profile separates runtime baseline from incremental RSS and is committed. `experiments/build_receiver_capacity_table.py` now defines constrained (p95 ≤0.20 ms, incremental peak RSS ≤12 MB, m≤1) and roomy (p95 ≤0.30 ms, incremental peak RSS ≤18 MB, m≤8) scenarios from that Ubuntu/WSL reference profile. These are configured simulation budgets, not measurements of a deployed ground station. The current selected decisions fit the constrained budget, so capacity does not change the lookup output with the present receiver models.
-2. Run nonzero packet-loss cases on validation with separate output folders, then decide whether the controller table should gain packet-loss as an axis. Do not change or regenerate the frozen test evaluation.
-3. Record exact model, controller-table, configuration, code, and result hashes with `experiments/write_experiment_manifest.py` after pulling the branch and restoring the local model artifacts.
+1. The capacity-aware controller now selects a receiver using the configured receiver budget, validation accuracy, receiver runtime profile, and receiver-specific calibrated tau. The previous capacity results used the old 12 MB constrained budget and duplicate decisions, so regenerate those results before treating the expanded 48-row controller evaluation as final.
 
-From the Ubuntu project root, after pulling `Abishek` and restoring the receiver model archive:
+From the Ubuntu project root, after pulling branch `Abishek` and restoring the receiver model archive:
 
 ```bash
 source .venv/bin/activate
-python experiments/profile_receiver_validation.py
-for p in 0.0 0.05 0.10 0.20; do
-  tag=$(printf '%s' "$p" | tr '.' 'p')
-  python experiments/evaluate_adaptive_validation.py --table results/controller_table_tau_tuned_candidate.csv --per-class 100 --packet-loss "$p" --output-dir "results/packet_loss/$tag"
-  python experiments/sweep_controller_tau_validation.py --table results/controller_table_tau_tuned_candidate.csv --per-class 100 --packet-loss "$p" --output "results/packet_loss/$tag/tau_sweep.csv"
-done
+python experiments/build_receiver_capacity_table.py
+python experiments/evaluate_adaptive_validation.py \
+  --table results/controller_table_capacity_candidate.csv \
+  --per-class 100 --packet-loss 0 \
+  --output-dir results/capacity_validation
+python experiments/compare_policies_validation.py \
+  --table results/controller_table_capacity_candidate.csv \
+  --per-class 100 --packet-loss 0 \
+  --output-dir results/capacity_validation/policy_comparison
 python experiments/write_experiment_manifest.py
 ```
 
-These runs use only the CIFAR-10 training-partition validation split. They evaluate the current frozen table across controlled packet-loss scenarios; they do not add packet loss as a table axis by themselves.
+These final reruns use only the fixed CIFAR-10 training-partition validation split. They refresh the capacity-aware adaptive results and matched-bit policy comparisons; the CIFAR-10 test results remain frozen.
 
-4. A real Pi-to-ground-station network split, real RF link, and LDPC baseline remain unimplemented. Keep all claims labeled as simulated until those are built.
-5. The full test data already had exploratory use. Report its results as an evaluation of the frozen configuration, not as a pristine untouched holdout.
+2. Regenerate and commit the manifest with the refreshed controller and result files. The local receiver model archive must be restored first so its hashes are included.
+3. A real Pi-to-ground-station network split, physical RF link, and LDPC baseline are outside this simulated Day 3 evaluation. Keep results labeled as simulations and the JPEG path labeled as a hard-threshold approximation, not LDPC.
+4. The full CIFAR-10 test partition had exploratory use before the test-once run. Report those results as an evaluation of a frozen configuration, not as a pristine independent holdout.
