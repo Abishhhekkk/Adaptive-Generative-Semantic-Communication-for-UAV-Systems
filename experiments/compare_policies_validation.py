@@ -222,7 +222,9 @@ def main():
     summary_rows = []
     detail_rows = []
 
-    for (snr_db, load, priority), controller_decision in table_entries:
+    for condition, controller_decision in table_entries:
+        snr_db, load, priority = condition[:3]
+        receiver_capacity = condition[3] if len(condition) == 4 else "unspecified"
         fixed = make_fixed_decisions(snr_db)
         threshold = make_threshold_decision(
             snr_db, load, priority, tau_table
@@ -244,8 +246,12 @@ def main():
         # Label-aware oracle over controller choices available at this SNR,
         # plus the two fixed baselines and the simple threshold action.
         oracle_decisions = {}
-        for (candidate_snr, _, _), candidate in table_entries:
-            if candidate_snr == snr_db:
+        for candidate_condition, candidate in table_entries:
+            candidate_snr = candidate_condition[0]
+            candidate_capacity = (
+                candidate_condition[3] if len(candidate_condition) == 4 else "unspecified"
+            )
+            if candidate_snr == snr_db and candidate_capacity == receiver_capacity:
                 oracle_decisions[decision_key(candidate)] = candidate
         for candidate in list(fixed.values()) + [threshold]:
             oracle_decisions[decision_key(candidate)] = candidate
@@ -300,6 +306,7 @@ def main():
                 "snr_db": snr_db,
                 "load": load,
                 "priority": priority,
+                "receiver_capacity": receiver_capacity,
                 "policy": policy,
                 "encoder": "per_image" if policy == "oracle_upper_bound" else first["encoder"],
                 "receiver": "per_image" if policy == "oracle_upper_bound" else first["receiver"],
@@ -342,6 +349,7 @@ def main():
                     "snr_db": snr_db,
                     "load": load,
                     "priority": priority,
+                    "receiver_capacity": receiver_capacity,
                     "policy": policy,
                     "encoder": result["encoder"],
                     "receiver": result["receiver"],
@@ -382,10 +390,10 @@ def main():
         f"Validation only: {len(images)} balanced images "
         f"({args.per_class} per class); {len(table_entries)} controller conditions."
     )
-    print("Policy | SNR/load/priority | accuracy | coverage | mean bits | matched JPEG q/acc/bits")
+    print("Policy | SNR/capacity/load/priority | accuracy | coverage | mean bits | matched JPEG q/acc/bits")
     for row in summary_rows:
         print(
-            f"{row['policy']} | {row['snr_db']:>3g}/{row['load']}/{row['priority']} | "
+            f"{row['policy']} | {row['snr_db']:>3g}/{row['receiver_capacity']}/{row['load']}/{row['priority']} | "
             f"{row['accuracy_rejects_wrong']:.1%} | {row['coverage']:.1%} | "
             f"{row['mean_bits_per_image']:.0f} | "
             f"q={row['matched_jpeg_quality']} "
