@@ -2,3 +2,6 @@ true_class,encoder,k,m,snr_db,load,priority,tau,semantic_prediction,semantic_con
 cat,full,48,1,10.0,normal,accuracy,0.9,REJECT,0.658217,0,1,jpeg_threshold_approximation,971,4,0,cat,1,8152,81.754
 cat,full,48,1,10.0,normal,accuracy,0.9,REJECT,0.0,1,1,jpeg_threshold_approximation,971,4,0,cat,1,8152,85.749
 cat,full,32,1,-5.0,normal,accuracy,0.9,REJECT,0.5837,0,1,threshold_erasure,971,4,1,REJECT,0,8024,18.093
+cat,full,plain,64,1,10.0,normal,accuracy,0.57,cat,0.942827,0,0,not_needed,0,0,0,cat,1,512,13.269
+cat,small,plain_wide,48,1,10.0,high,accuracy,0.775,REJECT,0.606504,0,1,jpeg_threshold_approximation,971,4,0,frog,0,8152,43.518
+cat,full,plain,64,1,10.0,normal,accuracy,0.57,cat,0.942827,0,0,not_needed,0,0,0,cat,1,512,64.408
