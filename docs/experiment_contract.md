@@ -34,7 +34,7 @@ This document records what the current implementation measures and what remains 
 
 ## Remaining work and limits
 
-1. Re-run the validation-only receiver profile on Ubuntu. The first profile's repeated 1,039.4 MB value was the shared profiling process's high-water RSS, not per-receiver memory. The revised script isolates each receiver in a fresh process. Use its results to define named receiver-capacity scenarios; do not describe them as live sensing.
+1. Re-run the validation-only receiver profile on Ubuntu. The first profile's repeated 1,039 MB process high-water mark remained in fresh workers, so it is not a useful per-model figure. The revised script reports the runtime baseline and incremental RSS after model load/inference separately. Use its results to define named receiver-capacity scenarios; do not describe them as live sensing.
 2. Run nonzero packet-loss cases on validation with separate output folders, then decide whether the controller table should gain packet-loss as an axis. Do not change or regenerate the frozen test evaluation.
 3. Record exact model, controller-table, configuration, code, and result hashes with `experiments/write_experiment_manifest.py` after pulling the branch and restoring the local model artifacts.
 
