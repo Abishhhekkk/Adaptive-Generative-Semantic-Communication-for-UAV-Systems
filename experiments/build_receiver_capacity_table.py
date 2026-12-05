@@ -15,8 +15,6 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from semantic_comm.controller import Decision, LookupController, validate_decision
 
-ROOT = Path(__file__).resolve().parents[1]
-
 CAPACITY_MODES = {
     "constrained": {
         "max_p95_latency_ms": 0.20,
