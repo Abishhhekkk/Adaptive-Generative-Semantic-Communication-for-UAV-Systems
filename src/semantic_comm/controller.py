@@ -1,4 +1,10 @@
-"""Lookup controller; populate its entries using validation measurements."""
+"""Validation-derived lookup for controlled simulated operating scenarios.
+
+Current lookup keys are (SNR scenario, configured Pi-load category, mission
+priority). The table returns encoder, semantic dimension k, receiver, inference
+budget m, and confidence threshold tau. Receiver capacity and live sensing are
+not lookup inputs in the current experiment.
+"""
 from dataclasses import dataclass
 
 
