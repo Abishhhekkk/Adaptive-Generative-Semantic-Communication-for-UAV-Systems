@@ -114,6 +114,27 @@ def main():
         if not receiver_path.is_file():
             parser.error(f"Required receiver model is missing: {receiver_path}")
 
+    # Write the one-shot marker before opening the held-out test partition.
+    # If the run is interrupted, this metadata prevents accidentally treating
+    # a second pass as the original final evaluation.
+    output_dir.mkdir(parents=True, exist_ok=True)
+    metadata = {
+        "status": "started",
+        "started_utc": datetime.now(timezone.utc).isoformat(),
+        "dataset": "CIFAR-10 official test partition",
+        "test_images": 10000,
+        "controller_table": str(table_path),
+        "controller_table_sha256": sha256_file(table_path),
+        "controller_conditions": len(entries),
+        "packet_loss_probability": 0.0,
+        "jpeg_quality": 75,
+        "channel_note": "JPEG hard-threshold approximation below 0 dB; not LDPC",
+        "purpose": "final evaluation only; no tuning or model selection",
+    }
+    metadata_path.write_text(
+        json.dumps(metadata, indent=2) + "\\n", encoding="utf-8"
+    )
+
     # This is the only test-set read in the script. It uses the official test
     # partition and does not create validation subsets or tune thresholds.
     test = CIFAR10(root=str(args.data_dir), train=False, download=False)
@@ -124,23 +145,6 @@ def main():
             f"Expected the complete 10,000-image CIFAR-10 test partition; "
             f"found {len(images)} images and {len(labels)} labels."
         )
-
-    output_dir.mkdir(parents=True, exist_ok=True)
-    metadata = {
-        "started_utc": datetime.now(timezone.utc).isoformat(),
-        "dataset": "CIFAR-10 official test partition",
-        "test_images": len(images),
-        "controller_table": str(table_path),
-        "controller_table_sha256": sha256_file(table_path),
-        "controller_conditions": len(entries),
-        "packet_loss_probability": 0.0,
-        "jpeg_quality": 75,
-        "channel_note": "JPEG hard-threshold approximation below 0 dB; not LDPC",
-        "purpose": "final evaluation only; no tuning or model selection",
-    }
-    metadata_path.write_text(
-        json.dumps(metadata, indent=2) + "\n", encoding="utf-8"
-    )
 
     jpeg_payload_cache = {}
     jpeg_prediction_cache = {}
