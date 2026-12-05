@@ -106,7 +106,8 @@ def main():
         "packet_dropped": int(dropped),
         "fallback_required": int(not accepted),
         "fallback_status": "pending_jpeg_ldpc" if not accepted else "not_needed",
-        "bits_per_image": decision.k * 8 * decision.m,
+        # m controls receiver computation; only k 8-bit symbols are transmitted.
+        "bits_per_image": decision.k * 8,
         "latency_ms": round((time.perf_counter() - start) * 1000, 3),
     }
 
