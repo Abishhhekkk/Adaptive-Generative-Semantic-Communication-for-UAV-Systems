@@ -222,7 +222,8 @@ def main():
             jpeg_prediction = jpeg_prediction_cache[jpeg_prediction_key]
 
             final_prediction = jpeg_prediction if fallback else semantic_prediction
-            adaptive_bits = decision.k * 8 * decision.m
+            # m controls receiver computation; only k 8-bit symbols are transmitted.
+            adaptive_bits = decision.k * 8
             if fallback:
                 adaptive_bits += len(jpeg_payload) * 8
                 fallback_count += 1
