@@ -37,5 +37,21 @@ This document records what the current implementation measures and what remains 
 1. Run the new validation-only receiver profile on Ubuntu to measure receiver latency and memory for each receiver and m value. Use those measurements to define named receiver-capacity scenarios; do not describe them as live sensing.
 2. Run nonzero packet-loss cases on validation with separate output folders, then decide whether the controller table should gain packet-loss as an axis. Do not change or regenerate the frozen test evaluation.
 3. Record exact model, controller-table, configuration, code, and result hashes with `experiments/write_experiment_manifest.py` after pulling the branch and restoring the local model artifacts.
+
+From the Ubuntu project root, after pulling `Abishek` and restoring the receiver model archive:
+
+```bash
+source .venv/bin/activate
+python experiments/profile_receiver_validation.py
+for p in 0.0 0.05 0.10 0.20; do
+  tag=$(printf '%s' "$p" | tr '.' 'p')
+  python experiments/evaluate_adaptive_validation.py --table results/controller_table_tau_tuned_candidate.csv --packet-loss "$p" --output-dir "results/packet_loss/$tag"
+  python experiments/sweep_controller_tau_validation.py --table results/controller_table_tau_tuned_candidate.csv --packet-loss "$p" --output "results/packet_loss/$tag/tau_sweep.csv"
+done
+python experiments/write_experiment_manifest.py
+```
+
+These runs use only the CIFAR-10 training-partition validation split. They evaluate the current frozen table across controlled packet-loss scenarios; they do not add packet loss as a table axis by themselves.
+
 4. A real Pi-to-ground-station network split, real RF link, and LDPC baseline remain unimplemented. Keep all claims labeled as simulated until those are built.
 5. The full test data already had exploratory use. Report its results as an evaluation of the frozen configuration, not as a pristine untouched holdout.
