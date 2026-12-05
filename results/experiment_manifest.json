@@ -1,0 +1,424 @@
+{
+  "manifest_version": 1,
+  "created_utc": "2026-12-05T04:42:57.162403+00:00",
+  "code": {
+    "branch": "Abishek",
+    "commit": "baa34840e8a0515fb3e6750c7527b13b58918743",
+    "working_tree_status": "M results/controller_fallback_smoke.csv\n M results/encoder_sweep.csv\n?? results/adaptive_validation_per_image.csv\n?? results/adaptive_validation_per_image_100.csv\n?? results/adaptive_validation_summary.csv\n?? results/adaptive_validation_summary_100.csv\n?? results/controller_table_calibrated_candidate.csv\n?? results/controller_table_candidate.csv\n?? results/controller_table_tau_tuned_candidate.csv\n?? results/controller_tau_sweep_validation.csv\n?? results/final_test_once/adaptive_test_per_image.csv\n?? results/final_test_once/adaptive_test_summary.csv\n?? results/final_test_once/run_metadata.json\n?? results/jpeg_bit_budget_validation_per_image.csv\n?? results/jpeg_bit_budget_validation_summary.csv\n?? results/packet_loss/0p0/adaptive_validation_per_image.csv\n?? results/packet_loss/0p0/adaptive_validation_summary.csv\n?? results/packet_loss/0p0/tau_sweep.csv\n?? results/packet_loss/0p05/adaptive_validation_per_image.csv\n?? results/packet_loss/0p05/adaptive_validation_summary.csv\n?? results/packet_loss/0p05/tau_sweep.csv\n?? results/packet_loss/0p10/adaptive_validation_per_image.csv\n?? results/packet_loss/0p10/adaptive_validation_summary.csv\n?? results/packet_loss/0p10/tau_sweep.csv\n?? results/packet_loss/0p20/adaptive_validation_per_image.csv\n?? results/packet_loss/0p20/adaptive_validation_summary.csv\n?? results/packet_loss/0p20/tau_sweep.csv\n?? results/policy_comparison_validation_per_image.csv\n?? results/policy_comparison_validation_per_image_before_tau.csv\n?? results/policy_comparison_validation_summary.csv\n?? results/policy_comparison_validation_summary_before_tau.csv\n?? results/receiver/receiver_runtime_profile.csv\n?? results/reliability_summary_validation.csv\n?? results/risk_coverage_validation.csv"
+  },
+  "config": {
+    "path": "configs/config.yaml",
+    "bytes": 569,
+    "sha256": "90b9af4550a78729d779ed474b49620bcf69e1d87a85684f9748f34f3453d3b5"
+  },
+  "data_protocol": {
+    "dataset": "CIFAR-10",
+    "training_validation_partition": "official training partition only",
+    "split": "torch.randperm(50000, generator=Generator().manual_seed(42)); first 5000 indices are validation; remaining 45000 are training",
+    "balanced_validation_sampling": "select first requested number per class in validation-index order",
+    "documented_packet_loss_sweep_sample": "100 per class (1000 total), explicitly passed; adaptive validation evaluator itself defaults to 10 per class",
+    "manifest_opened_dataset_images": false,
+    "test_protocol_note": "Earlier exploratory batch scripts used the CIFAR-10 test partition before the later full run; this is not a pristine untouched holdout. Do not tune on or rerun the test partition."
+  },
+  "randomness": {
+    "default_seed": 42,
+    "per_image_channel_seed": "42 + CIFAR-10 dataset index"
+  },
+  "channel_and_accounting": {
+    "snr_grid_db": [
+      -5,
+      0,
+      5,
+      10,
+      15,
+      20
+    ],
+    "k_grid": [
+      16,
+      32,
+      48,
+      64
+    ],
+    "quantization_bits_per_active_coordinate": 8,
+    "power_rule": "normalize the active k-dimensional semantic vector to unit total power before quantization",
+    "noise_rule": "noise standard deviation sqrt(1 / (64 * 10^(SNR_dB/10))) on active coordinates after quantization; zero-pad to 64",
+    "packet_loss": "controlled Bernoulli scenario; the final full run used probability 0",
+    "semantic_payload_bits": "8 * k; receiver compute budget m does not multiply transmitted bits",
+    "jpeg_baseline": "quality-75 JPEG with hard packet erasure below 0 dB; not LDPC; FEC overhead excluded"
+  },
+  "controller": {
+    "current_lookup_inputs": [
+      "SNR scenario",
+      "configured Pi-load category (normal/high)",
+      "mission priority (accuracy/latency)"
+    ],
+    "current_outputs": [
+      "encoder E",
+      "semantic dimension k",
+      "receiver type",
+      "receiver compute budget m",
+      "confidence threshold tau"
+    ],
+    "current_table_axes": "24 rows: 6 SNR values x 2 Pi-load categories x 2 priorities",
+    "receiver_capacity_input": "not in the current lookup key; no measured ground-station capacity constraint",
+    "packet_loss_input": "packet loss is a channel scenario, not a current lookup-table axis",
+    "live_sensing": false,
+    "deployment_boundary": "The encoder and receiver can be run in the same process for simulation/profiling; no networked Pi-to-ground-station inference split or RF link is implemented."
+  },
+  "artifacts": [
+    {
+      "path": "checkpoints/full_joint.pt",
+      "bytes": 1051957,
+      "sha256": "dd8bfe6093ebb401111d489f57b328b13bcb38a7b26862c89abca6e0a871dc28"
+    },
+    {
+      "path": "checkpoints/full_joint_pre_power_fix.pt",
+      "bytes": 1051957,
+      "sha256": "9a40278b51c90369343519e1fee87e1bad2e775152b8867e5b38e0a86508ac30"
+    },
+    {
+      "path": "checkpoints/pi_export/encoder_full.onnx",
+      "bytes": 20629,
+      "sha256": "9e0b56ab0dc7bd05b87869954f0a859aee0a00747baf549565018afd0f079005"
+    },
+    {
+      "path": "checkpoints/pi_export/encoder_full.onnx.data",
+      "bytes": 995712,
+      "sha256": "61d28542761b752f4bc9069ac584525b240b7cd575d2700a2a63ebba02c18383"
+    },
+    {
+      "path": "checkpoints/pi_export/encoder_small.onnx",
+      "bytes": 13773,
+      "sha256": "ac516fc94f2b6e95a86382619ef713e633e10e4d598c433e083b209570a363d5"
+    },
+    {
+      "path": "checkpoints/pi_export/encoder_small.onnx.data",
+      "bytes": 93568,
+      "sha256": "6c0357cf4ae2134839e0d52df25d6d45d83da61af01ea49e689c1cee5fa7af39"
+    },
+    {
+      "path": "checkpoints/pi_export/receiver_full.onnx",
+      "bytes": 5459,
+      "sha256": "95a104b6d388ee1ba03b1da88fe90bc9dcc9e55042c17db1a62eca9d46fe416a"
+    },
+    {
+      "path": "checkpoints/pi_export/receiver_full.onnx.data",
+      "bytes": 38400,
+      "sha256": "eb1a94ce22a8c6e12af8bf39c989d820f3d360c92035e0e16b3e1cdc3c65a34d"
+    },
+    {
+      "path": "checkpoints/pi_export/receiver_small.onnx",
+      "bytes": 5462,
+      "sha256": "cdeaea983d2a3f7aa6ae1d1e2d910b327229b0d2b54869580b673bbbab205ebc"
+    },
+    {
+      "path": "checkpoints/pi_export/receiver_small.onnx.data",
+      "bytes": 38400,
+      "sha256": "f62a2e4d2e5a03c22aebcc82115743683f76f76440797a0878f52b4cc8225429"
+    },
+    {
+      "path": "checkpoints/receiver_export/receiver_cvae_fb_full.onnx",
+      "bytes": 167108,
+      "sha256": "7319218f2db0e0dbf8061ed7080c97ce6aab9773fc0d49ec40423169272e2dd9"
+    },
+    {
+      "path": "checkpoints/receiver_export/receiver_cvae_fb_small.onnx",
+      "bytes": 167108,
+      "sha256": "97cfed6b69b204aa2a8d0f98dd128b9350d33af2ecf68ad9560a39834a57a48d"
+    },
+    {
+      "path": "checkpoints/receiver_export/receiver_cvae_full.onnx",
+      "bytes": 199988,
+      "sha256": "5cd46203cadd562115f8625f7a00de2d6e35e1570f5eda5ced20d7bdcec28e26"
+    },
+    {
+      "path": "checkpoints/receiver_export/receiver_cvae_small.onnx",
+      "bytes": 199988,
+      "sha256": "2af0f0b5267ffad8f8d03239eba1069593f147563e21e45e32f9c40af0212e1b"
+    },
+    {
+      "path": "checkpoints/receiver_export/receiver_meta.json",
+      "bytes": 3745,
+      "sha256": "161fff4082bd604ca548f941f72d3f0f994cefae3c4817ae49f1df3896c0800e"
+    },
+    {
+      "path": "checkpoints/receiver_export/receiver_plain_full.onnx",
+      "bytes": 39143,
+      "sha256": "57aa5f718d392c3699a071a4ad0fc6d1d7630adfe601bf51b4845e97b011c1c4"
+    },
+    {
+      "path": "checkpoints/receiver_export/receiver_plain_small.onnx",
+      "bytes": 39143,
+      "sha256": "a147bbbce2f569fdea4d5df3c83a4d52dda30c3ab87aede230abde2e3011749d"
+    },
+    {
+      "path": "checkpoints/receiver_export/receiver_plain_wide_full.onnx",
+      "bytes": 196065,
+      "sha256": "ad6ed39a9f0d567ff21a7f3e718750bf5178e4b67cb3589befef4ff004cd8865"
+    },
+    {
+      "path": "checkpoints/receiver_export/receiver_plain_wide_small.onnx",
+      "bytes": 196065,
+      "sha256": "f8b29a0134408c55e351d2f693304c5e97c14221a67333d4f40ac8000672efd2"
+    },
+    {
+      "path": "checkpoints/receivers/cvae_fb_full_seed0.pt",
+      "bytes": 251621,
+      "sha256": "6d7b0dc2febd73145b1fd93dcea6e85a159cbcaadca8fadd5695a6746c3d5f12"
+    },
+    {
+      "path": "checkpoints/receivers/cvae_fb_full_seed1.pt",
+      "bytes": 251621,
+      "sha256": "f85dcc3b577e25cff8f9d7aa514a5ca9a9296e0bf04cb695ae8d9cef420ab757"
+    },
+    {
+      "path": "checkpoints/receivers/cvae_fb_full_seed2.pt",
+      "bytes": 251621,
+      "sha256": "c7c0a51a88861e3b5156c35c58722fb17b314df7a5577f7d23bc51d5b0e2dbae"
+    },
+    {
+      "path": "checkpoints/receivers/cvae_fb_small_seed0.pt",
+      "bytes": 251643,
+      "sha256": "3cab5c43ded4a60fa932d9f7e776799ffbac426cde8d90e33e700103f64b4f5c"
+    },
+    {
+      "path": "checkpoints/receivers/cvae_fb_small_seed1.pt",
+      "bytes": 251643,
+      "sha256": "a3c2a4930ccafe0f5494000c03a71b15543c8fc020458fe22cf2872e0e7548a8"
+    },
+    {
+      "path": "checkpoints/receivers/cvae_fb_small_seed2.pt",
+      "bytes": 251643,
+      "sha256": "864ae284b55b73f5f590b7ddcd724008d3ee6728bff76cadadc81db2d9ee2516"
+    },
+    {
+      "path": "checkpoints/receivers/cvae_full_seed0.pt",
+      "bytes": 284323,
+      "sha256": "4e27e6414cf21c0ac75ac4bb49c0c074a08f53821398df36f88d0fec805d6bf4"
+    },
+    {
+      "path": "checkpoints/receivers/cvae_full_seed1.pt",
+      "bytes": 284323,
+      "sha256": "3a2b1d977675d81f93479020fdd5415aeb11fbbfe3c8657e5e1eb66e65f6cd14"
+    },
+    {
+      "path": "checkpoints/receivers/cvae_full_seed2.pt",
+      "bytes": 284323,
+      "sha256": "912a73514c235f1ed0c2cb85742bbcde6a04e17ccb083f3d5341a60780dcfecb"
+    },
+    {
+      "path": "checkpoints/receivers/cvae_small_seed0.pt",
+      "bytes": 284345,
+      "sha256": "75af882943b4adb2111356c507a95b6cd10c2f3c2c3cebd1f4d8ad0b35779f81"
+    },
+    {
+      "path": "checkpoints/receivers/cvae_small_seed1.pt",
+      "bytes": 284345,
+      "sha256": "d64d22d5fc116734f872ab9a61e04738de645f7f820fe0a8b4122031d788847a"
+    },
+    {
+      "path": "checkpoints/receivers/cvae_small_seed2.pt",
+      "bytes": 284345,
+      "sha256": "ea4ab331b08ac8dca47c86e740760810260ddb8c91ce2197fa91da6e0cfa8d86"
+    },
+    {
+      "path": "checkpoints/receivers/plain_full_seed0.pt",
+      "bytes": 41207,
+      "sha256": "fee890d6449277d9ec7e264ffe9f26fd9ef62e56e29426fde40127f5f6266083"
+    },
+    {
+      "path": "checkpoints/receivers/plain_full_seed1.pt",
+      "bytes": 41207,
+      "sha256": "98c623d9cc6ff5bc452567ecd31efd7780abbc992db2e79a5f840eae98a3b0d4"
+    },
+    {
+      "path": "checkpoints/receivers/plain_full_seed2.pt",
+      "bytes": 41207,
+      "sha256": "b6e54b2b307b4b3ba2630afb6a794fabf5b640504a7e10ddb8a6cc919769f014"
+    },
+    {
+      "path": "checkpoints/receivers/plain_small_seed0.pt",
+      "bytes": 41217,
+      "sha256": "883488b97682275f32bf04f19ebe2bfbd523e4c0bb5baf8e131ff9fd27b60397"
+    },
+    {
+      "path": "checkpoints/receivers/plain_small_seed1.pt",
+      "bytes": 41217,
+      "sha256": "79e4f258d41eb5400e2a2bc7393a71b446159ad91588b79a65aa3ada5ca9cc53"
+    },
+    {
+      "path": "checkpoints/receivers/plain_small_seed2.pt",
+      "bytes": 41217,
+      "sha256": "dbc9f1ce56129480880a752127a17c0f55d0447b33a891897e01c790e6957d7e"
+    },
+    {
+      "path": "checkpoints/receivers/plain_wide_full_seed0.pt",
+      "bytes": 198333,
+      "sha256": "7b687c232fa336d3e2f2427fdd5afbea6bb45e3474e84fe7a714c0fa7f2cf618"
+    },
+    {
+      "path": "checkpoints/receivers/plain_wide_full_seed1.pt",
+      "bytes": 198333,
+      "sha256": "8737d5ce40e1350a56a3b970fd74dec3ddeef019c3021f1ff4a2700428bd3992"
+    },
+    {
+      "path": "checkpoints/receivers/plain_wide_full_seed2.pt",
+      "bytes": 198333,
+      "sha256": "bed79e63aa9ef34adc4b437e0145e342cb86548bb1a834b92b3325cce82746a0"
+    },
+    {
+      "path": "checkpoints/receivers/plain_wide_small_seed0.pt",
+      "bytes": 198409,
+      "sha256": "7e3f0f8ecc7a01777d2e19dce035a23897985682a5dc3233a4e7836c7d9152a7"
+    },
+    {
+      "path": "checkpoints/receivers/plain_wide_small_seed1.pt",
+      "bytes": 198409,
+      "sha256": "511b0aba17d7933f9d4f03dce6df4427687e38f7d0948a00886bfbcdd5f6058b"
+    },
+    {
+      "path": "checkpoints/receivers/plain_wide_small_seed2.pt",
+      "bytes": 198409,
+      "sha256": "aa5a99f56fe0ce4547bca25aa156b9b349b6f09c916ec5b2c680e8ff77314405"
+    },
+    {
+      "path": "checkpoints/small_joint.pt",
+      "bytes": 141583,
+      "sha256": "1922ef2795b5872ce494ce116b622e41aead8f329f187a9048402fc8742f8b5d"
+    },
+    {
+      "path": "checkpoints/small_joint_pre_power_fix.pt",
+      "bytes": 141583,
+      "sha256": "107ccdc135c2d97bc068094935f84f2b00c7446a132ee6bef24e0cb9d2d6a6e5"
+    }
+  ],
+  "controller_tables": [
+    {
+      "path": "results/controller_table_tau_tuned_candidate.csv",
+      "bytes": 2881,
+      "sha256": "ead80e66771c7b0ff32503b7a47f0204b5a6bd87e5aaacc65e22c78347200171",
+      "rows": 24,
+      "m_values": [
+        1
+      ],
+      "receiver_values": [
+        "plain",
+        "plain_wide"
+      ]
+    },
+    {
+      "path": "results/controller_table_calibrated_candidate.csv",
+      "bytes": 1374,
+      "sha256": "234245b9c8b5097a2ab03887574a8f79ca5525ae03b08b6ad74a5cfe372ccd30",
+      "rows": 24,
+      "m_values": [
+        1
+      ],
+      "receiver_values": [
+        "plain",
+        "plain_wide"
+      ]
+    },
+    {
+      "path": "results/controller_table_candidate.csv",
+      "bytes": 1487,
+      "sha256": "3b0776ff46b2161cdff312e70c3e97ab587f89377c1d97ffecdcb22079bb6d29",
+      "rows": 24,
+      "m_values": [
+        1
+      ],
+      "receiver_values": [
+        "plain",
+        "plain_wide"
+      ]
+    }
+  ],
+  "measurement_summaries": [
+    {
+      "path": "checkpoints/pi_export/pi_profile.csv",
+      "bytes": 172,
+      "sha256": "35e298bb24fe347dea19e104d949cb3f0be3756f8f49dadc0593139eedf1936c"
+    },
+    {
+      "path": "results/adaptive_validation_summary.csv",
+      "bytes": 5826,
+      "sha256": "490d03a981656e597bd30dc58432dce05d3b46b557c8ddaba3b17d5d6e1d7fe9"
+    },
+    {
+      "path": "results/adaptive_validation_summary_100.csv",
+      "bytes": 5736,
+      "sha256": "b6c0f41f4a0287a8db79111e28e6671d53015456f4de60e13230623298434fc4"
+    },
+    {
+      "path": "results/jpeg_bit_budget_validation_summary.csv",
+      "bytes": 34461,
+      "sha256": "7934070f72751940e766fbc6ae882eca40f06d2ecb1c5977d5953d1974920960"
+    },
+    {
+      "path": "results/pi_adaptive_stress_summary.md",
+      "bytes": 1195,
+      "sha256": "eff25ed8d67d5f0828c7e7b006441806c324b6ef9498b0e7d340d996ec4d6866"
+    },
+    {
+      "path": "results/pi_profile_pi3b.csv",
+      "bytes": 170,
+      "sha256": "243eedd1e6eb5267a5783c2f3a2b4aad6efe87afdac952971c9463ca669a6304"
+    },
+    {
+      "path": "results/policy_comparison_validation_summary.csv",
+      "bytes": 47153,
+      "sha256": "cec1560fd63eeb63dcd9ebed975e6c71fac209e7c58e408f76d93c467b6147b0"
+    },
+    {
+      "path": "results/policy_comparison_validation_summary_before_tau.csv",
+      "bytes": 47335,
+      "sha256": "97a952dbab80feadc247cdbdd465bcd7dba099cc9fdf96360080babff446fc29"
+    },
+    {
+      "path": "results/receiver/ablation_summary.csv",
+      "bytes": 6911,
+      "sha256": "9ed801f785dc3e5122ec1dde7e8b161cca478df5c9eb76116becda54ed7ff0c3"
+    },
+    {
+      "path": "results/receiver/calibration_summary.csv",
+      "bytes": 47736,
+      "sha256": "ddab0ef94e985ea9d2e0444e73e4e94a8ee89c0624c37874939b081d1a6ff44a"
+    },
+    {
+      "path": "results/reliability_summary_validation.csv",
+      "bytes": 6326,
+      "sha256": "e94d87b52375230e681ff42720bf6ffd26c5b7acb6412b104328ab73cb850bf5"
+    }
+  ],
+  "final_test_record": {
+    "manifest_opened_test_images": false,
+    "metadata": {
+      "status": "completed",
+      "started_utc": "2026-12-05T03:56:41.235299+00:00",
+      "dataset": "CIFAR-10 official test partition",
+      "test_images": 10000,
+      "controller_table": "/home/abishabishek/projects/adaptive-semantic-communication/results/controller_table_tau_tuned_candidate.csv",
+      "controller_table_sha256": "ead80e66771c7b0ff32503b7a47f0204b5a6bd87e5aaacc65e22c78347200171",
+      "controller_conditions": 24,
+      "packet_loss_probability": 0.0,
+      "jpeg_quality": 75,
+      "channel_note": "JPEG hard-threshold approximation below 0 dB; not LDPC",
+      "purpose": "final evaluation only; no tuning or model selection",
+      "completed_utc": "2026-12-05T03:59:09.673718+00:00",
+      "jpeg_threshold_postprocessed": true,
+      "jpeg_threshold_postprocessed_utc": "2026-12-05T04:02:40.679313+00:00",
+      "postprocessing_note": "Negative-SNR JPEG packets were marked erased per the documented hard-threshold channel. Derived CSVs were corrected without rereading test images or rerunning inference."
+    },
+    "metadata_file": {
+      "path": "results/final_test_once/run_metadata.json",
+      "bytes": 983,
+      "sha256": "00c58a96240c6e46accf8e74c3f49ce71e7fc51291f9605db79bad221fb45f0a"
+    },
+    "summary_file": {
+      "path": "results/final_test_once/adaptive_test_summary.csv",
+      "bytes": 5340,
+      "sha256": "d6d0f4033eb84c529fd92f626fd67741bf09717f6277e1a762f95ce75291bf41"
+    },
+    "do_not_repeat": true
+  }
+}
