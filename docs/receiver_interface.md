@@ -1,82 +1,42 @@
-# Receiver handoff: models, interface and how to connect them
+# Receiver handoff and current execution boundary
 
-Owner: Sanjay. Consumers: controller, adaptive/fallback harness, Pi scripts.
+Owner: Sanjay for receiver models; Abishek for controller and deployment integration.
 
-## Files
+## Receiver artifacts and interface
 
-| Path | What it is |
+| Path | Role |
 |---|---|
-| `checkpoints/small_joint.pt`, `checkpoints/full_joint.pt` | Encoder + jointly trained plain decoder (task-oriented learned non-generative baseline). Same format as before, so `prepare_pi.py`, `evaluate_sweep.py` and `repeat_sweep.py` work unchanged. |
-| `checkpoints/pi_export/encoder_{small,full}.onnx`, `receiver_{small,full}.onnx` | Re-exported by `prepare_pi.py` from the two checkpoints above (input `image`/`received`, output `latent`/`logits`, unchanged names). |
-| `checkpoints/receiver_export/receiver_{plain,plain_wide,cvae,cvae_fb}_{small,full}.onnx` | Ablation receivers, trained on the frozen encoders above. |
-| `checkpoints/receiver_export/receiver_meta.json` | Per model: inputs, `stochastic`, `code_dim`, inference parameter count and the **per-SNR temperature** for calibration. |
-| `checkpoints/receivers/*.pt` | PyTorch state dicts for every receiver and training seed (0, 1, 2). |
-| `src/semantic_comm/onnx_receiver.py` | `OnnxReceiver`: one call that does sampling, temperature scaling and probability averaging. |
-| `src/semantic_comm/receivers.py` | Model definitions (`PlainReceiver` lives in `models.py` as before). |
-| `results/receiver/*.csv`, `results/receiver/plots/*.png` | All results (see `results/receiver/RESULTS.md`). |
+| `checkpoints/receiver_export/receiver_{plain,plain_wide,cvae,cvae_fb}_{small,full}.onnx` | Receiver variants used by validation and ablation evaluation. |
+| `checkpoints/receiver_export/receiver_meta.json` | Per-model ONNX inputs, stochastic flag, latent code dimension, parameter count, and validation-fitted temperature by SNR. |
+| `src/semantic_comm/onnx_receiver.py` | `OnnxReceiver.predict(received, m, seed, snr_db)` returns mean class probabilities and confidence after temperature scaling. |
+| `checkpoints/receivers/*.pt` | PyTorch receiver checkpoints for the recorded training seeds. |
+| `results/receiver/*.csv` | Receiver ablation, calibration, and parameter-count results. |
 
-Checkpoints and ONNX files are binaries; the plan says to share them via Drive or a
-GitHub Release rather than committing them. `.gitignore` already ignores
-`checkpoints/`.
+The checkpoints and ONNX files are binary artifacts and are ignored by Git. Restore the model archive before running the receiver experiments. Use `experiments/write_experiment_manifest.py` to record the exact local artifact hashes.
 
-## Input contract (unchanged)
+## Input and bit contract
 
-Every receiver takes the received vector from `run_pi.prepare_transmission`
-(or `train_cifar10.transmit`): the first k latent values, normalized to unit total
-power, 8-bit quantized, AWGN with per-dimension variance `1 / (64 * SNR)`, then
-zero padded to shape `(N, 64)` float32. A dropped packet should go straight to the
-fallback path; do not feed zeros to the receiver.
+The receiver consumes the 64-value padded output of `run_pi.prepare_transmission` or the matching training transmission function:
 
-## Calling a receiver
+1. Normalize the first k latent values to unit total power.
+2. Quantize those active values to 8 bits each.
+3. Add Gaussian noise to the k active coordinates with variance `1 / (64 * 10^(SNR_dB/10))`.
+4. Zero-pad to shape `(N, 64)`.
 
-```python
-from semantic_comm.onnx_receiver import OnnxReceiver
-from semantic_comm.receiver import accept_or_reject
+A lost packet goes to fallback and should not be passed to the receiver as an all-zero latent. Semantic payload cost is `8*k` bits; m controls receiver computation and does not multiply radio bits. JPEG payload bits are added only when that fallback payload is actually sent.
 
-rx = OnnxReceiver("checkpoints/receiver_export/receiver_plain_wide_full.onnx")
-received = prepare_transmission(latent, decision.k, snr_db, image_seed)   # (1, 64)
-mean_p, confidence = rx.predict(received, m=decision.m, seed=image_seed, snr_db=snr_db)
-label = accept_or_reject(mean_p, decision.tau)[0]     # -1 -> reject -> fallback
-```
+## Receiver inference
 
-* `snr_db` selects the validation-fitted temperature for the nearest calibrated SNR
-  (-5, 0, 5, 10, 15, 20). The tau values in `tau_recommendations.csv` assume this
-  calibration, so always pass it.
-* Plain receivers (`plain`, `plain_wide`) are deterministic: `m` has no effect, use m = 1.
-* cVAE receivers take a second ONNX input `eps` of shape `(N, code_dim)`; `OnnxReceiver`
-  draws it from `numpy.random.default_rng(seed)`, tiles the received vector m times and
-  averages the m softmax outputs (the project aggregation rule), so results are
-  reproducible per image seed.
-* Raw ONNX use without the wrapper: `logits = session.run(["logits"], feed)[0]`, then
-  `softmax(logits / T[snr])`, then average over the m rows.
+`OnnxReceiver` applies the per-SNR temperature from `receiver_meta.json`, then softmax and probability averaging. Pass the SNR so the wrapper selects the nearest calibrated SNR value (-5, 0, 5, 10, 15, or 20 dB).
 
-## Wiring into the existing harness
+Plain receivers (`plain`, `plain_wide`) are deterministic, so increasing m does not improve their output. cVAE receivers sample m latent priors and average the m softmax vectors. The validation ablation found no measurable cVAE gain over the best plain receiver within the reported tolerance; the current selected controller table uses m=1.
 
-`run_adaptive_fallback.py` / `evaluate_adaptive_fallback_batch.py` currently compute
-`softmax(receiver.run(...))` directly. To use the new receivers, replace that block
-with `OnnxReceiver.predict(...)` as above, and fill the `tau` column of
-`results/controller_table.csv` from `results/receiver/tau_recommendations.csv`
-(validation split only) for the matching encoder, receiver, k, SNR and m.
+## What is and is not connected
 
-The controller table was built on the earlier encoder checkpoints. The encoders
-were retrained here (same script, seed and split, 30 epochs). The full encoder
-is now substantially more accurate, so `encoder_sweep.csv` and
-`controller_table.csv` should be regenerated with `evaluate_sweep.py` /
-`build_controller_table.py`, and the Pi ONNX files re-exported with
-`prepare_pi.py`. The architectures did not change, so Pi latency profiling
-remains valid.
+The validation and fallback harnesses can run encoder and receiver code in the same process. The Pi adaptive profiling script also runs a receiver locally on the Pi. This measures local computation; it does not send a packet to a separately running ground-station service.
 
-## Re-running
+The current controller lookup axes are SNR scenario, configured Pi-load category, and mission priority. The lookup returns encoder, k, receiver, m, and tau, but has no receiver-capacity input and no live link/load sensing. Receiver load/capacity measurements on a separate ground host are not part of the current committed results.
 
-```
-python experiments/train_cifar10.py --variant small --epochs 30
-python experiments/train_cifar10.py --variant full  --epochs 30
-python experiments/receiver_ablation.py latents
-python experiments/receiver_ablation.py train
-python experiments/receiver_ablation.py evaluate
-python experiments/receiver_ablation.py export
-python experiments/summarize_receiver_results.py
-```
+The finalized controller policy uses calibrated receiver outputs. Do not compare a Pi run that uses a legacy receiver export or manually overridden tau as though it were the exact validation-selected policy. The Pi profiling harness is for local latency/RSS characterization until its receiver artifact and calibration metadata are matched to the controller table.
 
-`train_cifar10.py` now also reads the official binary batches from
-`data/cifar-10-batches-bin` when present (same split as the torchvision path).
+For the current protocol, remaining limitations and exact run history, see `docs/experiment_contract.md`.
