@@ -109,7 +109,7 @@ def main():
             "training_validation_partition": "official training partition only",
             "split": "torch.randperm(50000, generator=Generator().manual_seed(42)); first 5000 indices are validation; remaining 45000 are training",
             "balanced_validation_sampling": "select first requested number per class in validation-index order",
-            "default_validation_images_for_policy_sweeps": "100 per class (1000 total)",
+            "documented_packet_loss_sweep_sample": "100 per class (1000 total), explicitly passed; adaptive validation evaluator itself defaults to 10 per class",
             "manifest_opened_dataset_images": False,
             "test_protocol_note": "Earlier exploratory batch scripts used the CIFAR-10 test partition before the later full run; this is not a pristine untouched holdout. Do not tune on or rerun the test partition.",
         },
