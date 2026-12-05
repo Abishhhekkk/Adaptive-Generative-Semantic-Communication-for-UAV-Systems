@@ -132,7 +132,7 @@ def main():
         "purpose": "final evaluation only; no tuning or model selection",
     }
     metadata_path.write_text(
-        json.dumps(metadata, indent=2) + "\\n", encoding="utf-8"
+        json.dumps(metadata, indent=2) + "\n", encoding="utf-8"
     )
 
     # This is the only test-set read in the script. It uses the official test
