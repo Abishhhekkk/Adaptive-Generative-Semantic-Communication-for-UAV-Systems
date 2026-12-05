@@ -51,7 +51,7 @@ def main():
         if not candidates:
             raise KeyError(f"No tau-sweep results for controller condition {key}")
 
-        if row["priority"] == "accuracy":
+        if row["priority"] == "accuracy" or float(row["snr_db"]) < 0.0:
             selected = min(
                 candidates,
                 key=lambda item: (
@@ -60,7 +60,11 @@ def main():
                     float(item["tau"]),
                 ),
             )
-            rule = "validation_max_accuracy_ties_lower_bits"
+            rule = (
+                "validation_max_accuracy_ties_lower_bits"
+                if row["priority"] == "accuracy"
+                else "validation_no_fallback_below_zero_db"
+            )
         else:
             current_tau = float(row["tau"])
             selected = next(
@@ -112,7 +116,9 @@ def main():
 
     print(
         "Accuracy-priority tau values were selected on validation data. "
-        "Latency-priority tau values were retained; this sweep did not measure latency."
+        "Below 0 dB, tau was set from the validation sweep because JPEG fallback "
+        "is erased by the documented threshold model. At nonnegative SNR, "
+        "latency-priority tau values were retained because this sweep did not measure latency."
     )
     print(f"New candidate saved to {args.output}")
 
