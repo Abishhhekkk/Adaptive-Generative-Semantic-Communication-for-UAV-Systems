@@ -51,7 +51,8 @@ def summarize(predictions, confidences, dropped, fallback_preds, jpeg_bytes,
         correct += is_correct
         covered += is_covered
         accepted_correct += int(accepted and is_correct)
-        bits_total += decision.k * 8 * decision.m
+        # m controls receiver computation; only k 8-bit symbols are transmitted.
+        bits_total += decision.k * 8
         if not accepted:
             bits_total += jpeg_bytes[i] * 8
 
@@ -82,6 +83,11 @@ def main():
     parser.add_argument("--packet-loss", type=float, default=0.0)
     parser.add_argument("--jpeg-quality", type=int, default=75)
     parser.add_argument("--tau-step", type=float, default=0.02)
+    parser.add_argument(
+        "--output", type=Path,
+        default=ROOT / "results/controller_tau_sweep_validation.csv",
+        help="CSV destination; choose a separate path for each channel scenario",
+    )
     args = parser.parse_args()
 
     if args.per_class < 1:
@@ -186,7 +192,7 @@ def main():
             (snr_db, load, priority, current, best)
         )
 
-    output = ROOT / "results/controller_tau_sweep_validation.csv"
+    output = args.output
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, fieldnames=rows[0].keys())
