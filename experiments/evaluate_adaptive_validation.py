@@ -238,7 +238,7 @@ def main():
                 "dataset_index": index,
                 "snr_db": snr_db,
                 "load": load,
-                    "priority": priority,
+                "priority": priority,
                 "receiver_capacity": receiver_capacity,
                 "encoder": decision.encoder,
                 "receiver": decision.receiver,
