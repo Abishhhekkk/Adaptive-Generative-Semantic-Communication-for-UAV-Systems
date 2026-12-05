@@ -92,6 +92,8 @@ def main():
                     "platform": platform.platform(),
                     "onnxruntime_version": ort.__version__,
                     "provider": "CPUExecutionProvider",
+                    "onnx_intra_op_threads": 1,
+                    "cpu_model": platform.processor(),
                     "encoder": encoder,
                     "receiver": receiver_kind,
                     "m": m,
