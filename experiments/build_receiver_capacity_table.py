@@ -7,7 +7,13 @@ against each mode; no CIFAR-10 test data is read.
 """
 import argparse
 import csv
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from semantic_comm.controller import Decision, LookupController, validate_decision
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -60,6 +66,7 @@ def main():
 
     output_rows = []
     decisions_by_mode = {}
+    controller_table = {}
     for capacity, budget in CAPACITY_MODES.items():
         mode_decisions = {}
         for row in source_rows:
@@ -86,6 +93,16 @@ def main():
 
             condition = (float(row["snr_db"]), row["load"], row["priority"])
             mode_decisions[condition] = key + (int(row["k"]), float(row["tau"]))
+            lookup_key = (*condition, capacity)
+            decision = Decision(
+                encoder=row["encoder"],
+                k=int(row["k"]),
+                m=m,
+                tau=float(row["tau"]),
+                receiver=row["receiver"],
+            )
+            validate_decision(decision)
+            controller_table[lookup_key] = decision
             output_rows.append({
                 **row,
                 "receiver_capacity": capacity,
@@ -110,6 +127,9 @@ def main():
         decisions_by_mode["constrained"][key] != decisions_by_mode["roomy"][key]
         for key in decisions_by_mode["constrained"]
     )
+    controller = LookupController(controller_table)
+    for key, decision in controller_table.items():
+        assert controller.select(*key[:3], receiver_capacity=key[3]) == decision
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("w", newline="", encoding="utf-8") as file:
