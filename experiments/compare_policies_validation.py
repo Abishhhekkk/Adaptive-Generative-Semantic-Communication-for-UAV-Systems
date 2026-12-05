@@ -105,6 +105,7 @@ def main():
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
     parser.add_argument("--packet-loss", type=float, default=0.0)
     parser.add_argument("--jpeg-quality", type=int, default=75)
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "results")
     args = parser.parse_args()
 
     if args.per_class < 1:
@@ -373,7 +374,7 @@ def main():
                     "bits": result["bits"],
                 })
 
-    results_dir = ROOT / "results"
+    results_dir = args.output_dir
     results_dir.mkdir(parents=True, exist_ok=True)
     summary_path = results_dir / "policy_comparison_validation_summary.csv"
     detail_path = results_dir / "policy_comparison_validation_per_image.csv"
