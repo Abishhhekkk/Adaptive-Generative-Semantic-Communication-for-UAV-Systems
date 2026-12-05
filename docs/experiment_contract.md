@@ -28,7 +28,7 @@ This document records what the current implementation measures and what remains 
 ## Existing evidence
 
 - Validation sweeps and a validation-selected controller table cover the 24 SNR/load/priority conditions. The current table uses m=1 throughout; receiver ablations found no measurable cVAE gain over the best plain receiver within the reported tolerance.
-- Validation comparisons include the adaptive policy, fixed strategies, a simple threshold policy, and an oracle reference. Reliability outputs include no-reject accuracy, 80% and 60% target coverage/risk, accepted-prediction ECE, and risk-coverage points.
+- The validation comparison tooling covers the adaptive policy, fixed strategies, a simple threshold policy, and an oracle reference. The reliability script emits no-reject accuracy, 80% and 60% target coverage/risk, accepted-prediction ECE, and risk-coverage points; retain the generated CSVs with the run manifest.
 - JPEG budget matching, calibration, and tau selection were performed using validation data.
 - Raspberry Pi 3B+ encoder profiling includes normal and CPU-stress measurements. Energy was estimated as assumed whole-board power times wall-clock latency; it was not measured by a power meter. Ground-receiver latency and capacity were not yet profiled as part of the committed experiment outputs.
 
