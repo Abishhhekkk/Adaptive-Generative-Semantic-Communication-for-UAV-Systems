@@ -13,7 +13,7 @@ This document records what the current implementation measures and what remains 
 
 - CIFAR-10 model training and tuning use the official training partition.
 - Validation indices are generated with `torch.randperm(50000, generator=torch.Generator().manual_seed(42))`; the first 5,000 indices form validation. Balanced evaluation selects the first requested number per class from that fixed validation list.
-- Policy sweeps default to 100 images per class (1,000 total). The image channel seed is 42 plus the dataset index.
+- Balanced validation scripts select the requested number per class from the fixed validation indices. The packet-loss run commands below explicitly use 100 images per class (1,000 total). The image channel seed is 42 plus the dataset index.
 - The full CIFAR-10 test partition was evaluated later, but exploratory batch scripts had already read test-partition images. Therefore this is not a pristine untouched holdout. The later full run compared the adaptive path with fixed JPEG quality 75; it did not run every planned fixed/threshold/oracle policy on the test set.
 - Do not retune from test results or repeat the test run. The test data cannot now provide a clean independent confirmatory result.
 
@@ -45,8 +45,8 @@ source .venv/bin/activate
 python experiments/profile_receiver_validation.py
 for p in 0.0 0.05 0.10 0.20; do
   tag=$(printf '%s' "$p" | tr '.' 'p')
-  python experiments/evaluate_adaptive_validation.py --table results/controller_table_tau_tuned_candidate.csv --packet-loss "$p" --output-dir "results/packet_loss/$tag"
-  python experiments/sweep_controller_tau_validation.py --table results/controller_table_tau_tuned_candidate.csv --packet-loss "$p" --output "results/packet_loss/$tag/tau_sweep.csv"
+  python experiments/evaluate_adaptive_validation.py --table results/controller_table_tau_tuned_candidate.csv --per-class 100 --packet-loss "$p" --output-dir "results/packet_loss/$tag"
+  python experiments/sweep_controller_tau_validation.py --table results/controller_table_tau_tuned_candidate.csv --per-class 100 --packet-loss "$p" --output "results/packet_loss/$tag/tau_sweep.csv"
 done
 python experiments/write_experiment_manifest.py
 ```
