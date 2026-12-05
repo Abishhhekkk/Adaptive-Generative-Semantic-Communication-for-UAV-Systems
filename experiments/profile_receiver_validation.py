@@ -187,11 +187,19 @@ def main():
                         **measurement,
                     }
                     rows.append(row)
+                    baseline = row["process_baseline_rss_mb"]
+                    model_delta = row["incremental_rss_after_model_load_mb"]
+                    peak_delta = row["incremental_peak_rss_after_load_mb"]
+                    baseline_text = f"{baseline:.1f} MB" if baseline is not None else "unavailable"
+                    model_delta_text = f"{model_delta:.1f} MB" if model_delta is not None else "unavailable"
+                    peak_delta_text = f"{peak_delta:.1f} MB" if peak_delta is not None else "unavailable"
                     print(
                         f"{encoder}/{receiver_kind} m={m}: "
                         f"median={row['median_latency_ms']:.3f} ms, "
                         f"p95={row['p95_latency_ms']:.3f} ms, "
-                        f"isolated process peak RSS={row['isolated_process_peak_rss_mb']:.1f} MB"
+                        f"baseline RSS={baseline_text}, "
+                        f"extra RSS after load={model_delta_text}, "
+                        f"peak extra RSS={peak_delta_text}"
                     )
 
     output = args.output.expanduser().resolve()
