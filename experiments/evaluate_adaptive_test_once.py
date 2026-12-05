@@ -100,6 +100,12 @@ def main():
     entries = V.read_controller_table(table_path)
     if len(entries) != 24:
         parser.error(f"Expected 24 frozen controller conditions, found {len(entries)}")
+    test_batch_path = args.data_dir / "cifar-10-batches-py" / "test_batch"
+    if not test_batch_path.is_file():
+        parser.error(
+            f"CIFAR-10 test batch is not present at {test_batch_path}; "
+            "correct --data-dir before starting the one-shot run."
+        )
 
     # Fail before opening the held-out data if required model artifacts are missing.
     for _, decision in entries:
