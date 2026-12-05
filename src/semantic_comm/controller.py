@@ -1,9 +1,8 @@
 """Validation-derived lookup for controlled simulated operating scenarios.
 
-Current lookup keys are (SNR scenario, configured Pi-load category, mission
-priority). The table returns encoder, semantic dimension k, receiver, inference
-budget m, and confidence threshold tau. Receiver capacity and live sensing are
-not lookup inputs in the current experiment.
+Capacity-aware tables use (SNR, configured Pi-load category, mission priority,
+receiver-capacity scenario) keys. The capacity scenario is an explicit budget
+setting derived from the Ubuntu/WSL receiver profile, not live sensing.
 """
 from dataclasses import dataclass
 
@@ -21,11 +20,21 @@ class LookupController:
     def __init__(self, table):
         self.table = dict(table)
 
-    def select(self, snr_db, load, priority):
-        key = (float(snr_db), load, priority)
-        if key not in self.table:
-            raise KeyError(f"No validated controller entry for {key}")
-        return self.table[key]
+    def select(self, snr_db, load, priority, receiver_capacity=None):
+        base_key = (float(snr_db), load, priority)
+        if receiver_capacity is not None:
+            if receiver_capacity not in {"constrained", "roomy"}:
+                raise ValueError("receiver_capacity must be 'constrained' or 'roomy'")
+            capacity_key = (*base_key, receiver_capacity)
+            if capacity_key in self.table:
+                return self.table[capacity_key]
+        # Keep compatibility with existing three-input lookup tables.
+        if base_key in self.table:
+            return self.table[base_key]
+        raise KeyError(
+            f"No validated controller entry for {base_key}"
+            + (f" and capacity={receiver_capacity!r}" if receiver_capacity else "")
+        )
 
 
 def validate_decision(decision, max_k=64):
