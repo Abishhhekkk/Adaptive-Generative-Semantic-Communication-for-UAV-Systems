@@ -130,6 +130,7 @@ def main():
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
     parser.add_argument("--packet-loss", type=float, default=0.0)
     parser.add_argument("--jpeg-quality", type=int, default=75)
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "results")
     args = parser.parse_args()
 
     if args.per_class < 1:
@@ -213,7 +214,8 @@ def main():
             adaptive_is_covered = int(final_prediction >= 0)
             jpeg_is_correct = int(jpeg_prediction == true_label)
             jpeg_is_covered = int(jpeg_prediction >= 0)
-            adaptive_bits = decision.k * 8 * decision.m
+            # m controls receiver computation; it does not add transmitted copies.
+            adaptive_bits = decision.k * 8
             if fallback_attempted:
                 adaptive_bits += jpeg_bytes * 8
             jpeg_bits = jpeg_bytes * 8
@@ -289,7 +291,7 @@ def main():
             "split": f"fixed {args.validation_size}-image CIFAR-10 training-partition validation split",
         })
 
-    results_dir = ROOT / "results"
+    results_dir = args.output_dir
     results_dir.mkdir(parents=True, exist_ok=True)
     summary_path = results_dir / "adaptive_validation_summary.csv"
     detail_path = results_dir / "adaptive_validation_per_image.csv"
