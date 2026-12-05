@@ -215,8 +215,9 @@ def main():
             jpeg_payload = jpeg_payload_cache[jpeg_key]
             jpeg_prediction_key = (index, float(snr_db))
             if jpeg_prediction_key not in jpeg_prediction_cache:
-                jpeg_prediction_cache[jpeg_prediction_key] = V.predict_decoded_jpeg(
-                    image, jpeg_payload, snr_db
+                jpeg_prediction_cache[jpeg_prediction_key] = (
+                    -1 if float(snr_db) < 0.0
+                    else V.predict_decoded_jpeg(image, jpeg_payload, snr_db)
                 )
             jpeg_prediction = jpeg_prediction_cache[jpeg_prediction_key]
 
