@@ -18,6 +18,17 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 
+def current_rss_mb():
+    """Return current resident memory from Linux /proc, or None if unavailable."""
+    try:
+        for line in Path("/proc/self/status").read_text().splitlines():
+            if line.startswith("VmRSS:"):
+                return float(line.split()[1]) / 1024.0
+    except OSError:
+        pass
+    return None
+
+
 def worker(args):
     import resource
     import time
@@ -31,7 +42,12 @@ def worker(args):
     if not model_path.is_file():
         raise FileNotFoundError(f"Receiver ONNX model not found: {model_path}")
     samples = np.load(args.input_file, allow_pickle=False).astype(np.float32)
+
+    # Record the process/runtime baseline separately from the model's incremental RSS.
+    baseline_rss = current_rss_mb()
     receiver = OnnxReceiver(model_path)
+    after_load_rss = current_rss_mb()
+    observed_peak_after_load = after_load_rss
 
     for i in range(args.warmup):
         receiver.predict(samples[i % len(samples)], m=args.m, seed=args.seed + i, snr_db=args.snr)
@@ -44,14 +60,28 @@ def worker(args):
             seed=args.seed + i, snr_db=args.snr,
         )
         elapsed_ms.append((time.perf_counter() - start) * 1000.0)
+        current = current_rss_mb()
+        if current is not None:
+            observed_peak_after_load = max(observed_peak_after_load or current, current)
 
+    final_rss = current_rss_mb()
+    process_peak_rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0
     print(json.dumps({
         "onnxruntime_version": ort.__version__,
         "median_latency_ms": float(np.median(elapsed_ms)),
         "p95_latency_ms": float(np.percentile(elapsed_ms, 95)),
-        # Linux reports ru_maxrss in KiB. This is the isolated Python/ORT
-        # process high-water mark, not just the model weights.
-        "isolated_process_peak_rss_mb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0,
+        "process_baseline_rss_mb": baseline_rss,
+        "process_after_model_load_rss_mb": after_load_rss,
+        "process_after_inference_rss_mb": final_rss,
+        "incremental_rss_after_model_load_mb": (
+            max(0.0, after_load_rss - baseline_rss)
+            if after_load_rss is not None and baseline_rss is not None else None
+        ),
+        "incremental_peak_rss_after_load_mb": (
+            max(0.0, observed_peak_after_load - baseline_rss)
+            if observed_peak_after_load is not None and baseline_rss is not None else None
+        ),
+        "process_peak_rss_mb": process_peak_rss,
     }))
 
 
