@@ -157,12 +157,15 @@ def main():
     latent_cache = {}
     semantic_cache = {}
     summary_rows = []
-    detail_rows = []
+    detail_path.parent.mkdir(parents=True, exist_ok=True)
+    detail_file = detail_path.open("w", newline="", encoding="utf-8")
+    detail_writer = None
 
     for (snr_db, load, priority), decision in entries:
         adaptive_correct = adaptive_covered = fallback_count = 0
         accepted_correct = accepted_count = 0
         adaptive_bits_total = jpeg_correct = jpeg_covered = jpeg_bits_total = 0
+        condition_details = []
 
         for index, (image, true_label_value) in enumerate(zip(images, labels)):
             true_label = int(true_label_value)
@@ -235,7 +238,7 @@ def main():
             jpeg_covered += jpeg_is_covered
             jpeg_bits_total += len(jpeg_payload) * 8
 
-            detail_rows.append({
+            condition_details.append({
                 "dataset": "cifar10_test",
                 "dataset_index": index,
                 "snr_db": snr_db,
@@ -269,6 +272,14 @@ def main():
                 "jpeg_q75_covered": jpeg_is_covered,
                 "jpeg_q75_bits": len(jpeg_payload) * 8,
             })
+
+        if detail_writer is None:
+            detail_writer = csv.DictWriter(
+                detail_file, fieldnames=list(condition_details[0].keys())
+            )
+            detail_writer.writeheader()
+        detail_writer.writerows(condition_details)
+        detail_file.flush()
 
         count = len(images)
         summary_rows.append({
@@ -304,8 +315,8 @@ def main():
             f"JPEG-q75={jpeg_correct / count:.1%}"
         )
 
+    detail_file.close()
     csv_write(summary_path, summary_rows)
-    csv_write(detail_path, detail_rows)
     metadata["completed_utc"] = datetime.now(timezone.utc).isoformat()
     metadata["status"] = "completed"
     metadata_path.write_text(
