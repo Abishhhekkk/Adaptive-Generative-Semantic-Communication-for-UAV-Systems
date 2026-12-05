@@ -165,7 +165,8 @@ def main():
                 fallback_status = "jpeg_threshold_approximation"
 
         elapsed_ms = (time.perf_counter() - start) * 1000.0
-        bits = k * 8 * m + (jpeg_bytes * 8 if fallback_attempted else 0)
+        # m controls receiver computation; it is not a number of transmitted copies.
+    bits = k * 8 + (jpeg_bytes * 8 if fallback_attempted else 0)
         return {
             "semantic_prediction": semantic_prediction,
             "confidence": confidence,
