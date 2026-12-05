@@ -1,10 +1,10 @@
 {
   "manifest_version": 1,
-  "created_utc": "2026-12-05T04:42:57.162403+00:00",
+  "created_utc": "2026-12-05T05:54:16.248456+00:00",
   "code": {
     "branch": "Abishek",
-    "commit": "baa34840e8a0515fb3e6750c7527b13b58918743",
-    "working_tree_status": "M results/controller_fallback_smoke.csv\n M results/encoder_sweep.csv\n?? results/adaptive_validation_per_image.csv\n?? results/adaptive_validation_per_image_100.csv\n?? results/adaptive_validation_summary.csv\n?? results/adaptive_validation_summary_100.csv\n?? results/controller_table_calibrated_candidate.csv\n?? results/controller_table_candidate.csv\n?? results/controller_table_tau_tuned_candidate.csv\n?? results/controller_tau_sweep_validation.csv\n?? results/final_test_once/adaptive_test_per_image.csv\n?? results/final_test_once/adaptive_test_summary.csv\n?? results/final_test_once/run_metadata.json\n?? results/jpeg_bit_budget_validation_per_image.csv\n?? results/jpeg_bit_budget_validation_summary.csv\n?? results/packet_loss/0p0/adaptive_validation_per_image.csv\n?? results/packet_loss/0p0/adaptive_validation_summary.csv\n?? results/packet_loss/0p0/tau_sweep.csv\n?? results/packet_loss/0p05/adaptive_validation_per_image.csv\n?? results/packet_loss/0p05/adaptive_validation_summary.csv\n?? results/packet_loss/0p05/tau_sweep.csv\n?? results/packet_loss/0p10/adaptive_validation_per_image.csv\n?? results/packet_loss/0p10/adaptive_validation_summary.csv\n?? results/packet_loss/0p10/tau_sweep.csv\n?? results/packet_loss/0p20/adaptive_validation_per_image.csv\n?? results/packet_loss/0p20/adaptive_validation_summary.csv\n?? results/packet_loss/0p20/tau_sweep.csv\n?? results/policy_comparison_validation_per_image.csv\n?? results/policy_comparison_validation_per_image_before_tau.csv\n?? results/policy_comparison_validation_summary.csv\n?? results/policy_comparison_validation_summary_before_tau.csv\n?? results/receiver/receiver_runtime_profile.csv\n?? results/reliability_summary_validation.csv\n?? results/risk_coverage_validation.csv"
+    "commit": "9f8c2401db126005515c25154c65617c5b68f164",
+    "working_tree_status": "M results/capacity_validation/adaptive_validation_per_image.csv\n M results/capacity_validation/adaptive_validation_summary.csv\n M results/controller_table_capacity_candidate.csv\n?? results/capacity_validation/policy_comparison/policy_comparison_validation_per_image.csv\n?? results/capacity_validation/policy_comparison/policy_comparison_validation_summary.csv"
   },
   "config": {
     "path": "configs/config.yaml",
