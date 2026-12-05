@@ -195,7 +195,8 @@ def main():
         else:
             final_prediction = semantic_prediction
 
-        bits = decision.k * 8 * decision.m
+        # m controls receiver computation; only k 8-bit symbols are transmitted.
+        bits = decision.k * 8
         if fallback_attempted:
             bits += len(jpeg_payload) * 8
 
