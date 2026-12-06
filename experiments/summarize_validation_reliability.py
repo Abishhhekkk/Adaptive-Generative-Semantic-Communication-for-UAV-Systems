@@ -15,7 +15,8 @@ from pathlib import Path
 
 
 def condition_key(row):
-    return (float(row["snr_db"]), row["load"], row["priority"])
+    capacity = (row.get("receiver_capacity") or "unspecified").strip()
+    return (float(row["snr_db"]), row["load"], row["priority"], capacity)
 
 
 def number(value):
@@ -146,9 +147,10 @@ def main():
         ece, ece_count = expected_calibration_error(
             accepted_confidence_correct.get(key, []), args.ece_bins
         )
-        snr_db, load, priority = key
+        snr_db, load, priority, receiver_capacity = key
         out = {
             "snr_db": snr_db,
+            "receiver_capacity": receiver_capacity,
             "load": load,
             "priority": priority,
             "unthresholded_semantic_accuracy": no_reject[
@@ -185,6 +187,7 @@ def main():
             coverage = semantic_coverage(row)
             risk_curve.append({
                 "snr_db": snr_db,
+                "receiver_capacity": receiver_capacity,
                 "load": load,
                 "priority": priority,
                 "tau": row["tau"],
@@ -203,10 +206,10 @@ def main():
     write_rows(args.risk_coverage, risk_curve)
 
     print("Validation reliability only; CIFAR-10 test partition was not opened.")
-    print("SNR/load/priority | no-reject acc | 80% target: actual coverage/acc/risk | 60% target: actual coverage/acc/risk | accepted ECE")
+    print("SNR/capacity/load/priority | no-reject acc | 80% target: coverage/acc/risk | 60% target: coverage/acc/risk | accepted ECE")
     for row in summary:
         print(
-            f"{float(row['snr_db']):>3g}/{row['load']}/{row['priority']} | "
+            f"{float(row['snr_db']):>3g}/{row['receiver_capacity']}/{row['load']}/{row['priority']} | "
             f"{number(row['unthresholded_semantic_accuracy']):.1%} | "
             f"{number(row['actual_semantic_coverage_nearest_80']):.1%}/"
             f"{number(row['accepted_accuracy_nearest_80']):.1%}/"

@@ -25,35 +25,27 @@ This document records what the current implementation measures and what remains 
 - Semantic payload is `8*k` bits. m changes receiver computation and does not add transmitted copies. If the semantic attempt falls back, add the JPEG payload bits actually sent.
 - The JPEG path is quality 75 with a hard erasure below 0 dB. This is a documented approximation, not LDPC; FEC overhead is excluded. The validation-only budget-matched JPEG comparison selects a quality that fits each image's semantic bit budget, or sends nothing when no quality fits.
 
-## Existing evidence
+## Evidence available
 
-- Validation sweeps and a validation-selected controller table cover the 24 SNR/load/priority conditions. The capacity-aware candidate expands them to 48 entries. The revised constrained budget is p95 ≤0.20 ms, incremental receiver RSS ≤10 MB, m≤1; roomy is p95 ≤0.30 ms, incremental RSS ≤18 MB, m≤8. The builder selects plain or parameter-matched plain-wide receiver from validation results subject to each budget, and selects a receiver-specific validation-calibrated tau. The current receiver profile puts plain-wide above the constrained memory cap, so the two modes can produce different receiver choices. The cVAE remains outside these controller choices because the ablation found no clear gain over the plain receivers; plain receivers are deterministic, so m stays 1.
-- The validation comparison tooling covers the adaptive policy, fixed strategies, a simple threshold policy, and an oracle reference. The reliability script emits no-reject accuracy, 80% and 60% target coverage/risk, accepted-prediction ECE, and risk-coverage points; retain the generated CSVs with the run manifest.
-- JPEG budget matching, calibration, and tau selection were performed using validation data.
-- Raspberry Pi 3B+ encoder profiling includes normal and CPU-stress measurements. Energy was estimated as assumed whole-board power times wall-clock latency; it was not measured by a power meter. Ground-receiver inference was profiled on the Ubuntu/WSL CPU reference using 20 balanced validation images, warm-ups, 200 measured runs, and isolated-process incremental RSS. It is not a separately deployed ground-station measurement.
+- Sanjay's receiver handoff is validation-only: 5,000 CIFAR-10 training-partition images, selected with the fixed seed-42 split. Active accuracy, k, receiver-choice, ablation, calibration, and tau files carry split=val. The old test-derived versions are preserved under results/receiver/frozen_test_reference/ and are excluded from all selections.
+- The selected receiver uses m=1. The cVAE did not improve over plain receivers within the reported tolerance. The full encoder uses k=16 at every SNR; the small encoder uses k=16 through 5 dB and k=32 from 10 dB. The plain-wide receiver is selected only in validation-supported small/high-SNR accuracy cases.
+- The controller table exposes SNR, configured Pi-load category, mission priority, and receiver-capacity scenario. It returns E, k, receiver type, m, and tau. Tau uses calibrated tau_acc90 for accuracy priority and tau_cov80 for latency priority.
+- Raspberry Pi 3B+ encoder profiling includes normal and CPU-stress runs. Energy is estimated as an assumed 3.7 W board power multiplied by wall-clock latency; no power meter measured it.
+- Receiver inference is profiled on the Ubuntu/WSL CPU reference, not on a separate deployed ground station. Receiver capacity limits (constrained/roomy) are configured scenarios applied to this reference profile.
+- Adaptive, fixed, simple-threshold, oracle, and matched-bit JPEG comparisons are available as validation-only scripts. The JPEG link uses a hard-threshold approximation, not LDPC; FEC overhead is excluded.
 
-## Remaining work and limits
+## Remaining work
 
-1. The capacity-aware controller now selects a receiver using the configured receiver budget, validation accuracy, receiver runtime profile, and receiver-specific calibrated tau. The previous capacity results used the old 12 MB constrained budget and duplicate decisions, so regenerate those results before treating the expanded 48-row controller evaluation as final.
+The previously committed capacity evaluation was generated before the validation-only receiver handoff. It used the old test-derived accuracy_vs_m.csv for controller decisions. Those files remain for provenance under results/capacity_validation/ and are marked superseded; do not report them as final.
 
-From the Ubuntu project root, after pulling branch `Abishek` and restoring the receiver model archive:
+From the Ubuntu project root, with the receiver model archive restored, run:
 
 ```bash
-source .venv/bin/activate
-python experiments/build_receiver_capacity_table.py
-python experiments/evaluate_adaptive_validation.py \
-  --table results/controller_table_capacity_candidate.csv \
-  --per-class 100 --packet-loss 0 \
-  --output-dir results/capacity_validation
-python experiments/compare_policies_validation.py \
-  --table results/controller_table_capacity_candidate.csv \
-  --per-class 100 --packet-loss 0 \
-  --output-dir results/capacity_validation/policy_comparison
-python experiments/write_experiment_manifest.py
+bash experiments/run_day3_final_validation.sh
 ```
 
-These final reruns use only the fixed CIFAR-10 training-partition validation split. They refresh the capacity-aware adaptive results and matched-bit policy comparisons; the CIFAR-10 test results remain frozen.
+This rebuilds the base and 48-row capacity-aware tables using only validation-labelled evidence; evaluates all capacity/load/priority/SNR combinations at packet-loss probabilities 0%, 5%, 10%, and 20%; runs tau sweeps and reliability summaries; compares the adaptive controller against fixed, simple-threshold, oracle, and matched-bit JPEG policies; generates accuracy and bit-budget plots; and refreshes the experiment manifest. The results are written under results/day3_validation_final/.
 
-2. Regenerate and commit the manifest with the refreshed controller and result files. The local receiver model archive must be restored first so its hashes are included.
-3. A real Pi-to-ground-station network split, physical RF link, and LDPC baseline are outside this simulated Day 3 evaluation. Keep results labeled as simulations and the JPEG path labeled as a hard-threshold approximation, not LDPC.
-4. The full CIFAR-10 test partition had exploratory use before the test-once run. Report those results as an evaluation of a frozen configuration, not as a pristine independent holdout.
+The CIFAR-10 test partition was opened in earlier exploratory runs, and the old receiver sweep itself used test data. It is therefore no longer a clean independent holdout. Do not rerun it or use it to tune. Report any prior test metrics as exploratory results for a frozen configuration, not as pristine confirmation. The validation suite is the defensible final comparison.
+
+A separate Pi-to-ground-station network service, physical RF link, and LDPC baseline remain outside this simulated evaluation. Keep SNR, packet loss, Pi load, and receiver capacity described as controlled scenarios unless directly measured live.

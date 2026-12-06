@@ -113,7 +113,9 @@ def main():
     jpeg_cache = {}
     base_tau_grid = set(np.round(np.arange(0.0, 1.0 + args.tau_step / 2, args.tau_step), 8))
 
-    for (snr_db, load, priority), decision in entries:
+    for condition, decision in entries:
+        snr_db, load, priority = condition[:3]
+        receiver_capacity = condition[3] if len(condition) == 4 else "unspecified"
         predictions = []
         confidences = []
         dropped_flags = []
@@ -165,6 +167,7 @@ def main():
                 "snr_db": snr_db,
                 "load": load,
                 "priority": priority,
+                "receiver_capacity": receiver_capacity,
                 "encoder": decision.encoder,
                 "receiver": decision.receiver,
                 "k": decision.k,
@@ -189,7 +192,7 @@ def main():
         )
         current = next(row for row in condition_rows if row["is_current_tau"])
         printed.append(
-            (snr_db, load, priority, current, best)
+            (snr_db, load, priority, receiver_capacity, current, best)
         )
 
     output = args.output
@@ -204,9 +207,9 @@ def main():
         f"{len(entries)} controller conditions."
     )
     print("SNR/load/priority | current tau: accuracy/bits | best accuracy tau: accuracy/bits")
-    for snr_db, load, priority, current, best in printed:
+    for snr_db, load, priority, receiver_capacity, current, best in printed:
         print(
-            f"{snr_db:>3g}/{load}/{priority} | "
+            f"{snr_db:>3g}/{receiver_capacity}/{load}/{priority} | "
             f"tau={current['tau']:.3f}: "
             f"{current['validation_accuracy_rejects_wrong']:.1%}/"
             f"{current['mean_bits_per_image']:.0f} | "

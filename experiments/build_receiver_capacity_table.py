@@ -1,9 +1,9 @@
-"""Build a validation-selected controller table for configured receiver budgets.
+"""Build validation-only controller tables using Sanjay's fresh handoff.
 
-The Pi encoder and semantic dimension are taken from the frozen validation
-controller table. Receiver variants are selected from validation accuracy and
-the measured Ubuntu/WSL runtime profile. These capacity settings are controlled
-scenarios, not live measurements of a deployed ground station.
+The old accuracy_vs_m.csv was test-split data. This builder requires an
+explicit split=val column in every receiver selection, k, accuracy, and tau
+source before it writes either the base or capacity-aware table.
+Pi load and receiver capacity remain configured scenarios, not live sensing.
 """
 import argparse
 import csv
@@ -27,39 +27,51 @@ CAPACITY_MODES = {
         "max_m": 8,
     },
 }
-RECEIVER_CANDIDATES = ("plain", "plain_wide")
+RECEIVERS = ("plain", "plain_wide")
+SNRS = (-5, 0, 5, 10, 15, 20)
 
 
-def read_rows(path):
+def read_rows(path, name, require_validation=False):
     with Path(path).open(newline="", encoding="utf-8") as file:
-        return list(csv.DictReader(file))
+        reader = csv.DictReader(file)
+        if not reader.fieldnames:
+            raise SystemExit(f"{name} has no header: {path}")
+        rows = list(reader)
+        if require_validation:
+            if "split" not in reader.fieldnames:
+                raise SystemExit(
+                    f"{name} must contain an explicit split column; refusing "
+                    "to use an unlabelled or historical table."
+                )
+            if any(row.get("split") != "val" for row in rows):
+                raise SystemExit(
+                    f"{name} contains non-validation rows; refusing to build "
+                    "a controller from mixed splits."
+                )
+    if not rows:
+        raise SystemExit(f"{name} is empty: {path}")
+    return rows
 
 
-def select_receiver(candidates, priority):
-    if priority == "accuracy":
-        # Prefer highest validation mean; break close ties using measured cost.
-        return min(
-            candidates,
-            key=lambda item: (
-                -item["accuracy"],
-                item["median_ms"],
-                item["p95_ms"],
-                item["rss_mb"],
-                item["receiver"],
-            ),
-        )
-    # Latency priority selects the faster receiver, then the more accurate
-    # option if runtime costs tie.
-    return min(
-        candidates,
-        key=lambda item: (
-            item["median_ms"],
-            item["p95_ms"],
-            item["rss_mb"],
-            -item["accuracy"],
-            item["receiver"],
-        ),
-    )
+def unique_map(rows, key_fn, name):
+    result = {}
+    for row in rows:
+        key = key_fn(row)
+        if key in result:
+            raise SystemExit(f"{name} has duplicate row for {key}")
+        result[key] = row
+    return result
+
+
+def write_rows(path, rows):
+    if not rows:
+        raise SystemExit(f"Refusing to write empty output: {path}")
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=list(rows[0].keys()))
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 def main():
@@ -67,6 +79,7 @@ def main():
     parser.add_argument(
         "--source-table", type=Path,
         default=ROOT / "results/controller_table_tau_tuned_candidate.csv",
+        help="Existing 24-condition table; retain only its encoder/load/priority inputs.",
     )
     parser.add_argument(
         "--receiver-profile", type=Path,
@@ -77,8 +90,24 @@ def main():
         default=ROOT / "results/receiver/accuracy_vs_m.csv",
     )
     parser.add_argument(
+        "--encoder-k-table", type=Path,
+        default=ROOT / "results/receiver/encoder_k_recommendation.csv",
+    )
+    parser.add_argument(
+        "--receiver-choice-table", type=Path,
+        default=ROOT / "results/receiver/receiver_choice_validation.csv",
+    )
+    parser.add_argument(
         "--tau-table", type=Path,
         default=ROOT / "results/receiver/tau_recommendations.csv",
+    )
+    parser.add_argument(
+        "--base-output", type=Path,
+        default=ROOT / "results/controller_table_tau_tuned_candidate.csv",
+    )
+    parser.add_argument(
+        "--calibrated-output", type=Path,
+        default=ROOT / "results/controller_table_calibrated_candidate.csv",
     )
     parser.add_argument(
         "--output", type=Path,
@@ -86,177 +115,238 @@ def main():
     )
     args = parser.parse_args()
 
-    source_rows = read_rows(args.source_table)
-    profile_rows = read_rows(args.receiver_profile)
-    accuracy_rows = read_rows(args.accuracy_table)
-    tau_rows = read_rows(args.tau_table)
-    if not source_rows or not profile_rows or not accuracy_rows or not tau_rows:
-        raise SystemExit("Controller, profile, accuracy, and tau inputs must be non-empty")
+    sources = read_rows(args.source_table, "source controller table")
+    profiles = read_rows(args.receiver_profile, "receiver runtime profile")
+    accuracy_rows = read_rows(args.accuracy_table, "accuracy_vs_m", True)
+    k_rows = read_rows(args.encoder_k_table, "encoder_k_recommendation", True)
+    choice_rows = read_rows(args.receiver_choice_table, "receiver_choice_validation", True)
+    tau_rows = read_rows(args.tau_table, "tau_recommendations", True)
 
-    profiles = {}
-    for row in profile_rows:
-        key = (row["encoder"], row["receiver"], int(row["m"]))
-        if key in profiles:
-            raise SystemExit(f"Receiver profile has duplicate measurements for {key}")
-        profiles[key] = row
+    if len(sources) != 24:
+        raise SystemExit(f"Expected 24 source operating conditions, found {len(sources)}")
+    source_keys = [
+        (float(row["snr_db"]), row["load"], row["priority"])
+        for row in sources
+    ]
+    if len(set(source_keys)) != 24:
+        raise SystemExit("Source table must contain each SNR/load/priority condition once")
+    if set(float(row["snr_db"]) for row in sources) != set(SNRS):
+        raise SystemExit("Source table SNR grid does not match the validated SNR grid")
 
-    accuracies = {}
-    for row in accuracy_rows:
-        if row["receiver"] not in RECEIVER_CANDIDATES or row["m"] != "1":
-            continue
-        try:
-            key = (
-                row["encoder"], row["receiver"], int(row["k"]),
-                float(row["snr_db"]), int(row["m"]),
-            )
-        except ValueError:
-            continue
-        if key in accuracies:
-            raise SystemExit(f"Receiver accuracy table has duplicate measurements for {key}")
-        accuracies[key] = row
-
-    taus = {}
-    for row in tau_rows:
-        if row["receiver"] not in RECEIVER_CANDIDATES or row["m"] != "1":
-            continue
-        key = (
+    k_map = unique_map(
+        [row for row in k_rows if row["receiver"] == "plain"],
+        lambda row: (row["encoder"], float(row["snr_db"])),
+        "plain receiver k recommendations",
+    )
+    choice_map = unique_map(
+        choice_rows,
+        lambda row: (row["encoder"], int(row["k"]), float(row["snr_db"])),
+        "receiver-choice validation table",
+    )
+    accuracy_map = unique_map(
+        [
+            row for row in accuracy_rows
+            if row["receiver"] in RECEIVERS
+            and row["k"] in {"16", "32", "48", "64"}
+            and int(row["m"]) == 1
+        ],
+        lambda row: (
             row["encoder"], row["receiver"], int(row["k"]),
             float(row["snr_db"]), int(row["m"]),
+        ),
+        "m=1 validation accuracy table",
+    )
+    tau_map = unique_map(
+        [
+            row for row in tau_rows
+            if row["receiver"] in RECEIVERS
+            and row["k"] in {"16", "32", "48", "64"}
+            and int(row["m"]) == 1
+        ],
+        lambda row: (
+            row["encoder"], row["receiver"], int(row["k"]),
+            float(row["snr_db"]), int(row["m"]),
+        ),
+        "m=1 validation tau table",
+    )
+    profile_map = unique_map(
+        [
+            row for row in profiles
+            if row["receiver"] in RECEIVERS and int(row["m"]) == 1
+        ],
+        lambda row: (row["encoder"], row["receiver"], int(row["m"])),
+        "m=1 receiver runtime profile",
+    )
+
+    def make_row(source, receiver, capacity=None):
+        encoder = source["encoder"]
+        snr_db = float(source["snr_db"])
+        k = int(k_map[(encoder, snr_db)]["recommended_k"])
+        choice = choice_map[(encoder, k, snr_db)]
+        if int(choice["recommended_m"]) != 1:
+            raise SystemExit(
+                f"Receiver validation no longer recommends m=1 for "
+                f"{encoder}/k={k}/SNR={snr_db}; review the policy."
+            )
+        accuracy_row = accuracy_map.get((encoder, receiver, k, snr_db, 1))
+        tau_row = tau_map.get((encoder, receiver, k, snr_db, 1))
+        profile = profile_map.get((encoder, receiver, 1))
+        if accuracy_row is None or tau_row is None or profile is None:
+            raise SystemExit(
+                f"Missing validation accuracy, tau, or measured profile for "
+                f"{encoder}/{receiver}/k={k}/SNR={snr_db}"
+            )
+        tau_column = "tau_acc90" if source["priority"] == "accuracy" else "tau_cov80"
+        tau = float(tau_row[tau_column])
+        if not 0.0 <= tau <= 1.0:
+            raise SystemExit(f"Invalid {tau_column} for {encoder}/{receiver}/k={k}")
+        budget = CAPACITY_MODES.get(capacity) if capacity else None
+        return {
+            "snr_db": snr_db,
+            "load": source["load"],
+            "priority": source["priority"],
+            "receiver_capacity": capacity or "",
+            "encoder": encoder,
+            "k": k,
+            "receiver": receiver,
+            "m": 1,
+            "tau": round(tau, 6),
+            "validation_receiver_accuracy": round(float(accuracy_row["mean"]), 6),
+            "validation_seed_count": int(float(accuracy_row["n"])),
+            "bits_per_image": 8 * k,
+            "tau_selection_rule": tau_column,
+            "encoder_k_rule": k_map[(encoder, snr_db)]["rule"],
+            "receiver_selection_rule": (
+                f"validation choice recommends {choice['recommended_receiver']} "
+                f"(m=1); configured capacity must also fit"
+                if source["priority"] == "accuracy"
+                else "latency priority uses the deterministic plain receiver"
+            ),
+            "m_selection_rule": (
+                "m=1: deterministic plain receiver; validation found no consistent "
+                "cVAE gain from additional samples"
+            ),
+            "capacity_max_p95_latency_ms": (
+                budget["max_p95_latency_ms"] if budget else ""
+            ),
+            "capacity_max_incremental_peak_rss_mb": (
+                budget["max_incremental_peak_rss_mb"] if budget else ""
+            ),
+            "capacity_max_m": budget["max_m"] if budget else "",
+            "profile_median_latency_ms": round(float(profile["median_latency_ms"]), 6),
+            "profile_p95_latency_ms": round(float(profile["p95_latency_ms"]), 6),
+            "profile_incremental_peak_rss_mb": round(
+                float(profile["incremental_peak_rss_after_load_mb"]), 3
+            ),
+            "profile_host": profile["host"],
+            "profile_platform": profile["platform"],
+            "capacity_basis": (
+                "configured budget over Ubuntu/WSL CPU reference profile; "
+                "not live ground-station sensing"
+            ),
+            "validation_data_split": "val",
+        }
+
+    base_rows = []
+    capacity_rows = []
+    base_decisions = {}
+    capacity_decisions = {}
+    for source in sources:
+        encoder = source["encoder"]
+        if encoder not in {"small", "full"}:
+            raise SystemExit(f"Invalid source encoder {encoder!r}")
+        snr_db = float(source["snr_db"])
+        k = int(k_map[(encoder, snr_db)]["recommended_k"])
+        choice = choice_map[(encoder, k, snr_db)]
+        if int(choice["recommended_m"]) != 1:
+            raise SystemExit("m is not 1 in the validated receiver-choice table")
+        preferred = (
+            choice["recommended_receiver"]
+            if source["priority"] == "accuracy"
+            else "plain"
         )
-        if key in taus:
-            raise SystemExit(f"Tau table has duplicate recommendations for {key}")
-        taus[key] = row
-
-    if len(source_rows) != 24:
-        raise SystemExit(
-            f"Expected 24 SNR/load/priority entries, found {len(source_rows)}"
+        if preferred not in RECEIVERS:
+            raise SystemExit(f"Unsupported recommended receiver: {preferred}")
+        base = make_row(source, preferred)
+        base_rows.append({
+            "snr_db": base["snr_db"],
+            "load": base["load"],
+            "priority": base["priority"],
+            "encoder": base["encoder"],
+            "k": base["k"],
+            "receiver": base["receiver"],
+            "m": base["m"],
+            "tau": base["tau"],
+            "validation_accuracy": base["validation_receiver_accuracy"],
+            "bits_per_image": base["bits_per_image"],
+            "tau_selection_rule": base["tau_selection_rule"],
+        })
+        base_key = (snr_db, source["load"], source["priority"])
+        base_decisions[base_key] = Decision(
+            base["encoder"], base["k"], base["m"], base["tau"], base["receiver"]
         )
 
-    output_rows = []
-    table = {}
-    decisions_by_mode = {}
-    for capacity, budget in CAPACITY_MODES.items():
-        decisions = {}
-        for source in source_rows:
-            encoder = source["encoder"]
-            k = int(source["k"])
-            snr_db = float(source["snr_db"])
-            priority = source["priority"]
-            source_m = int(source["m"])
-            if source_m != 1:
-                raise SystemExit(
-                    f"Expected the validated m=1 base table; found m={source_m}"
-                )
-
+        for capacity, limits in CAPACITY_MODES.items():
             feasible = []
-            for receiver in RECEIVER_CANDIDATES:
-                profile = profiles.get((encoder, receiver, 1))
-                accuracy_row = accuracies.get((encoder, receiver, k, snr_db, 1))
-                tau_row = taus.get((encoder, receiver, k, snr_db, 1))
-                if profile is None or accuracy_row is None or tau_row is None:
+            for receiver in RECEIVERS:
+                profile = profile_map.get((encoder, receiver, 1))
+                if profile is None:
                     continue
-                p95_ms = float(profile["p95_latency_ms"])
-                rss_mb = float(profile["incremental_peak_rss_after_load_mb"])
-                if p95_ms > budget["max_p95_latency_ms"]:
-                    continue
-                if rss_mb > budget["max_incremental_peak_rss_mb"]:
-                    continue
-                tau_column = "tau_acc90" if priority == "accuracy" else "tau_cov80"
-                tau = float(tau_row[tau_column])
-                accuracy = float(accuracy_row["mean"])
-                if not 0.0 <= tau <= 1.0:
-                    raise SystemExit(f"Invalid calibrated {tau_column} for {encoder}/{receiver}")
-                feasible.append({
-                    "receiver": receiver,
-                    "accuracy": accuracy,
-                    "accuracy_n": int(float(accuracy_row["n"])),
-                    "median_ms": float(profile["median_latency_ms"]),
-                    "p95_ms": p95_ms,
-                    "rss_mb": rss_mb,
-                    "profile": profile,
-                    "tau": tau,
-                    "tau_rule": tau_column,
-                })
-            if not feasible:
+                p95 = float(profile["p95_latency_ms"])
+                rss = float(profile["incremental_peak_rss_after_load_mb"])
+                if (
+                    p95 <= limits["max_p95_latency_ms"]
+                    and rss <= limits["max_incremental_peak_rss_mb"]
+                ):
+                    feasible.append(receiver)
+            if preferred in feasible:
+                selected = preferred
+            elif "plain" in feasible:
+                selected = "plain"
+            elif feasible:
+                selected = min(
+                    feasible,
+                    key=lambda name: float(
+                        profile_map[(encoder, name, 1)]["median_latency_ms"]
+                    ),
+                )
+            else:
                 raise SystemExit(
                     f"No receiver fits {capacity} for {encoder}/k={k}/SNR={snr_db}"
                 )
-
-            chosen = select_receiver(feasible, priority)
-            decision = Decision(
-                encoder=encoder,
-                k=k,
-                m=1,
-                tau=chosen["tau"],
-                receiver=chosen["receiver"],
+            row = make_row(source, selected, capacity)
+            if (
+                row["profile_p95_latency_ms"] > limits["max_p95_latency_ms"]
+                or row["profile_incremental_peak_rss_mb"]
+                > limits["max_incremental_peak_rss_mb"]
+                or row["m"] > limits["max_m"]
+            ):
+                raise SystemExit(f"Capacity constraint violated for {capacity}/{base_key}")
+            capacity_rows.append(row)
+            capacity_decisions[(*base_key, capacity)] = Decision(
+                row["encoder"], row["k"], row["m"], row["tau"], row["receiver"]
             )
-            validate_decision(decision)
-            base_key = (snr_db, source["load"], priority)
-            key = (*base_key, capacity)
-            if key in table:
-                raise SystemExit(f"Duplicate controller condition: {key}")
-            table[key] = decision
-            decisions[base_key] = (decision.receiver, decision.m, decision.tau)
 
-            output_rows.append({
-                "snr_db": source["snr_db"],
-                "load": source["load"],
-                "priority": priority,
-                "receiver_capacity": capacity,
-                "encoder": encoder,
-                "k": k,
-                "receiver": decision.receiver,
-                "m": decision.m,
-                "tau": round(decision.tau, 6),
-                "validation_receiver_accuracy": round(chosen["accuracy"], 6),
-                "validation_accuracy_sample_count": chosen["accuracy_n"],
-                "bits_per_image": 8 * k,
-                "tau_selection_rule": chosen["tau_rule"],
-                "receiver_selection_rule": (
-                    "highest validation mean; measured runtime breaks ties"
-                    if priority == "accuracy"
-                    else "lowest measured median latency; validation accuracy breaks ties"
-                ),
-                "m_selection_rule": (
-                    "m=1: plain receivers are deterministic; receiver ablation found "
-                    "no clear cVAE gain"
-                ),
-                "capacity_max_p95_latency_ms": budget["max_p95_latency_ms"],
-                "capacity_max_incremental_peak_rss_mb": (
-                    budget["max_incremental_peak_rss_mb"]
-                ),
-                "capacity_max_m": budget["max_m"],
-                "profile_median_latency_ms": round(chosen["median_ms"], 6),
-                "profile_p95_latency_ms": round(chosen["p95_ms"], 6),
-                "profile_incremental_peak_rss_mb": round(chosen["rss_mb"], 3),
-                "profile_host": chosen["profile"]["host"],
-                "profile_platform": chosen["profile"]["platform"],
-                "capacity_basis": "configured budget over Ubuntu/WSL reference profile",
-            })
-        decisions_by_mode[capacity] = decisions
+    if len(base_rows) != 24 or len(capacity_rows) != 48:
+        raise SystemExit("Expected a 24-row base and 48-row capacity table")
+    base_controller = LookupController(base_decisions)
+    capacity_controller = LookupController(capacity_decisions)
+    for key, decision in base_decisions.items():
+        if base_controller.select(*key) != decision:
+            raise SystemExit(f"Base controller lookup failed for {key}")
+    for key, decision in capacity_decisions.items():
+        if capacity_controller.select(*key[:3], receiver_capacity=key[3]) != decision:
+            raise SystemExit(f"Capacity controller lookup failed for {key}")
 
-    keys = decisions_by_mode["constrained"].keys()
-    changed = sum(
-        decisions_by_mode["constrained"][key]
-        != decisions_by_mode["roomy"][key]
-        for key in keys
-    )
-    controller = LookupController(table)
-    for key, expected in table.items():
-        if controller.select(*key[:3], receiver_capacity=key[3]) != expected:
-            raise SystemExit(f"Capacity lookup failed for {key}")
-
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with args.output.open("w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, fieldnames=output_rows[0].keys())
-        writer.writeheader()
-        writer.writerows(output_rows)
-
-    print(f"Wrote {len(output_rows)} validation-selected rows across two capacity scenarios.")
-    print(f"Receiver decisions changed between constrained and roomy: {changed}/24 conditions.")
-    print("Pi encoder E and semantic budget k remain the validated base-table choices.")
-    print("The receiver is selected per capacity; m remains 1 because extra inference showed no clear gain.")
-    print("Capacity modes are configured scenarios based on Ubuntu/WSL reference measurements, not live station sensing.")
+    write_rows(args.base_output, base_rows)
+    write_rows(args.calibrated_output, base_rows)
+    write_rows(args.output, capacity_rows)
+    print("Rebuilt tables from split=val receiver evidence only.")
+    print(f"Base table: {len(base_rows)} rows; capacity table: {len(capacity_rows)} rows.")
+    print("m=1 throughout; cVAE is excluded; SNR/loads/capacity remain configured scenarios.")
+    print(f"Base: {args.base_output}")
+    print(f"Calibrated: {args.calibrated_output}")
+    print(f"Capacity: {args.output}")
 
 
 if __name__ == "__main__":
