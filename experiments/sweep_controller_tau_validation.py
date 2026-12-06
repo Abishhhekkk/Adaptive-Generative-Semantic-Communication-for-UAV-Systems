@@ -206,7 +206,7 @@ def main():
         f"Validation only: {len(images)} balanced images; "
         f"{len(entries)} controller conditions."
     )
-    print("SNR/load/priority | current tau: accuracy/bits | best accuracy tau: accuracy/bits")
+    print("SNR/capacity/load/priority | current tau: accuracy/bits | best accuracy tau: accuracy/bits")
     for snr_db, load, priority, receiver_capacity, current, best in printed:
         print(
             f"{snr_db:>3g}/{receiver_capacity}/{load}/{priority} | "
