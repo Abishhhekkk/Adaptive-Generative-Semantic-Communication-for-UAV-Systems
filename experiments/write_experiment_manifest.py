@@ -60,6 +60,20 @@ def table_summary(paths):
         summaries.append({
             **file_record(path),
             "rows": len(rows),
+            "columns": list(rows[0].keys()) if rows else [],
+            "lookup_axes": [
+                key for key in ("snr_db", "load", "priority", "receiver_capacity")
+                if any(row.get(key) not in (None, "") for row in rows)
+            ],
+            "receiver_capacity_values": sorted({
+                row["receiver_capacity"] for row in rows
+                if row.get("receiver_capacity")
+            }),
+            "validation_split_values": sorted({
+                row.get("validation_data_split") or row.get("split")
+                for row in rows
+                if row.get("validation_data_split") or row.get("split")
+            }),
             "m_values": sorted({int(row["m"]) for row in rows if row.get("m")}),
             "receiver_values": sorted({row["receiver"] for row in rows if row.get("receiver")}),
         })
@@ -90,6 +104,7 @@ def main():
         ROOT / "results/controller_table_tau_tuned_candidate.csv",
         ROOT / "results/controller_table_calibrated_candidate.csv",
         ROOT / "results/controller_table_candidate.csv",
+        ROOT / "results/controller_table_capacity_candidate.csv",
     ]
     status = git_value("status", "--short", "--untracked-files=all")
     branch = git_value("branch", "--show-current")
@@ -104,6 +119,10 @@ def main():
             "working_tree_status": status,
         },
         "config": file_record(config_path) if config_path.is_file() else None,
+        "receiver_model_versions": (
+            file_record(ROOT / "results/receiver/model_versions.json")
+            if (ROOT / "results/receiver/model_versions.json").is_file() else None
+        ),
         "data_protocol": {
             "dataset": "CIFAR-10",
             "training_validation_partition": "official training partition only",
@@ -128,13 +147,30 @@ def main():
             "jpeg_baseline": "quality-75 JPEG with hard packet erasure below 0 dB; not LDPC; FEC overhead excluded",
         },
         "controller": {
-            "current_lookup_inputs": ["SNR scenario", "configured Pi-load category (normal/high)", "mission priority (accuracy/latency)"],
-            "current_outputs": ["encoder E", "semantic dimension k", "receiver type", "receiver compute budget m", "confidence threshold tau"],
-            "current_table_axes": "24 rows: 6 SNR values x 2 Pi-load categories x 2 priorities",
-            "receiver_capacity_input": "not in the current lookup key; no measured ground-station capacity constraint",
-            "packet_loss_input": "packet loss is a channel scenario, not a current lookup-table axis",
+            "base_runtime_lookup_inputs": [
+                "SNR scenario",
+                "configured Pi-load category (normal/high)",
+                "mission priority (accuracy/latency)",
+            ],
+            "capacity_aware_validation_candidate_inputs": [
+                "SNR scenario",
+                "configured Pi-load category (normal/high)",
+                "mission priority (accuracy/latency)",
+                "configured receiver-capacity scenario (constrained/roomy)",
+            ],
+            "outputs": [
+                "encoder E",
+                "semantic dimension k",
+                "receiver type",
+                "receiver compute budget m",
+                "confidence threshold tau",
+            ],
+            "base_table_axes": "24 rows: 6 SNR values x 2 Pi-load categories x 2 priorities",
+            "capacity_candidate_axes": "48 rows: base table axes x 2 configured receiver-capacity scenarios",
+            "receiver_capacity_scope": "The capacity-aware table is a validation candidate using configured latency/RSS budgets over an Ubuntu/WSL CPU reference profile; it is not live ground-station sensing.",
+            "packet_loss_input": "packet loss is a controlled channel scenario, not a lookup-table axis",
             "live_sensing": False,
-            "deployment_boundary": "The encoder and receiver can be run in the same process for simulation/profiling; no networked Pi-to-ground-station inference split or RF link is implemented.",
+            "deployment_boundary": "The Pi demo selects only by SNR/load/priority and currently executes encoder plus receiver locally. The capacity-aware table is evaluated offline; no separate ground-station service or physical RF link is implemented.",
         },
         "artifacts": records_for_globs([
             "checkpoints/*.pt",
@@ -152,6 +188,10 @@ def main():
             "results/pi_adaptive_stress_summary.md",
             "checkpoints/pi_export/pi_profile.csv",
             "checkpoints/pi_export/pi_adaptive_profile.csv",
+        ]),
+        "day3_validation_outputs": records_for_globs([
+            "results/day3_validation_final/**/*.csv",
+            "results/day3_validation_final/**/*.svg",
         ]),
         "final_test_record": {
             "manifest_opened_test_images": False,
