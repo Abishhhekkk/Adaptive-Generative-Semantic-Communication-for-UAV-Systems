@@ -1,10 +1,10 @@
 {
   "manifest_version": 1,
-  "created_utc": "2026-12-05T05:54:16.248456+00:00",
+  "created_utc": "2026-12-06T16:48:47.973572+00:00",
   "code": {
     "branch": "Abishek",
-    "commit": "9f8c2401db126005515c25154c65617c5b68f164",
-    "working_tree_status": "M results/capacity_validation/adaptive_validation_per_image.csv\n M results/capacity_validation/adaptive_validation_summary.csv\n M results/controller_table_capacity_candidate.csv\n?? results/capacity_validation/policy_comparison/policy_comparison_validation_per_image.csv\n?? results/capacity_validation/policy_comparison/policy_comparison_validation_summary.csv"
+    "commit": "b89344792f91d166ea7ab4ec85613674f85a27bc",
+    "working_tree_status": "M results/controller_table_calibrated_candidate.csv\n M results/controller_table_capacity_candidate.csv\n M results/controller_table_tau_tuned_candidate.csv\n?? results/day3_validation_final/packet_loss/0p00/adaptive_validation_per_image.csv\n?? results/day3_validation_final/packet_loss/0p00/adaptive_validation_summary.csv\n?? results/day3_validation_final/packet_loss/0p00/controller_tau_sweep_validation.csv\n?? results/day3_validation_final/packet_loss/0p00/policy_comparison/policy_comparison_validation_per_image.csv\n?? results/day3_validation_final/packet_loss/0p00/policy_comparison/policy_comparison_validation_summary.csv\n?? results/day3_validation_final/packet_loss/0p00/reliability_summary_validation.csv\n?? results/day3_validation_final/packet_loss/0p00/risk_coverage_validation.csv\n?? results/day3_validation_final/packet_loss/0p05/adaptive_validation_per_image.csv\n?? results/day3_validation_final/packet_loss/0p05/adaptive_validation_summary.csv\n?? results/day3_validation_final/packet_loss/0p05/controller_tau_sweep_validation.csv\n?? results/day3_validation_final/packet_loss/0p05/policy_comparison/policy_comparison_validation_per_image.csv\n?? results/day3_validation_final/packet_loss/0p05/policy_comparison/policy_comparison_validation_summary.csv\n?? results/day3_validation_final/packet_loss/0p05/reliability_summary_validation.csv\n?? results/day3_validation_final/packet_loss/0p05/risk_coverage_validation.csv\n?? results/day3_validation_final/packet_loss/0p10/adaptive_validation_per_image.csv\n?? results/day3_validation_final/packet_loss/0p10/adaptive_validation_summary.csv\n?? results/day3_validation_final/packet_loss/0p10/controller_tau_sweep_validation.csv\n?? results/day3_validation_final/packet_loss/0p10/policy_comparison/policy_comparison_validation_per_image.csv\n?? results/day3_validation_final/packet_loss/0p10/policy_comparison/policy_comparison_validation_summary.csv\n?? results/day3_validation_final/packet_loss/0p10/reliability_summary_validation.csv\n?? results/day3_validation_final/packet_loss/0p10/risk_coverage_validation.csv\n?? results/day3_validation_final/packet_loss/0p20/adaptive_validation_per_image.csv\n?? results/day3_validation_final/packet_loss/0p20/adaptive_validation_summary.csv\n?? results/day3_validation_final/packet_loss/0p20/controller_tau_sweep_validation.csv\n?? results/day3_validation_final/packet_loss/0p20/policy_comparison/policy_comparison_validation_per_image.csv\n?? results/day3_validation_final/packet_loss/0p20/policy_comparison/policy_comparison_validation_summary.csv\n?? results/day3_validation_final/packet_loss/0p20/reliability_summary_validation.csv\n?? results/day3_validation_final/packet_loss/0p20/risk_coverage_validation.csv\n?? results/day3_validation_final/plots/day3_accuracy_vs_snr.svg\n?? results/day3_validation_final/plots/day3_bits_vs_snr.svg"
   },
   "config": {
     "path": "configs/config.yaml",
@@ -295,8 +295,8 @@
   "controller_tables": [
     {
       "path": "results/controller_table_tau_tuned_candidate.csv",
-      "bytes": 2881,
-      "sha256": "ead80e66771c7b0ff32503b7a47f0204b5a6bd87e5aaacc65e22c78347200171",
+      "bytes": 1737,
+      "sha256": "cfe3ca13fc863e0acfa93f1d73026237ccf44bfe1e2a0d59d6f2973399f2d5d4",
       "rows": 24,
       "m_values": [
         1
@@ -308,8 +308,8 @@
     },
     {
       "path": "results/controller_table_calibrated_candidate.csv",
-      "bytes": 1374,
-      "sha256": "234245b9c8b5097a2ab03887574a8f79ca5525ae03b08b6ad74a5cfe372ccd30",
+      "bytes": 1737,
+      "sha256": "cfe3ca13fc863e0acfa93f1d73026237ccf44bfe1e2a0d59d6f2973399f2d5d4",
       "rows": 24,
       "m_values": [
         1
@@ -376,13 +376,13 @@
     },
     {
       "path": "results/receiver/ablation_summary.csv",
-      "bytes": 6911,
-      "sha256": "9ed801f785dc3e5122ec1dde7e8b161cca478df5c9eb76116becda54ed7ff0c3"
+      "bytes": 8937,
+      "sha256": "6352595123533658a34f68de27502178451f3f272d79d4af92d1bf7add99eeb8"
     },
     {
       "path": "results/receiver/calibration_summary.csv",
-      "bytes": 47736,
-      "sha256": "ddab0ef94e985ea9d2e0444e73e4e94a8ee89c0624c37874939b081d1a6ff44a"
+      "bytes": 23787,
+      "sha256": "d34ddf9fcc47841ba1afeae8d89b4af8ecccdb6206d7017e04fd0b6bece5becc"
     },
     {
       "path": "results/reliability_summary_validation.csv",
