@@ -1,0 +1,18 @@
+# Core scientific computing
+numpy>=1.24,<3
+Pillow>=10
+
+# Deep learning and computer vision
+torch>=2.0
+torchvision>=0.15
+
+# Model export and inference
+onnx>=1.14
+onnxruntime>=1.16
+
+# Configuration and visualization
+PyYAML>=6.0
+matplotlib>=3.7
+
+# Testing
+pytest>=7.0
