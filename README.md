@@ -731,6 +731,14 @@ pip install -r dashboard/requirements.txt
 Run tests
 pytest -q
 
+
+
+```
+
+
+
+
+
 **Important:** This is a practical dependency specification, not a fully tested, version-locked environment. For reproducibility, test it in a fresh virtual environment before claiming clean-install support.
 
 ---
