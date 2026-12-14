@@ -16,3 +16,7 @@ matplotlib>=3.7
 
 # Testing
 pytest>=7.0
+
+# Default research and development environment
+-r requirements/experiments.txt
+
