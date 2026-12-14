@@ -1,0 +1,15 @@
+# Scientific analysis and result processing
+numpy>=1.24,<3
+pandas>=2.0
+matplotlib>=3.7
+Pillow>=10
+PyYAML>=6.0
+
+# Deep learning, model export, and CPU inference
+torch>=2.0
+torchvision>=0.15
+onnx>=1.14
+onnxruntime>=1.16
+
+# Test suite
+pytest>=7.0
