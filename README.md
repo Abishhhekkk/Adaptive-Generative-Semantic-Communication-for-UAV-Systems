@@ -724,6 +724,15 @@ source .venv/bin/activate
 pip install --upgrade pip
 pip install -r requirements.txt
 
+Raspberry Pi deployment
+pip install -r pi_deployment/requirements-pi.txt
+Dashboard
+pip install -r dashboard/requirements.txt
+Run tests
+pytest -q
+
+**Important:** This is a practical dependency specification, not a fully tested, version-locked environment. For reproducibility, test it in a fresh virtual environment before claiming clean-install support.
+
 ---
 
 **University of Massachusetts Amherst**  
