@@ -706,34 +706,59 @@ docs/Adaptive_Semantic_Communication_Report_IEEE.pdf
 The report contains the complete mathematical formulation, implementation details, experimental methodology, result tables, analysis, references, reproduction instructions, and project contributions.
 
 
-## 20. Installation
+## 12. Installation and Dependencies
 
-### Research and development environment
+The project uses Python, PyTorch, TorchVision, ONNX, and ONNX Runtime for model training, export, and inference.
 
-Create a virtual environment and install the project dependencies:
+### Research and Development Environment
+
+Create and activate a virtual environment:
 
 ```bash
-python -m venv .venv
-
-# Linux / macOS
+python3 -m venv .venv
 source .venv/bin/activate
-
-# Windows
-.venv\Scripts\activate
-
-pip install --upgrade pip
-pip install -r requirements.txt
-
-Raspberry Pi deployment
-pip install -r pi_deployment/requirements-pi.txt
-Dashboard
-pip install -r dashboard/requirements.txt
-Run tests
-pytest -q
-
-
-
 ```
+
+Install the complete research and experiment dependencies:
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### Training-Only Environment
+
+For a minimal environment dedicated to encoder training:
+
+```bash
+pip install -r requirements-training.txt
+```
+
+### Raspberry Pi Deployment
+
+Install the lightweight inference dependencies on the Raspberry Pi:
+
+```bash
+pip install -r pi_deployment/requirements-pi.txt
+```
+
+### Dashboard
+
+Install the dashboard dependencies:
+
+```bash
+pip install -r dashboard/requirements.txt
+```
+
+### Run Tests
+
+From the repository root:
+
+```bash
+pytest -q
+```
+
+**Dependency note:** The full research environment includes the dependencies used for experiment execution, result processing, model export, inference, and testing. The Raspberry Pi and dashboard environments are maintained separately to avoid unnecessary installations.
 
 
 
