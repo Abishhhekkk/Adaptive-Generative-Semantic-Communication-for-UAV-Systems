@@ -1,0 +1,17 @@
+{
+  "status": "completed",
+  "started_utc": "2026-12-05T03:56:41.235299+00:00",
+  "dataset": "CIFAR-10 official test partition",
+  "test_images": 10000,
+  "controller_table": "/home/abishabishek/projects/adaptive-semantic-communication/results/controller_table_tau_tuned_candidate.csv",
+  "controller_table_sha256": "ead80e66771c7b0ff32503b7a47f0204b5a6bd87e5aaacc65e22c78347200171",
+  "controller_conditions": 24,
+  "packet_loss_probability": 0.0,
+  "jpeg_quality": 75,
+  "channel_note": "JPEG hard-threshold approximation below 0 dB; not LDPC",
+  "purpose": "final evaluation only; no tuning or model selection",
+  "completed_utc": "2026-12-05T03:59:09.673718+00:00",
+  "jpeg_threshold_postprocessed": true,
+  "jpeg_threshold_postprocessed_utc": "2026-12-05T04:02:40.679313+00:00",
+  "postprocessing_note": "Negative-SNR JPEG packets were marked erased per the documented hard-threshold channel. Derived CSVs were corrected without rereading test images or rerunning inference."
+}

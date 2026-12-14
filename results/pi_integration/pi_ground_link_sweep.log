@@ -1,0 +1,360 @@
+Controller row: {'snr_db': -5.0, 'load': 'normal', 'priority': 'accuracy', 'receiver_capacity': 'constrained', 'encoder': 'full', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.754395}
+Pi encoder time: 122.75 ms
+Semantic response: {'accepted': True, 'prediction': 'cat', 'raw_prediction': 'cat', 'confidence': 0.8201914429664612, 'packet_dropped': False, 'fallback_required': False, 'encoder': 'full', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.754395, 'snr_db': -5.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+Final prediction: cat
+Nominal payload bits: 128
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': -5.0, 'load': 'normal', 'priority': 'accuracy', 'receiver_capacity': 'roomy', 'encoder': 'full', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.754395}
+Pi encoder time: 16.07 ms
+Semantic response: {'accepted': True, 'prediction': 'cat', 'raw_prediction': 'cat', 'confidence': 0.8201914429664612, 'packet_dropped': False, 'fallback_required': False, 'encoder': 'full', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.754395, 'snr_db': -5.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+Final prediction: cat
+Nominal payload bits: 128
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': -5.0, 'load': 'normal', 'priority': 'latency', 'receiver_capacity': 'constrained', 'encoder': 'small', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.347067}
+Pi encoder time: 5.54 ms
+Semantic response: {'accepted': False, 'prediction': 'REJECT', 'raw_prediction': 'frog', 'confidence': 0.30427566170692444, 'packet_dropped': False, 'fallback_required': True, 'encoder': 'small', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.347067, 'snr_db': -5.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+JPEG fallback response: {'prediction': 'REJECT', 'packet_dropped': True, 'fallback_status': 'threshold_erasure', 'jpeg_bytes': 971, 'jpeg_bits': 7768, 'snr_db': -5.0, 'channel_note': 'JPEG threshold approximation; not LDPC.'}
+Final prediction: REJECT
+Nominal payload bits: 7896
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': -5.0, 'load': 'normal', 'priority': 'latency', 'receiver_capacity': 'roomy', 'encoder': 'small', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.347067}
+Pi encoder time: 3.70 ms
+Semantic response: {'accepted': False, 'prediction': 'REJECT', 'raw_prediction': 'frog', 'confidence': 0.30427566170692444, 'packet_dropped': False, 'fallback_required': True, 'encoder': 'small', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.347067, 'snr_db': -5.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+JPEG fallback response: {'prediction': 'REJECT', 'packet_dropped': True, 'fallback_status': 'threshold_erasure', 'jpeg_bytes': 971, 'jpeg_bits': 7768, 'snr_db': -5.0, 'channel_note': 'JPEG threshold approximation; not LDPC.'}
+Final prediction: REJECT
+Nominal payload bits: 7896
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': -5.0, 'load': 'high', 'priority': 'accuracy', 'receiver_capacity': 'constrained', 'encoder': 'small', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.86356}
+Pi encoder time: 3.67 ms
+Semantic response: {'accepted': False, 'prediction': 'REJECT', 'raw_prediction': 'frog', 'confidence': 0.30427566170692444, 'packet_dropped': False, 'fallback_required': True, 'encoder': 'small', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.86356, 'snr_db': -5.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+JPEG fallback response: {'prediction': 'REJECT', 'packet_dropped': True, 'fallback_status': 'threshold_erasure', 'jpeg_bytes': 971, 'jpeg_bits': 7768, 'snr_db': -5.0, 'channel_note': 'JPEG threshold approximation; not LDPC.'}
+Final prediction: REJECT
+Nominal payload bits: 7896
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': -5.0, 'load': 'high', 'priority': 'accuracy', 'receiver_capacity': 'roomy', 'encoder': 'small', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.86356}
+Pi encoder time: 3.68 ms
+Semantic response: {'accepted': False, 'prediction': 'REJECT', 'raw_prediction': 'frog', 'confidence': 0.30427566170692444, 'packet_dropped': False, 'fallback_required': True, 'encoder': 'small', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.86356, 'snr_db': -5.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+JPEG fallback response: {'prediction': 'REJECT', 'packet_dropped': True, 'fallback_status': 'threshold_erasure', 'jpeg_bytes': 971, 'jpeg_bits': 7768, 'snr_db': -5.0, 'channel_note': 'JPEG threshold approximation; not LDPC.'}
+Final prediction: REJECT
+Nominal payload bits: 7896
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': -5.0, 'load': 'high', 'priority': 'latency', 'receiver_capacity': 'constrained', 'encoder': 'small', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.347067}
+Pi encoder time: 3.62 ms
+Semantic response: {'accepted': False, 'prediction': 'REJECT', 'raw_prediction': 'frog', 'confidence': 0.30427566170692444, 'packet_dropped': False, 'fallback_required': True, 'encoder': 'small', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.347067, 'snr_db': -5.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+JPEG fallback response: {'prediction': 'REJECT', 'packet_dropped': True, 'fallback_status': 'threshold_erasure', 'jpeg_bytes': 971, 'jpeg_bits': 7768, 'snr_db': -5.0, 'channel_note': 'JPEG threshold approximation; not LDPC.'}
+Final prediction: REJECT
+Nominal payload bits: 7896
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': -5.0, 'load': 'high', 'priority': 'latency', 'receiver_capacity': 'roomy', 'encoder': 'small', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.347067}
+Pi encoder time: 3.66 ms
+Semantic response: {'accepted': False, 'prediction': 'REJECT', 'raw_prediction': 'frog', 'confidence': 0.30427566170692444, 'packet_dropped': False, 'fallback_required': True, 'encoder': 'small', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.347067, 'snr_db': -5.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+JPEG fallback response: {'prediction': 'REJECT', 'packet_dropped': True, 'fallback_status': 'threshold_erasure', 'jpeg_bytes': 971, 'jpeg_bits': 7768, 'snr_db': -5.0, 'channel_note': 'JPEG threshold approximation; not LDPC.'}
+Final prediction: REJECT
+Nominal payload bits: 7896
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 0.0, 'load': 'normal', 'priority': 'accuracy', 'receiver_capacity': 'constrained', 'encoder': 'full', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.643559}
+Pi encoder time: 15.85 ms
+Semantic response: {'accepted': True, 'prediction': 'cat', 'raw_prediction': 'cat', 'confidence': 0.8729211091995239, 'packet_dropped': False, 'fallback_required': False, 'encoder': 'full', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.643559, 'snr_db': 0.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+Final prediction: cat
+Nominal payload bits: 128
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 0.0, 'load': 'normal', 'priority': 'accuracy', 'receiver_capacity': 'roomy', 'encoder': 'full', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.643559}
+Pi encoder time: 16.21 ms
+Semantic response: {'accepted': True, 'prediction': 'cat', 'raw_prediction': 'cat', 'confidence': 0.8729211091995239, 'packet_dropped': False, 'fallback_required': False, 'encoder': 'full', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.643559, 'snr_db': 0.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+Final prediction: cat
+Nominal payload bits: 128
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 0.0, 'load': 'normal', 'priority': 'latency', 'receiver_capacity': 'constrained', 'encoder': 'small', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.405965}
+Pi encoder time: 3.77 ms
+Semantic response: {'accepted': False, 'prediction': 'REJECT', 'raw_prediction': 'cat', 'confidence': 0.3467290699481964, 'packet_dropped': False, 'fallback_required': True, 'encoder': 'small', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.405965, 'snr_db': 0.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+JPEG fallback response: {'prediction': 'frog', 'confidence': 0.6654641628265381, 'packet_dropped': False, 'fallback_status': 'jpeg_threshold_approximation', 'jpeg_bytes': 971, 'jpeg_bits': 7768, 'snr_db': 0.0, 'channel_note': 'JPEG threshold approximation; not LDPC.'}
+Final prediction: frog
+Nominal payload bits: 7896
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 0.0, 'load': 'normal', 'priority': 'latency', 'receiver_capacity': 'roomy', 'encoder': 'small', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.405965}
+Pi encoder time: 3.69 ms
+Semantic response: {'accepted': False, 'prediction': 'REJECT', 'raw_prediction': 'cat', 'confidence': 0.3467290699481964, 'packet_dropped': False, 'fallback_required': True, 'encoder': 'small', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.405965, 'snr_db': 0.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+JPEG fallback response: {'prediction': 'frog', 'confidence': 0.6654641628265381, 'packet_dropped': False, 'fallback_status': 'jpeg_threshold_approximation', 'jpeg_bytes': 971, 'jpeg_bits': 7768, 'snr_db': 0.0, 'channel_note': 'JPEG threshold approximation; not LDPC.'}
+Final prediction: frog
+Nominal payload bits: 7896
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 0.0, 'load': 'high', 'priority': 'accuracy', 'receiver_capacity': 'constrained', 'encoder': 'small', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.815624}
+Pi encoder time: 3.69 ms
+Semantic response: {'accepted': False, 'prediction': 'REJECT', 'raw_prediction': 'cat', 'confidence': 0.3467290699481964, 'packet_dropped': False, 'fallback_required': True, 'encoder': 'small', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.815624, 'snr_db': 0.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+JPEG fallback response: {'prediction': 'frog', 'confidence': 0.6654641628265381, 'packet_dropped': False, 'fallback_status': 'jpeg_threshold_approximation', 'jpeg_bytes': 971, 'jpeg_bits': 7768, 'snr_db': 0.0, 'channel_note': 'JPEG threshold approximation; not LDPC.'}
+Final prediction: frog
+Nominal payload bits: 7896
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 0.0, 'load': 'high', 'priority': 'accuracy', 'receiver_capacity': 'roomy', 'encoder': 'small', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.815624}
+Pi encoder time: 3.65 ms
+Semantic response: {'accepted': False, 'prediction': 'REJECT', 'raw_prediction': 'cat', 'confidence': 0.3467290699481964, 'packet_dropped': False, 'fallback_required': True, 'encoder': 'small', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.815624, 'snr_db': 0.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+JPEG fallback response: {'prediction': 'frog', 'confidence': 0.6654641628265381, 'packet_dropped': False, 'fallback_status': 'jpeg_threshold_approximation', 'jpeg_bytes': 971, 'jpeg_bits': 7768, 'snr_db': 0.0, 'channel_note': 'JPEG threshold approximation; not LDPC.'}
+Final prediction: frog
+Nominal payload bits: 7896
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 0.0, 'load': 'high', 'priority': 'latency', 'receiver_capacity': 'constrained', 'encoder': 'small', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.405965}
+Pi encoder time: 3.66 ms
+Semantic response: {'accepted': False, 'prediction': 'REJECT', 'raw_prediction': 'cat', 'confidence': 0.3467290699481964, 'packet_dropped': False, 'fallback_required': True, 'encoder': 'small', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.405965, 'snr_db': 0.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+JPEG fallback response: {'prediction': 'frog', 'confidence': 0.6654641628265381, 'packet_dropped': False, 'fallback_status': 'jpeg_threshold_approximation', 'jpeg_bytes': 971, 'jpeg_bits': 7768, 'snr_db': 0.0, 'channel_note': 'JPEG threshold approximation; not LDPC.'}
+Final prediction: frog
+Nominal payload bits: 7896
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 0.0, 'load': 'high', 'priority': 'latency', 'receiver_capacity': 'roomy', 'encoder': 'small', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.405965}
+Pi encoder time: 3.60 ms
+Semantic response: {'accepted': False, 'prediction': 'REJECT', 'raw_prediction': 'cat', 'confidence': 0.3467290699481964, 'packet_dropped': False, 'fallback_required': True, 'encoder': 'small', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.405965, 'snr_db': 0.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+JPEG fallback response: {'prediction': 'frog', 'confidence': 0.6654641628265381, 'packet_dropped': False, 'fallback_status': 'jpeg_threshold_approximation', 'jpeg_bytes': 971, 'jpeg_bits': 7768, 'snr_db': 0.0, 'channel_note': 'JPEG threshold approximation; not LDPC.'}
+Final prediction: frog
+Nominal payload bits: 7896
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 5.0, 'load': 'normal', 'priority': 'accuracy', 'receiver_capacity': 'constrained', 'encoder': 'full', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.608553}
+Pi encoder time: 16.11 ms
+Semantic response: {'accepted': True, 'prediction': 'cat', 'raw_prediction': 'cat', 'confidence': 0.8690199851989746, 'packet_dropped': False, 'fallback_required': False, 'encoder': 'full', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.608553, 'snr_db': 5.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+Final prediction: cat
+Nominal payload bits: 128
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 5.0, 'load': 'normal', 'priority': 'accuracy', 'receiver_capacity': 'roomy', 'encoder': 'full', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.608553}
+Pi encoder time: 16.03 ms
+Semantic response: {'accepted': True, 'prediction': 'cat', 'raw_prediction': 'cat', 'confidence': 0.8690199851989746, 'packet_dropped': False, 'fallback_required': False, 'encoder': 'full', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.608553, 'snr_db': 5.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+Final prediction: cat
+Nominal payload bits: 128
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 5.0, 'load': 'normal', 'priority': 'latency', 'receiver_capacity': 'constrained', 'encoder': 'small', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.436435}
+Pi encoder time: 3.66 ms
+Semantic response: {'accepted': False, 'prediction': 'REJECT', 'raw_prediction': 'cat', 'confidence': 0.4068773686885834, 'packet_dropped': False, 'fallback_required': True, 'encoder': 'small', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.436435, 'snr_db': 5.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+JPEG fallback response: {'prediction': 'frog', 'confidence': 0.6380229592323303, 'packet_dropped': False, 'fallback_status': 'jpeg_threshold_approximation', 'jpeg_bytes': 971, 'jpeg_bits': 7768, 'snr_db': 5.0, 'channel_note': 'JPEG threshold approximation; not LDPC.'}
+Final prediction: frog
+Nominal payload bits: 7896
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 5.0, 'load': 'normal', 'priority': 'latency', 'receiver_capacity': 'roomy', 'encoder': 'small', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.436435}
+Pi encoder time: 3.63 ms
+Semantic response: {'accepted': False, 'prediction': 'REJECT', 'raw_prediction': 'cat', 'confidence': 0.4068773686885834, 'packet_dropped': False, 'fallback_required': True, 'encoder': 'small', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.436435, 'snr_db': 5.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+JPEG fallback response: {'prediction': 'frog', 'confidence': 0.6380229592323303, 'packet_dropped': False, 'fallback_status': 'jpeg_threshold_approximation', 'jpeg_bytes': 971, 'jpeg_bits': 7768, 'snr_db': 5.0, 'channel_note': 'JPEG threshold approximation; not LDPC.'}
+Final prediction: frog
+Nominal payload bits: 7896
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 5.0, 'load': 'high', 'priority': 'accuracy', 'receiver_capacity': 'constrained', 'encoder': 'small', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.796774}
+Pi encoder time: 3.74 ms
+Semantic response: {'accepted': False, 'prediction': 'REJECT', 'raw_prediction': 'cat', 'confidence': 0.4068773686885834, 'packet_dropped': False, 'fallback_required': True, 'encoder': 'small', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.796774, 'snr_db': 5.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+JPEG fallback response: {'prediction': 'frog', 'confidence': 0.6380229592323303, 'packet_dropped': False, 'fallback_status': 'jpeg_threshold_approximation', 'jpeg_bytes': 971, 'jpeg_bits': 7768, 'snr_db': 5.0, 'channel_note': 'JPEG threshold approximation; not LDPC.'}
+Final prediction: frog
+Nominal payload bits: 7896
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 5.0, 'load': 'high', 'priority': 'accuracy', 'receiver_capacity': 'roomy', 'encoder': 'small', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.796774}
+Pi encoder time: 3.57 ms
+Semantic response: {'accepted': False, 'prediction': 'REJECT', 'raw_prediction': 'cat', 'confidence': 0.4068773686885834, 'packet_dropped': False, 'fallback_required': True, 'encoder': 'small', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.796774, 'snr_db': 5.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+JPEG fallback response: {'prediction': 'frog', 'confidence': 0.6380229592323303, 'packet_dropped': False, 'fallback_status': 'jpeg_threshold_approximation', 'jpeg_bytes': 971, 'jpeg_bits': 7768, 'snr_db': 5.0, 'channel_note': 'JPEG threshold approximation; not LDPC.'}
+Final prediction: frog
+Nominal payload bits: 7896
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 5.0, 'load': 'high', 'priority': 'latency', 'receiver_capacity': 'constrained', 'encoder': 'small', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.436435}
+Pi encoder time: 3.70 ms
+Semantic response: {'accepted': False, 'prediction': 'REJECT', 'raw_prediction': 'cat', 'confidence': 0.4068773686885834, 'packet_dropped': False, 'fallback_required': True, 'encoder': 'small', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.436435, 'snr_db': 5.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+JPEG fallback response: {'prediction': 'frog', 'confidence': 0.6380229592323303, 'packet_dropped': False, 'fallback_status': 'jpeg_threshold_approximation', 'jpeg_bytes': 971, 'jpeg_bits': 7768, 'snr_db': 5.0, 'channel_note': 'JPEG threshold approximation; not LDPC.'}
+Final prediction: frog
+Nominal payload bits: 7896
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 5.0, 'load': 'high', 'priority': 'latency', 'receiver_capacity': 'roomy', 'encoder': 'small', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.436435}
+Pi encoder time: 3.72 ms
+Semantic response: {'accepted': False, 'prediction': 'REJECT', 'raw_prediction': 'cat', 'confidence': 0.4068773686885834, 'packet_dropped': False, 'fallback_required': True, 'encoder': 'small', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.436435, 'snr_db': 5.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+JPEG fallback response: {'prediction': 'frog', 'confidence': 0.6380229592323303, 'packet_dropped': False, 'fallback_status': 'jpeg_threshold_approximation', 'jpeg_bytes': 971, 'jpeg_bits': 7768, 'snr_db': 5.0, 'channel_note': 'JPEG threshold approximation; not LDPC.'}
+Final prediction: frog
+Nominal payload bits: 7896
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 10.0, 'load': 'normal', 'priority': 'accuracy', 'receiver_capacity': 'constrained', 'encoder': 'full', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.600251}
+Pi encoder time: 15.86 ms
+Semantic response: {'accepted': True, 'prediction': 'cat', 'raw_prediction': 'cat', 'confidence': 0.8525307178497314, 'packet_dropped': False, 'fallback_required': False, 'encoder': 'full', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.600251, 'snr_db': 10.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+Final prediction: cat
+Nominal payload bits: 128
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 10.0, 'load': 'normal', 'priority': 'accuracy', 'receiver_capacity': 'roomy', 'encoder': 'full', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.600251}
+Pi encoder time: 16.48 ms
+Semantic response: {'accepted': True, 'prediction': 'cat', 'raw_prediction': 'cat', 'confidence': 0.8525307178497314, 'packet_dropped': False, 'fallback_required': False, 'encoder': 'full', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.600251, 'snr_db': 10.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+Final prediction: cat
+Nominal payload bits: 128
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 10.0, 'load': 'normal', 'priority': 'latency', 'receiver_capacity': 'constrained', 'encoder': 'small', 'k': 32, 'receiver': 'plain', 'm': 1, 'tau': 0.452866}
+Pi encoder time: 3.68 ms
+Semantic response: {'accepted': True, 'prediction': 'cat', 'raw_prediction': 'cat', 'confidence': 0.511376142501831, 'packet_dropped': False, 'fallback_required': False, 'encoder': 'small', 'receiver': 'plain', 'k': 32, 'm': 1, 'tau': 0.452866, 'snr_db': 10.0, 'semantic_payload_bits': 256, 'channel_note': 'AWGN was simulated by the server.'}
+Final prediction: cat
+Nominal payload bits: 256
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 10.0, 'load': 'normal', 'priority': 'latency', 'receiver_capacity': 'roomy', 'encoder': 'small', 'k': 32, 'receiver': 'plain', 'm': 1, 'tau': 0.452866}
+Pi encoder time: 3.74 ms
+Semantic response: {'accepted': True, 'prediction': 'cat', 'raw_prediction': 'cat', 'confidence': 0.511376142501831, 'packet_dropped': False, 'fallback_required': False, 'encoder': 'small', 'receiver': 'plain', 'k': 32, 'm': 1, 'tau': 0.452866, 'snr_db': 10.0, 'semantic_payload_bits': 256, 'channel_note': 'AWGN was simulated by the server.'}
+Final prediction: cat
+Nominal payload bits: 256
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 10.0, 'load': 'high', 'priority': 'accuracy', 'receiver_capacity': 'constrained', 'encoder': 'small', 'k': 32, 'receiver': 'plain', 'm': 1, 'tau': 0.779442}
+Pi encoder time: 3.74 ms
+Semantic response: {'accepted': False, 'prediction': 'REJECT', 'raw_prediction': 'cat', 'confidence': 0.511376142501831, 'packet_dropped': False, 'fallback_required': True, 'encoder': 'small', 'receiver': 'plain', 'k': 32, 'm': 1, 'tau': 0.779442, 'snr_db': 10.0, 'semantic_payload_bits': 256, 'channel_note': 'AWGN was simulated by the server.'}
+JPEG fallback response: {'prediction': 'frog', 'confidence': 0.6091442704200745, 'packet_dropped': False, 'fallback_status': 'jpeg_threshold_approximation', 'jpeg_bytes': 971, 'jpeg_bits': 7768, 'snr_db': 10.0, 'channel_note': 'JPEG threshold approximation; not LDPC.'}
+Final prediction: frog
+Nominal payload bits: 8024
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 10.0, 'load': 'high', 'priority': 'accuracy', 'receiver_capacity': 'roomy', 'encoder': 'small', 'k': 32, 'receiver': 'plain_wide', 'm': 1, 'tau': 0.78277}
+Pi encoder time: 3.77 ms
+Semantic response: {'accepted': False, 'prediction': 'REJECT', 'raw_prediction': 'cat', 'confidence': 0.5594524145126343, 'packet_dropped': False, 'fallback_required': True, 'encoder': 'small', 'receiver': 'plain_wide', 'k': 32, 'm': 1, 'tau': 0.78277, 'snr_db': 10.0, 'semantic_payload_bits': 256, 'channel_note': 'AWGN was simulated by the server.'}
+JPEG fallback response: {'prediction': 'frog', 'confidence': 0.6091442704200745, 'packet_dropped': False, 'fallback_status': 'jpeg_threshold_approximation', 'jpeg_bytes': 971, 'jpeg_bits': 7768, 'snr_db': 10.0, 'channel_note': 'JPEG threshold approximation; not LDPC.'}
+Final prediction: frog
+Nominal payload bits: 8024
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 10.0, 'load': 'high', 'priority': 'latency', 'receiver_capacity': 'constrained', 'encoder': 'small', 'k': 32, 'receiver': 'plain', 'm': 1, 'tau': 0.452866}
+Pi encoder time: 3.61 ms
+Semantic response: {'accepted': True, 'prediction': 'cat', 'raw_prediction': 'cat', 'confidence': 0.511376142501831, 'packet_dropped': False, 'fallback_required': False, 'encoder': 'small', 'receiver': 'plain', 'k': 32, 'm': 1, 'tau': 0.452866, 'snr_db': 10.0, 'semantic_payload_bits': 256, 'channel_note': 'AWGN was simulated by the server.'}
+Final prediction: cat
+Nominal payload bits: 256
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 10.0, 'load': 'high', 'priority': 'latency', 'receiver_capacity': 'roomy', 'encoder': 'small', 'k': 32, 'receiver': 'plain', 'm': 1, 'tau': 0.452866}
+Pi encoder time: 3.61 ms
+Semantic response: {'accepted': True, 'prediction': 'cat', 'raw_prediction': 'cat', 'confidence': 0.511376142501831, 'packet_dropped': False, 'fallback_required': False, 'encoder': 'small', 'receiver': 'plain', 'k': 32, 'm': 1, 'tau': 0.452866, 'snr_db': 10.0, 'semantic_payload_bits': 256, 'channel_note': 'AWGN was simulated by the server.'}
+Final prediction: cat
+Nominal payload bits: 256
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 15.0, 'load': 'normal', 'priority': 'accuracy', 'receiver_capacity': 'constrained', 'encoder': 'full', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.5925}
+Pi encoder time: 16.32 ms
+Semantic response: {'accepted': True, 'prediction': 'cat', 'raw_prediction': 'cat', 'confidence': 0.8417778611183167, 'packet_dropped': False, 'fallback_required': False, 'encoder': 'full', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.5925, 'snr_db': 15.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+Final prediction: cat
+Nominal payload bits: 128
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 15.0, 'load': 'normal', 'priority': 'accuracy', 'receiver_capacity': 'roomy', 'encoder': 'full', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.5925}
+Pi encoder time: 16.13 ms
+Semantic response: {'accepted': True, 'prediction': 'cat', 'raw_prediction': 'cat', 'confidence': 0.8417778611183167, 'packet_dropped': False, 'fallback_required': False, 'encoder': 'full', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.5925, 'snr_db': 15.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+Final prediction: cat
+Nominal payload bits: 128
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 15.0, 'load': 'normal', 'priority': 'latency', 'receiver_capacity': 'constrained', 'encoder': 'small', 'k': 32, 'receiver': 'plain', 'm': 1, 'tau': 0.468471}
+Pi encoder time: 3.63 ms
+Semantic response: {'accepted': True, 'prediction': 'cat', 'raw_prediction': 'cat', 'confidence': 0.5536209344863892, 'packet_dropped': False, 'fallback_required': False, 'encoder': 'small', 'receiver': 'plain', 'k': 32, 'm': 1, 'tau': 0.468471, 'snr_db': 15.0, 'semantic_payload_bits': 256, 'channel_note': 'AWGN was simulated by the server.'}
+Final prediction: cat
+Nominal payload bits: 256
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 15.0, 'load': 'normal', 'priority': 'latency', 'receiver_capacity': 'roomy', 'encoder': 'small', 'k': 32, 'receiver': 'plain', 'm': 1, 'tau': 0.468471}
+Pi encoder time: 3.73 ms
+Semantic response: {'accepted': True, 'prediction': 'cat', 'raw_prediction': 'cat', 'confidence': 0.5536209344863892, 'packet_dropped': False, 'fallback_required': False, 'encoder': 'small', 'receiver': 'plain', 'k': 32, 'm': 1, 'tau': 0.468471, 'snr_db': 15.0, 'semantic_payload_bits': 256, 'channel_note': 'AWGN was simulated by the server.'}
+Final prediction: cat
+Nominal payload bits: 256
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 15.0, 'load': 'high', 'priority': 'accuracy', 'receiver_capacity': 'constrained', 'encoder': 'small', 'k': 32, 'receiver': 'plain', 'm': 1, 'tau': 0.791697}
+Pi encoder time: 3.74 ms
+Semantic response: {'accepted': False, 'prediction': 'REJECT', 'raw_prediction': 'cat', 'confidence': 0.5536209344863892, 'packet_dropped': False, 'fallback_required': True, 'encoder': 'small', 'receiver': 'plain', 'k': 32, 'm': 1, 'tau': 0.791697, 'snr_db': 15.0, 'semantic_payload_bits': 256, 'channel_note': 'AWGN was simulated by the server.'}
+JPEG fallback response: {'prediction': 'frog', 'confidence': 0.5884227752685547, 'packet_dropped': False, 'fallback_status': 'jpeg_threshold_approximation', 'jpeg_bytes': 971, 'jpeg_bits': 7768, 'snr_db': 15.0, 'channel_note': 'JPEG threshold approximation; not LDPC.'}
+Final prediction: frog
+Nominal payload bits: 8024
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 15.0, 'load': 'high', 'priority': 'accuracy', 'receiver_capacity': 'roomy', 'encoder': 'small', 'k': 32, 'receiver': 'plain_wide', 'm': 1, 'tau': 0.776482}
+Pi encoder time: 3.62 ms
+Semantic response: {'accepted': False, 'prediction': 'REJECT', 'raw_prediction': 'cat', 'confidence': 0.5853894352912903, 'packet_dropped': False, 'fallback_required': True, 'encoder': 'small', 'receiver': 'plain_wide', 'k': 32, 'm': 1, 'tau': 0.776482, 'snr_db': 15.0, 'semantic_payload_bits': 256, 'channel_note': 'AWGN was simulated by the server.'}
+JPEG fallback response: {'prediction': 'frog', 'confidence': 0.5884227752685547, 'packet_dropped': False, 'fallback_status': 'jpeg_threshold_approximation', 'jpeg_bytes': 971, 'jpeg_bits': 7768, 'snr_db': 15.0, 'channel_note': 'JPEG threshold approximation; not LDPC.'}
+Final prediction: frog
+Nominal payload bits: 8024
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 15.0, 'load': 'high', 'priority': 'latency', 'receiver_capacity': 'constrained', 'encoder': 'small', 'k': 32, 'receiver': 'plain', 'm': 1, 'tau': 0.468471}
+Pi encoder time: 3.72 ms
+Semantic response: {'accepted': True, 'prediction': 'cat', 'raw_prediction': 'cat', 'confidence': 0.5536209344863892, 'packet_dropped': False, 'fallback_required': False, 'encoder': 'small', 'receiver': 'plain', 'k': 32, 'm': 1, 'tau': 0.468471, 'snr_db': 15.0, 'semantic_payload_bits': 256, 'channel_note': 'AWGN was simulated by the server.'}
+Final prediction: cat
+Nominal payload bits: 256
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 15.0, 'load': 'high', 'priority': 'latency', 'receiver_capacity': 'roomy', 'encoder': 'small', 'k': 32, 'receiver': 'plain', 'm': 1, 'tau': 0.468471}
+Pi encoder time: 3.72 ms
+Semantic response: {'accepted': True, 'prediction': 'cat', 'raw_prediction': 'cat', 'confidence': 0.5536209344863892, 'packet_dropped': False, 'fallback_required': False, 'encoder': 'small', 'receiver': 'plain', 'k': 32, 'm': 1, 'tau': 0.468471, 'snr_db': 15.0, 'semantic_payload_bits': 256, 'channel_note': 'AWGN was simulated by the server.'}
+Final prediction: cat
+Nominal payload bits: 256
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 20.0, 'load': 'normal', 'priority': 'accuracy', 'receiver_capacity': 'constrained', 'encoder': 'full', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.586994}
+Pi encoder time: 16.00 ms
+Semantic response: {'accepted': True, 'prediction': 'cat', 'raw_prediction': 'cat', 'confidence': 0.8353047966957092, 'packet_dropped': False, 'fallback_required': False, 'encoder': 'full', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.586994, 'snr_db': 20.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+Final prediction: cat
+Nominal payload bits: 128
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 20.0, 'load': 'normal', 'priority': 'accuracy', 'receiver_capacity': 'roomy', 'encoder': 'full', 'k': 16, 'receiver': 'plain', 'm': 1, 'tau': 0.586994}
+Pi encoder time: 16.14 ms
+Semantic response: {'accepted': True, 'prediction': 'cat', 'raw_prediction': 'cat', 'confidence': 0.8353047966957092, 'packet_dropped': False, 'fallback_required': False, 'encoder': 'full', 'receiver': 'plain', 'k': 16, 'm': 1, 'tau': 0.586994, 'snr_db': 20.0, 'semantic_payload_bits': 128, 'channel_note': 'AWGN was simulated by the server.'}
+Final prediction: cat
+Nominal payload bits: 128
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 20.0, 'load': 'normal', 'priority': 'latency', 'receiver_capacity': 'constrained', 'encoder': 'small', 'k': 32, 'receiver': 'plain', 'm': 1, 'tau': 0.468536}
+Pi encoder time: 3.64 ms
+Semantic response: {'accepted': True, 'prediction': 'cat', 'raw_prediction': 'cat', 'confidence': 0.5653018355369568, 'packet_dropped': False, 'fallback_required': False, 'encoder': 'small', 'receiver': 'plain', 'k': 32, 'm': 1, 'tau': 0.468536, 'snr_db': 20.0, 'semantic_payload_bits': 256, 'channel_note': 'AWGN was simulated by the server.'}
+Final prediction: cat
+Nominal payload bits: 256
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 20.0, 'load': 'normal', 'priority': 'latency', 'receiver_capacity': 'roomy', 'encoder': 'small', 'k': 32, 'receiver': 'plain', 'm': 1, 'tau': 0.468536}
+Pi encoder time: 3.64 ms
+Semantic response: {'accepted': True, 'prediction': 'cat', 'raw_prediction': 'cat', 'confidence': 0.5653018355369568, 'packet_dropped': False, 'fallback_required': False, 'encoder': 'small', 'receiver': 'plain', 'k': 32, 'm': 1, 'tau': 0.468536, 'snr_db': 20.0, 'semantic_payload_bits': 256, 'channel_note': 'AWGN was simulated by the server.'}
+Final prediction: cat
+Nominal payload bits: 256
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 20.0, 'load': 'high', 'priority': 'accuracy', 'receiver_capacity': 'constrained', 'encoder': 'small', 'k': 32, 'receiver': 'plain', 'm': 1, 'tau': 0.792907}
+Pi encoder time: 3.78 ms
+Semantic response: {'accepted': False, 'prediction': 'REJECT', 'raw_prediction': 'cat', 'confidence': 0.5653018355369568, 'packet_dropped': False, 'fallback_required': True, 'encoder': 'small', 'receiver': 'plain', 'k': 32, 'm': 1, 'tau': 0.792907, 'snr_db': 20.0, 'semantic_payload_bits': 256, 'channel_note': 'AWGN was simulated by the server.'}
+JPEG fallback response: {'prediction': 'frog', 'confidence': 0.5722110867500305, 'packet_dropped': False, 'fallback_status': 'jpeg_threshold_approximation', 'jpeg_bytes': 971, 'jpeg_bits': 7768, 'snr_db': 20.0, 'channel_note': 'JPEG threshold approximation; not LDPC.'}
+Final prediction: frog
+Nominal payload bits: 8024
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 20.0, 'load': 'high', 'priority': 'accuracy', 'receiver_capacity': 'roomy', 'encoder': 'small', 'k': 32, 'receiver': 'plain_wide', 'm': 1, 'tau': 0.777594}
+Pi encoder time: 3.65 ms
+Semantic response: {'accepted': False, 'prediction': 'REJECT', 'raw_prediction': 'cat', 'confidence': 0.5970606207847595, 'packet_dropped': False, 'fallback_required': True, 'encoder': 'small', 'receiver': 'plain_wide', 'k': 32, 'm': 1, 'tau': 0.777594, 'snr_db': 20.0, 'semantic_payload_bits': 256, 'channel_note': 'AWGN was simulated by the server.'}
+JPEG fallback response: {'prediction': 'frog', 'confidence': 0.5722110867500305, 'packet_dropped': False, 'fallback_status': 'jpeg_threshold_approximation', 'jpeg_bytes': 971, 'jpeg_bits': 7768, 'snr_db': 20.0, 'channel_note': 'JPEG threshold approximation; not LDPC.'}
+Final prediction: frog
+Nominal payload bits: 8024
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 20.0, 'load': 'high', 'priority': 'latency', 'receiver_capacity': 'constrained', 'encoder': 'small', 'k': 32, 'receiver': 'plain', 'm': 1, 'tau': 0.468536}
+Pi encoder time: 3.68 ms
+Semantic response: {'accepted': True, 'prediction': 'cat', 'raw_prediction': 'cat', 'confidence': 0.5653018355369568, 'packet_dropped': False, 'fallback_required': False, 'encoder': 'small', 'receiver': 'plain', 'k': 32, 'm': 1, 'tau': 0.468536, 'snr_db': 20.0, 'semantic_payload_bits': 256, 'channel_note': 'AWGN was simulated by the server.'}
+Final prediction: cat
+Nominal payload bits: 256
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.
+Controller row: {'snr_db': 20.0, 'load': 'high', 'priority': 'latency', 'receiver_capacity': 'roomy', 'encoder': 'small', 'k': 32, 'receiver': 'plain', 'm': 1, 'tau': 0.468536}
+Pi encoder time: 3.65 ms
+Semantic response: {'accepted': True, 'prediction': 'cat', 'raw_prediction': 'cat', 'confidence': 0.5653018355369568, 'packet_dropped': False, 'fallback_required': False, 'encoder': 'small', 'receiver': 'plain', 'k': 32, 'm': 1, 'tau': 0.468536, 'snr_db': 20.0, 'semantic_payload_bits': 256, 'channel_note': 'AWGN was simulated by the server.'}
+Final prediction: cat
+Nominal payload bits: 256
+SNR/load/capacity are supplied scenarios, not live measurements.
+AWGN, packet loss, and JPEG threshold behavior are simulated.

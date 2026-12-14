@@ -1,0 +1,3 @@
+encoder,k,m,snr_db,load,priority,tau,true_class,prediction,confidence,accepted,packet_dropped,fallback_required,fallback_status,bits_per_image,latency_ms
+full,48,1,10.0,normal,accuracy,0.9,cat,REJECT,0.658217,0,0,1,pending_jpeg_ldpc,384,84.766
+small,64,1,10.0,high,latency,0.0,cat,REJECT,0.0,0,1,1,pending_jpeg_ldpc,512,23.74
