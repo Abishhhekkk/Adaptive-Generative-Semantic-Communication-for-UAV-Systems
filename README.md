@@ -705,6 +705,25 @@ docs/Adaptive_Semantic_Communication_Report_IEEE.pdf
 
 The report contains the complete mathematical formulation, implementation details, experimental methodology, result tables, analysis, references, reproduction instructions, and project contributions.
 
+
+## 20. Installation
+
+### Research and development environment
+
+Create a virtual environment and install the project dependencies:
+
+```bash
+python -m venv .venv
+
+# Linux / macOS
+source .venv/bin/activate
+
+# Windows
+.venv\Scripts\activate
+
+pip install --upgrade pip
+pip install -r requirements.txt
+
 ---
 
 **University of Massachusetts Amherst**  
