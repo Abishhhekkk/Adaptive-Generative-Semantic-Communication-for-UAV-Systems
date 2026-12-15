@@ -168,6 +168,12 @@ def make_handler(models, jpeg_threshold_snr_db=0.0):
             rng = np.random.default_rng(seed)
             dropped = bool(rng.random() < packet_loss)
             if dropped:
+                print(
+                    f"[semantic-rx] PACKET DROPPED | SNR={snr_db:.1f}dB "
+                    f"loss={packet_loss:.0%} E={encoder} k={k}/64 bits={8*k} "
+                    f"receiver={receiver_kind} m={m} tau={tau:.3f}",
+                    flush=True,
+                )
                 self.send_json(200, {
                     "accepted": False,
                     "prediction": "REJECT",
