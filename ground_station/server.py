@@ -197,6 +197,16 @@ def make_handler(models, jpeg_threshold_snr_db=0.0):
             confidence_value = float(confidence[0])
             accepted = confidence_value >= tau
 
+
+            print(
+                f"[semantic-rx] SNR={snr_db:.1f}dB loss={packet_loss:.0%} "
+                f"E={encoder} k={k}/64 bits={8*k} receiver={receiver_kind} m={m} "
+                f"tau={tau:.3f} symbols_u8={codes.astype(int).tolist()} "
+                f"raw={CLASSES[class_id]} confidence={confidence_value:.3f} "
+                f"accepted={accepted} fallback_required={not accepted}",
+                flush=True,
+            )
+
             self.send_json(200, {
                 "accepted": accepted,
                 "prediction": CLASSES[class_id] if accepted else "REJECT",
